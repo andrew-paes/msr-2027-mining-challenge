@@ -1,0 +1,83 @@
+=== M9 - Human validation (spec lines, NOT task-level validation) ===
+Scope: openspec; recall CONDITIONAL on >=1 detected line/spec
+Weighted precision: 17168.30 estimated TP / 31792 detected lines = 54.00%; propagated bounds [14.22%, 88.31%]
+DECISION: RETHINK the vocabulary
+
+Within-stratum Wilson 95% (detected):
+  openspec|assistive_technology: 5/12 = 41.67% [19.33%, 68.05%]
+  openspec|assistive_technology;compliance: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;compliance;general: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;compliance;general;interaction: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;compliance;general;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;compliance;interaction: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;compliance;interaction;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;compliance;interaction;visual: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;compliance;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;compliance;visual: 1/1 = 100.00% [20.65%, 100.00%]
+  openspec|assistive_technology;general: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;general;interaction: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;general;interaction;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;general;motor_cognitive: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;general;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;general;visual: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;interaction: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;interaction;semantic: 1/2 = 50.00% [9.45%, 90.55%]
+  openspec|assistive_technology;motor_cognitive: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;motor_cognitive;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|assistive_technology;semantic: 1/2 = 50.00% [9.45%, 90.55%]
+  openspec|compliance: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|compliance;general: 0/2 = 0.00% [0.00%, 65.76%]
+  openspec|compliance;general;interaction: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|compliance;general;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|compliance;general;visual: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|compliance;interaction: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|compliance;interaction;visual: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|compliance;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|compliance;visual: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|general: 6/6 = 100.00% [60.97%, 100.00%]
+  openspec|general;interaction: 1/2 = 50.00% [9.45%, 90.55%]
+  openspec|general;motor_cognitive: 0/1 = 0.00% [0.00%, 79.35%]
+  openspec|general;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|general;visual: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|interaction: 2/5 = 40.00% [11.76%, 76.93%]
+  openspec|interaction;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|interaction;visual: 1/2 = 50.00% [9.45%, 90.55%]
+  openspec|media: 1/1 = 100.00% [20.65%, 100.00%]
+  openspec|motor_cognitive: 0/2 = 0.00% [0.00%, 65.76%]
+  openspec|motor_cognitive;semantic: 2/2 = 100.00% [34.24%, 100.00%]
+  openspec|semantic: 0/2 = 0.00% [0.00%, 65.76%]
+  openspec|visual: 1/2 = 50.00% [9.45%, 90.55%]
+
+Within-stratum Wilson 95% (not detected):
+  openspec: 4/200 = 2.00% [0.78%, 5.03%]
+
+Approximate propagated simultaneous 95% bounds (Bonferroni Wilson).
+No finite-population correction or spec/repository cluster adjustment.
+Overall conditional: estimated TP=17168.30, FN=18670.44; recall=47.90% [5.47%, 86.89%]
+
+compliance precision: weighted 86.56% [16.09%, 97.54%]; sample-only Wilson 33/35 [81.39%, 98.42%] (unweighted, not the population estimate)
+compliance conditional: estimated TP=1777.00, FN=0.00; recall=100.00% [0.61%, 100.00%]
+
+assistive_technology precision: weighted 45.70% [12.47%, 80.41%]; sample-only Wilson 42/51 [69.75%, 90.43%] (unweighted, not the population estimate)
+assistive_technology conditional: estimated TP=5141.50, FN=4667.61; recall=52.42% [1.95%, 98.44%]
+
+interaction precision: weighted 43.58% [7.42%, 86.95%]; sample-only Wilson 27/33 [65.61%, 91.39%] (unweighted, not the population estimate)
+interaction conditional: estimated TP=3951.13, FN=9335.22; recall=29.74% [0.79%, 94.41%]
+
+visual precision: weighted 61.52% [9.26%, 95.80%]; sample-only Wilson 15/17 [65.66%, 96.71%] (unweighted, not the population estimate)
+visual conditional: estimated TP=2594.33, FN=4667.61; recall=35.73% [0.43%, 98.26%]
+
+media precision: weighted 100.00% [100.00%, 100.00%]; sample-only Wilson 1/1 [20.65%, 100.00%] (unweighted, not the population estimate)
+media conditional: estimated TP=1.00, FN=0.00; recall=100.00% [0.00%, 100.00%]
+
+semantic precision: weighted 14.31% [1.87%, 84.70%]; sample-only Wilson 24/28 [68.51%, 94.30%] (unweighted, not the population estimate)
+semantic conditional: estimated TP=4452.00, FN=4667.61; recall=48.82% [1.76%, 98.43%]
+
+motor_cognitive precision: weighted 2.91% [2.91%, 78.05%]; sample-only Wilson 8/11 [43.44%, 90.25%] (unweighted, not the population estimate)
+motor_cognitive conditional: estimated TP=8.00, FN=0.00; recall=100.00% [0.02%, 100.00%]
+
+general precision: weighted 94.77% [35.83%, 99.17%]; sample-only Wilson 35/39 [76.42%, 95.94%] (unweighted, not the population estimate)
+general conditional: estimated TP=7160.00, FN=0.00; recall=100.00% [4.93%, 100.00%]
+
+No global recall or claim of conservative bias in the never bridge.
+Approval here does not authorize task-level M9 outcome analysis.

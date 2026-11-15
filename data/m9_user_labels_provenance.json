@@ -1,0 +1,16 @@
+{
+  "source": "Explicit user-supplied judgments in conversation; no agent relabeling",
+  "applied_at_utc": "2026-11-14T23:41:20.998592+00:00",
+  "recall_default": "0 for every sampled line except four explicitly supplied positives",
+  "precision_coverage": "All sample keys explicitly supplied and validated",
+  "second_coder": "Absent; no inter-rater reliability claimed",
+  "before_sha256": {
+    "m9_vocab_sample.csv": "e7d116360393bec33a05ad7964e01a817674f69c5897b93a37299a5a1893efb9",
+    "m9_recall_sample.csv": "bc8d9f77bfe3f222102471a20ad93bee2394025dee42336ef3992d297ffdcfb2"
+  },
+  "after_sha256": {
+    "m9_vocab_sample.csv": "580ac71cbf6fe9a64b58b2eb5a75d37f85858c9dbda233c829972724d045b061",
+    "m9_recall_sample.csv": "4df824807e73fcfced6069eb2b70ebf3f03f2e2173d2b2b1e04d3ab10b200afa"
+  },
+  "application_script_sha256": "49f82c2108b4b9f99d6c8db3a2ed1dbb39710241a96927348c31cf92cc9f3020"
+}

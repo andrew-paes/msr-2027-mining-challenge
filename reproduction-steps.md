@@ -1,4 +1,4 @@
-# Reproduction Steps: Research Log
+# Passos de reprodução: registro da pesquisa
 
 > Companion: `reasoning.md` explains the line of reasoning: the *why* behind each milestone (M0–M8), with the charts and the decisions. Each **M#** section below is the *how* (the recipe) of the same-numbered milestone in `reasoning.md`.
 
@@ -167,6 +167,82 @@ To ask whether repositories with accessibility requirements tend to leave more o
 - **Data source:** `data/accessibility_requirements.csv` joined to `data/classification_results.csv` on `repo_name`.
 - `py m8_bridge.py`: prints the classification, the maturity inversion, and the bridge.
 - Read-only aggregation (no new file); charts `data/chart_by_bucket.png`, `data/chart_bridge.png`, and `data/chart_bridge_repo.png`.
+
+## M9: validação prospectiva do vocabulário, antes da análise de rastreabilidade
+
+Esta seção corresponde à seção M9 de validação em `reasoning.md`. O desenho e a regra de decisão foram escritos antes da rotulagem humana. O livro de códigos em inglês está em `docs/accessibility_codebook.md`; ele ancora as oito categorias nos quatro princípios do WCAG 2.2 e registra as fontes primárias, incluindo Bi et al. (TOSEM 2022), a referência que substituiu o PDF duplicado. Os artigos contextualizam o construto, mas não validam empiricamente as regexes existentes.
+
+### Dados, escopo e comandos
+
+Diretório de trabalho: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`.
+
+Entradas: o CSV existente `data/accessibility_requirements.csv` e o conteúdo bruto `specs.jsonl`, no caminho configurado por `SPECMINE_SPECS_JSONL` ou no padrão de `extract_accessibility.py`. Não é necessário regenerar o CSV nem alterar o extrator. Não há dependências novas.
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge'
+python -B -m unittest test_m9_validation -v
+python -B m9_vocab_sample.py
+python -B m9_recall_sample.py
+# Somente depois da rotulagem humana completa:
+python -B m9_analysis.py
+```
+
+O padrão é `--tool openspec`. Para calibração complementar de todas as ferramentas, usar `--tool all` **nos dois sorteadores** e caminhos de saída diferentes com `--output`; executar o analisador com `--positive` e `--negative` correspondentes. Esse complemento não amplia o escopo OpenSpec da pergunta de rastreabilidade. A amostra negativa é estratificada por ferramenta quando há mais de uma; em OpenSpec ferramenta é constante. `--size` controla o alvo (100 e 200 por padrão), e mínimos de cobertura podem aumentar o tamanho efetivo.
+
+Saídas: `data/m9_vocab_sample.csv`, `data/m9_recall_sample.csv` e manifestos `.json` homônimos com semente 42, tamanhos, estratos, hashes dos insumos e digest dos campos não humanos. Os arquivos existentes são protegidos contra sobrescrita, mesmo sem rótulos; para um novo experimento usar novos caminhos, sem apagar a rodada anterior. O JSONL é lido em streaming; a amostra negativa usa reservoir sampling, retendo no máximo o alvo por ferramenta antes da subamostragem final. Linhas de detecção e texto bruto devem concordar; discrepâncias ou specs repetidas bloqueiam a geração.
+
+### Rotulagem humana
+
+1. Ler o codebook antes de abrir as amostras para rotular.
+2. Preencher `label` com `0` ou `1` e `comment` quando necessário. Para todo `1`, preencher `human_categories` com uma ou mais das oito categorias, separadas por `;`; para `0`, deixar categorias humanas vazias. Não alterar texto, identificadores, categorias detectadas, pesos ou outros campos de máquina.
+3. Opcionalmente, um segundo avaliador independente preenche `label_2` e `comment_2`. Medir concordância e kappa antes da adjudicação; critério do projeto κ≥0,7. Arquivar os julgamentos iniciais. Se houver adjudicação, guardar outra cópia; o kappa após substituir os rótulos iniciais não é a confiabilidade original.
+4. Executar `m9_analysis.py` apenas depois de concluir a rodada. Campos `label` ausentes/inválidos, categorias humanas inconsistentes e alterações nos campos congelados bloqueiam a análise. A ausência completa do segundo avaliador é permitida, mas não autoriza afirmar confiabilidade interavaliadores. Uma segunda coluna parcialmente rotulada bloqueia a análise.
+
+Não filtrar por `verifiable`: a regra `shall`/`must` ou limiar é exclusiva do M6. Detecção reproduz o pré-filtro e as oito categorias existentes, preservando as exclusões de `accessible` isolado, Ada/ADA ambíguos e `caption`/`transcript` soltos. O rótulo humano depende do significado do requisito, não da presença de modal ou de termo da regex.
+
+### Denominadores, intervalos e decisão
+
+A precisão geral pondera cada estrato pela quantidade de linhas detectadas na população. Os estratos de precisão são conjuntos completos de categorias por ferramenta, portanto disjuntos, com ao menos três exemplos por categoria quando disponíveis. A deduplicação é por spec/linha, não por texto. As proporções por categoria se sobrepõem.
+
+Na amostra negativa, o denominador é a quantidade de linhas não vazias não detectadas nas specs elegíveis, incluindo títulos, prosa, tabelas e código. A proporção de `1` nessa amostra estima falsos negativos entre negativos, não revocação. O analisador estima `TP = Σ N_positivo,h × precisão_h` e `FN = Σ N_negativo,j × proporção_positiva_humana_j`, e calcula `TP/(TP+FN)`. A revocação por categoria usa as categorias humanas, inclusive termos não detectados.
+
+As proporções binomiais por estrato recebem Wilson 95%. Para agregados ponderados e revocação, os limites são propagados monotonicamente a partir de Wilson com ajuste Bonferroni entre estratos. Não se aplica Wilson a contagens estimadas. Os envelopes aproximados de 95% são específicos de cada relatório, não simultâneos entre todas as categorias, sem ajuste por dependência em spec/repositório ou correção de população finita (estratos inteiramente enumerados são exatos). A precisão bruta da amostra e seu Wilson por categoria aparecem apenas como diagnósticos não ponderados, sem substituir a estimativa populacional. Zero falsos negativos observados não prova revocação perfeita.
+
+Regra fixada no código antes da rotulagem, aplicada à precisão ponderada sem arredondamento: **≥80% seguir; ≥60% e <80% apertar categorias piores e re-sortear; <60% repensar**. O denominador é o total de linhas detectadas do universo auditado. O script imprime a recomendação, sem modificar o vocabulário. Não há limiar de aprovação de revocação previamente definido. O resultado por precisão não autoriza ainda o M9 em tarefas. Esta validação envolve amostragem humana e não introduz p-valores nas análises censitárias.
+
+### Limitações obrigatórias para validação acadêmica
+
+**Revocação condicional, não global:** a amostra negativa inclui apenas specs com pelo menos uma detecção prévia. Specs inteiramente ignoradas pelo vocabulário têm probabilidade zero de entrar na auditoria, mesmo quando contêm requisitos de acessibilidade não cobertos. Portanto, os resultados não estimam a revocação global do corpus.
+
+**Ponte com `never`:** a validação não estima diretamente falsos negativos de exposição por repositório nem a direção/magnitude do viés na associação. Não é permitido concluir que a diferença observada seja conservadora apenas com essa auditoria. É necessária uma validação adicional de specs sem detecção e da agregação por repositório. A unidade desta entrega é linha de spec, não tarefa; a validação de tarefas ainda será necessária.
+
+Nenhuma associação do 9.4 é executada por esses scripts. O registro completo `docs/m9_analysis_plan.md` deverá ser fixado e commitado antes daquela análise. A renumeração M8/M10 e a migração da ponte continuam pendentes em uma entrega separada. As seções históricas dos marcos anteriores foram preservadas, sem reinterpretar resultados antigos como validação do vocabulário.
+
+### Registro da execução de preparação em 14/11/2026
+
+- Testes: 11 passaram em `python -B -m unittest test_m9_validation -v`, usando somente dados sintéticos.
+- Precisão: 100 linhas sorteadas de 31.792 linhas OpenSpec detectadas, em 43 estratos disjuntos. Cobertura de categorias na amostra (sobrepostas, portanto não somáveis): assistive_technology 51, compliance 35, general 39, interaction 33, media 1, motor_cognitive 11, semantic 28, visual 17. O universo de `media` contém somente uma linha nesse recorte, toda incluída.
+- Revocação: 200 linhas sorteadas de 933.522 linhas negativas elegíveis, nas 9.173 specs OpenSpec com pelo menos uma detecção; uma ferramenta, portanto um estrato negativo.
+- Integridade na preparação: campos humanos então vazios, chaves sem sobreposição entre amostras, correspondência com o detector e digests dos dois manifestos conferidos. `extract_accessibility.py` sem alterações.
+- Reprodução: os dois sorteadores foram repetidos com `--output` em diretório temporário; os CSVs foram idênticos aos originais por SHA-256.
+- Bloqueio esperado na preparação, antes da aplicação dos rótulos: `python -B m9_analysis.py` terminou com código 2, informando 100/100 rótulos de precisão pendentes. Nenhuma precisão, revocação ou decisão de aprovação foi calculada para os dados reais.
+- `git diff --check` passou. Nenhum commit foi criado automaticamente.
+
+### Rodada 1 rotulada: reprodução, resultado e decisão de revisão
+
+Os rótulos foram fornecidos pelo pesquisador e aplicados preservando os campos de máquina. A precisão teve 100 chaves explicitamente julgadas; na amostra negativa, quatro positivos foram informados e as outras 196 linhas receberam `0` por instrução expressa. Não houve segundo codificador. `data/m9_user_labels_provenance.json` registra a origem e os hashes; `data/m9_labels_before_user` contém os CSVs anteriores à rotulagem. O script auxiliar de aplicação foi removido a pedido do pesquisador; o hash histórico não implica disponibilidade atual desse script.
+
+Para reproduzir o resultado fechado, executar `python -B m9_analysis.py` com os CSVs originais rotulados. A saída integral foi salva em `data/m9_round1_analysis.txt`. O comando `python -B -m unittest test_m9_validation -v` verifica o código com dados sintéticos, sem modificar julgamentos humanos.
+
+Resultado: precisão ponderada **54,00%** (17.168,30 TP estimados / 31.792 linhas detectadas; limites aproximados propagados 14,22% a 88,31%). Revocação condicional **47,90%** (TP / [TP + FN], com FN estimados de 18.670,44; limites 5,47% a 86,89%). As proporções amostrais são 78/100 e 4/200, respectivamente, mas não substituem os estimadores definidos. O veredito fixado é **repensar**, sem mudar a regra após observar os resultados.
+
+**Relato do avaliador:** após os resultados, o pesquisador explicou que aplicou conservadoramente a regra 6 (dúvida não resolvida recebe `0`), apesar de a regra 2 admitir testes e prosa substantiva sem `shall`/`must`. Na sua leitura, seis negativos são erros claros e 16 são limítrofes, vários provavelmente positivos; ele considera provável que esse conservadorismo tenha reduzido a estimativa abaixo da precisão real. Seu diagnóstico separa seis homônimos/incidentais/erros de sentido (A), seis testes/precondições (B), cinco headings que evidenciam a questão linha versus bloco (C) e cinco casos contextuais (D). Também sugere avaliar contexto para `role=` e NVDA, sem implementar mudanças antes da revisão. A justificativa em primeira pessoa e os detalhes das 22 linhas estão em `docs/m9_round1_review.md`, referenciado pela análise M9 e pelo log de decisões de `reasoning.md`.
+
+**Status metodológico:** o relato é atribuído ao avaliador, não apresentado como adjudicação já realizada ou nova precisão calculada. Manter os seis erros como sua avaliação declarada, sem transformar os outros 16 em positivos automaticamente. Contagens sem pesos não determinam a variação da precisão ponderada; headings podem permanecer negativos sob a unidade linha. Preservar ambos os níveis de registro na revisão futura.
+
+Próxima etapa: recuperar contexto do mesmo JSONL e conferir texto/chave; criar artefato separado com julgamento original, contexto consultado, proposta revisada, categorias, justificativa, avaliador, data e decisão humana. Não sobrescrever originais nem transformar automaticamente testes/headings em positivos. Rever coerentemente a política de codificação, não só corrigir negativos selecionados. Linha e bloco devem ter avaliações distintas; mudança de unidade exige novas fronteiras e denominadores. As 300 linhas atuais serão diagnóstico/desenvolvimento, e uma versão revisada terá nova amostra de validação após congelamento das definições.
+
+O commit preparado é posterior à rotulagem: documenta a rodada e a decisão de revisão, não constitui pré-registro retroativo. A análise do 9.4 continua bloqueada, a revocação não é global, e não há conclusão de que a ponte seja conservadora. Nenhum rótulo foi adjudicado nesta atualização documental.
 
 ## Key findings
 

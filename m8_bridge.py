@@ -2,7 +2,7 @@
 #   Question:    Of the done-but-missing, how many are genuinely never implemented
 #                (vs renamed or created later)? Does accessibility make it worse?
 #   Data:        data/classification_results.csv + data/accessibility_requirements.csv
-#   Criterion:   classify_ref() 5 buckets (git log --diff-filter=A / --follow);
+#   Criterion:   classify_ref() six buckets, five with occurrences (git log --diff-filter=A / --follow);
 #                never rate by maturity and by accessibility
 #   Result:      never 54.5% (median 66.7% per repo); never/deleted inverts with
 #                maturity; a11y repos 60.4% never vs 41.5% without

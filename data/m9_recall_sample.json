@@ -1,0 +1,29 @@
+{
+  "kind": "conditional_recall",
+  "scope": "openspec",
+  "requested_n": 200,
+  "positive_source": "C:\\Users\\andre\\source\\repos\\msr-2027\\msr-2027-mining-challenge\\data\\accessibility_requirements.csv",
+  "positive_source_sha256": "2d653c970db8d6c9e0cc4e741db794a080310efa892d66bea2069d6900cf8961",
+  "extractor_sha256": "30a242165568bfea0850bc79c8ba4741aea2c36ee8f252c233ba31d74c5803d3",
+  "jsonl_source": "C:\\Users\\andre\\source\\repos\\msr-2027\\specmine-official\\data\\specmine\\specmine-zenodo\\specs.jsonl\\specs.jsonl",
+  "jsonl_sha256": "713dd590643e46f6418a04bef50dc9dd3aba7bac001f67be97480ff38d7ae69a",
+  "positive_population_n": 31792,
+  "eligible_specs": 9173,
+  "sampling": "Nonempty undetected lines; tool-stratified SRS without replacement via reservoir",
+  "limitation": "Conditional on specs with >=1 detected line; NOT global recall",
+  "seed": 42,
+  "population_n": 933522,
+  "sample_n": 200,
+  "strata": {
+    "openspec": 933522
+  },
+  "payload_sha256": "f11aff2300855c3a83c2069a80de0fd03fb687fed63ac15e71fd23b2d312eb27",
+  "human_columns": [
+    "label",
+    "comment",
+    "human_categories",
+    "label_2",
+    "comment_2"
+  ],
+  "schema_version": 1
+}
