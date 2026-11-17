@@ -97,7 +97,7 @@ with t3:
     phase("M3 - Census: does the gap exist at scale?")
     caption(
         "34,227 references (10.3% of the 332,168 done references with a resolvable anchor) are "
-        "marked done but have no code at the anchor commit - a population-level phenomenon. The missing rate is higher in active changes (17.7% vs 9.0% archived changes), but in absolute terms most missing tasks live in archived changes (73.5% vs 26.5%), because that group is far larger."
+        "marked done but have no code at the anchor commit - a population-level phenomenon. The missing rate is higher in active changes (17.7% vs 9.0% archived changes), but in absolute terms most missing references occur in archived changes (73.5% vs 26.5%), because that group is far larger."
     )
     show_png("chart_census.png")
 
@@ -111,19 +111,19 @@ with t4:
     show_png("chart_m4_discovery.png")
 
 with t5:
-    phase("M5 - Taxonomy: real file or path noise?")
+    phase("M5 - Taxonomy: path syntax")
     caption(
-        "91% of the done-but-missing are real file references (17,799 clean + 13,326 bare), 9% "
-        "are non-file noise. The 'missing' is real absence, not malformed paths."
+        "Approximately 91% have relative or bare forms with extensions (17,799 + 13,326); other forms "
+        "are not necessarily noise. Shape does not validate existence or resolver accuracy."
     )
     show_png("chart_taxonomy.png")
 
 with t6:
     phase("M6 - Accessibility: what do the specs ask?")
     caption(
-        "97,883 requirement lines across 10,717 repos; 27.1% are verifiable. Formal spec tools "
-        "(openspec 37.0%, speckit 35.6%) write testable accessibility requirements far more "
-        "often than informal specs (docs_embedded 8.9%)."
+        "97,883 candidate lines across 10,717 repos; 27.1% carry a lexical indicator. Selected tools "
+        "(openspec 37.0%, speckit 35.6%) carry that indicator more "
+        "often than docs_embedded (8.9%); candidates are not human-confirmed requirements."
     )
     show_png("chart_accessibility.png")
 
@@ -137,12 +137,13 @@ with t7:
     show_png("chart_m7_calibration.png")
 
 with t8:
-    phase("M8 - clone-classify + Bridge: how many are truly 'never'?")
+    phase("M8 - preliminary history categories and exploratory accessibility")
     caption(
-        "84% are genuinely absent at the anchor: 54% never + 30% written-then-removed. The "
-        "never/deleted composition inverts with maturity (churn in 0-star, non-implementation in "
-        "serious repos), and repositories with accessibility requirements report more 'never' in "
-        "every star bucket than the ones without - an association, not an effect."
+        "The procedure assigns 84% of observed references to never or deleted-before-anchor. "
+        "Category composition varies by repository popularity; these unweighted sample "
+        "proportions do not prove implementation status. Never means no addition detected in "
+        "recovered history. Clone failures limit coverage, including the 100+ star band. "
+        "Accessibility remains exploratory, with exposure requiring revision."
     )
     show_png("chart_outcomes.png")
     show_png("chart_by_bucket.png")
@@ -152,9 +153,9 @@ with t8:
 with td:
     phase("M9 - Discovery: the full arc (M0 -> M8)")
     caption(
-        "10.3% done-but-missing (17.7% change_proposal vs 9.0% archived) -> 91% real files -> 84% genuinely absent (54% never + 30% "
-        "deleted) -> the composition inverts with maturity -> accessibility correlates with "
-        "more never."
+        "Reference census: 10.3% absent, with 17.7% active versus 9.0% archived. "
+        "Path syntax does not validate existence. History categories are preliminary "
+        "and vary by popularity; accessibility remains exploratory, not task-level evidence."
     )
     for label, fname, meaning in [
         ("M0", "chart_m0_sample.png", "strongly right-skewed: skew 11.4"),
@@ -163,13 +164,14 @@ with td:
         ("M1", "chart_m1_tools.png", "the same tool dominates the full corpus"),
         ("M2", "chart_m2_pivot.png", "all 5,992 PRs merged -> scope to traceability"),
         ("M3", "chart_census.png", "34,227 = 10.3% done-but-missing; 17.7% change_proposal vs 9.0% archived"),
+        ("Paper", "chart_paper_gap.png", "reference-level census: total, active and archived denominators"),
         ("M4", "chart_m4_discovery.png", "exists_at_anchor is 0/1/2/NULL, not binary"),
-        ("M5", "chart_taxonomy.png", "91% real file references"),
+        ("M5", "chart_taxonomy.png", "91% relative/bare path forms with extensions"),
         ("M6", "chart_accessibility.png", "27.1% verifiable"),
-        ("M7", "chart_m7_calibration.png", "15.2% rename (bare filenames measure the resolver)"),
-        ("M8", "chart_outcomes.png", "84% genuinely absent (54% never + 30% deleted)"),
-        ("M8", "chart_by_bucket.png", "never/deleted inverts with maturity"),
-        ("M8", "chart_bridge.png", "accessibility -> more never"),
+        ("M7", "chart_m7_calibration.png", "15.2% path-string differences, not proven renames"),
+        ("M8", "chart_outcomes.png", "84% assigned never/deleted; preliminary unweighted sample"),
+        ("M8", "chart_by_bucket.png", "preliminary procedure-assigned categories by popularity; unweighted observed sample"),
+        ("M8", "chart_bridge.png", "exploratory detection vs never among absent references"),
         ("M8", "chart_bridge_repo.png", "repo-level never rate (Mann-Whitney, p reported in the figure)"),
     ]:
         st.markdown(f"**{label}** - {meaning}")

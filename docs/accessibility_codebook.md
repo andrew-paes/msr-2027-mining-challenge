@@ -2,6 +2,8 @@
 
 Version 1.0, fixed before human labeling, 2026-11-14.
 
+Historical round-1 codebook, preserved rather than revised to fit labels. The first committed record followed labeling; this is not proof of preregistration. Round-1 weighted precision was 54% (decision: rethink); this codebook does not certify detector approval. The v2 definition remains draft, and task-level association is blocked pending the gates in `m9_analysis_plan.md`.
+
 ## Purpose and scope
 
 Validate the precision and conditional recall of the **existing, frozen** eight-category vocabulary in `extract_accessibility.py`. This is a spec-line validation, not a WCAG conformance audit, an implementation assessment, or the task-level traceability analysis. Default scope is OpenSpec; `--tool all` creates a separate supplementary calibration, not an extension of the traceability population.

@@ -47,20 +47,20 @@ def main():
     ax.set_xticks(x)
     ax.set_xticklabels([f"{bucket} stars" for bucket in BUCKETS])
     ax.set_ylabel("never rate among the missing references")
-    ax.set_xlabel("repository star bucket (maturity)")
+    ax.set_xlabel("repository star bucket (popularity)")
 
     cs.legend(
         ax,
-        [("without accessibility requirements", cs.BLUE, ""),
-         ("with accessibility requirements", cs.VERMILLION, "///")],
+        [("without accessibility detection", cs.BLUE, ""),
+         ("with accessibility detection", cs.VERMILLION, "///")],
         loc="upper left",
         ncol=1,
     )
     cs.title(
         ax,
-        "Accessibility requirements go with more missing code",
+        "Exploratory never shares by accessibility detection",
         "share of the done-but-missing references classified as never, by star bucket "
-        "and by whether the repository states accessibility requirements",
+        "and repository-level lexical detection; not task-level exposure",
         width=76,
     )
 
@@ -69,9 +69,9 @@ def main():
         fig,
         "The accessibility group is higher in every bucket (by "
         f"{gap.min():.1f} to {gap.max():.1f} percentage points), but this is an "
-        "association in a sample: repositories that write accessibility requirements "
-        "aspire more than they implement, or they are simply the ones that write "
-        "requirements at all. Nothing here is causal.",
+        "unweighted observed comparison, not a causal effect. Never means no addition "
+        "detected in recovered history. Exposure requires revision; this is not "
+        "the task-level absence risk.",
     )
 
     fig.tight_layout()

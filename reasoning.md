@@ -1,8 +1,72 @@
 # Linha de raciocínio
 
-> **Arco.** Exploramos inicialmente os dois datasets do desafio (GitSkills e SpecMine) e escopamos o estudo em **SpecMine**, que reúne 17 ferramentas de *spec-driven development*, das quais ficamos com a **OpenSpec** (58,4% das specs), a única com a marcação "tarefa concluída" verificada contra um commit-âncora: a pergunta de rastreabilidade (spec→código, tarefas marcadas como concluídas mas sem código no commit) era a mais nova e apoiada pelo dado; o GitSkills ficou fora do escopo. Migramos do sample para o dataset completo e vimos, no censo (a população completa), que 10,3% das 332.168 tasks concluídas têm código ausente no commit-âncora, e que o gap se concentra na change ativa (17,7% vs 9,0% na change arquivada: taxas por grupo, cada uma sobre o próprio denominador, não parcelas dos 10,3%), ainda que, em números absolutos, a maioria dos ausentes (73,5%) esteja nas arquivadas, o grupo muito maior. Classificando essas referências, mostramos que 91% dessas 34.227 são arquivos reais (não ruído de path), que, na amostra M8, ao classificar por desfecho (`never`, `deleted_before_anchor`, `created_later`, `renamed`, `other`) as 1.298 referências dos repositórios clonados com sucesso, 84% se mostraram genuinamente ausentes (54,5% `never` + 29,5% `deleted_before_anchor`), que a composição dos resultados também varia entre as faixas de estrelas, e que, na amostra M8, repositórios com requisitos de acessibilidade apresentaram proporção agregada de `never` maior (60,4% vs 41,5%) e mediana por repositório também maior (70,7% vs 50,0%), mas sem evidência estatística para rejeitar a hipótese nula (Mann–Whitney U bilateral, p = 0,169), ficando como observação descritiva a investigar.
+<!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
+**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
 
-## Perguntas de Pesquisa
+**RQ1 — principal, censo por referência**
+
+Com que frequência as referências a código associadas a tarefas OpenSpec concluídas estão ausentes no commit-âncora, e como essa frequência varia entre mudanças ativas e arquivadas?
+
+**RQ2 — secundária, descritiva/preliminar**
+
+Como as referências ausentes da amostra M8, com caminhos relativos e extensão, são classificadas pelo procedimento de análise histórica, e como essa composição varia entre faixas de popularidade dos repositórios?
+
+**Canonical English wording**
+
+**RQ1:** How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
+
+**RQ2:** How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
+
+Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.
+<!-- END FROZEN RESEARCH QUESTIONS -->
+
+## Decisões vigentes para o short paper — 2026-11-15
+
+Este registro corrige a interpretação das sínteses históricas abaixo, sem alterar seus resultados numéricos ou os rótulos originais. Título acordado: **Done but Missing: Measuring the Reference-to-Code Gap in OpenSpec**. Não alegamos novidade absoluta, atribuição causal à IA ou falha comprovada de implementação.
+
+- **RQ1 (principal, censo):** frequência de referências de tarefas concluídas ausentes na âncora e variação por ciclo de vida. São 34.227/332.168 **referências**, não tarefas; o denominador histórico mantém 119 ambiguidades e exclui 8.746 refs sem âncora. Ativas: 9.062/51.174; arquivadas: 25.159/280.869; residual: 6/125.
+- **Forma não é existência:** 17.799 caminhos relativos com extensão e 13.326 nomes isolados com extensão somam aproximadamente 91% dos ausentes. Isso não valida arquivos reais, semântica ou resolução; os outros 9% não são necessariamente ruído.
+- **RQ2 (secundária, descritiva/preliminar):** manter as categorias atribuídas pelo procedimento M8, com escopo `relative_ext`, 1.298 referências/137 repositórios de 152 sorteados. Os 84% são a soma de `never` e `deleted_before_anchor`, não prova de não implementação. `never` é nenhuma adição detectada para o caminho no histórico recuperado. Falhas Git não distinguíveis de saída vazia e comparação temporal sem ancestralidade limitam a classificação; não reclassificamos nem validamos o algoritmo nesta entrega.
+- **Popularidade, não maturidade:** faixas 0–9, 10–99 e 100+ estrelas. `never` é 40,9%, 56,4% e 58,8%; em 0–9 `deleted_before_anchor` é 46,2%. Não usar “0 estrelas”, “repos sérios” ou inversão causal churn/não implementação.
+- **Acessibilidade:** fica exploratória, não uma RQ respondida. Os 60,4%/41,5% são proporções por referência com exposição por repositório; medianas/teste são por repositório. Os 97.883 candidatos e indicador lexical de 27,1% abrangem várias ferramentas e não são requisitos humanos confirmados. A rodada 1 OpenSpec mantém precisão ponderada 54%, decisão **repensar**, sem validar exposição task/repo-level ou outras ferramentas.
+- **M9 futuro:** unidade tarefa, Y=1 se ≥1 referência elegível ausente na âncora, desconhecido ≠ negativo. A ponte, a exposição final e o plano agrupado ainda precisam de implementação/validação. Não executar o 9.4, não introduzir `statsmodels` nem exigir GEE. `docs/m9_analysis_plan.md` registra decisões agora, não pré-registro retroativo; completar e commitar antes do 9.4.
+- **Entrega editorial (seleção atualizada em 2026-11-15):** `docs/short_paper_results.md` usa duas figuras existentes: `chart_paper_gap.png` para RQ1 (censo com contagens/denominadores, sem p-valores ou intervalos amostrais) e `chart_by_bucket.png` para RQ2 (categorias preliminares, proporções observadas não ponderadas por popularidade). Esta decisão substitui a seleção anterior de figura única. Resultados de acessibilidade ficam fora do short; `chart_outcomes.png`, `chart_bridge.png`, `chart_bridge_repo.png` e `chart_census.png` permanecem no projeto, fora do short. Não chamar 100+ de censo observado: todos os repos do frame foram sorteados, mas houve falhas. Limitações/futuro incluem outras ferramentas, inclusão por estrela × linguagem, não resposta de 15 repositórios e `bare_ext`. Não inferir motivo das falhas sem logs.
+
+Os trechos antigos que dizem “tasks” para o denominador do censo, “arquivos reais”, “genuinamente nunca implementado”, maturidade ou não implementação devem ser lidos como formulações históricas **substituídas pelas decisões acima**, não conclusões vigentes. O rascunho do short contém a redação corrigida; a receita e verificações ficam em `reproduction-steps.md`. Nenhum commit/push realizado nesta entrega.
+
+> **Arco vigente.** O estudo de rastreabilidade usa SpecMine/OpenSpec. O censo conta referências, não tarefas: 34.227/332.168 ausentes na âncora (10,3%), com 119 ambiguidades no denominador e 8.746 sem âncora excluídas. Ativas: 17,7%; arquivadas: 9,0%, mas 73,5% dos casos estão nas arquivadas. Aproximadamente 91% têm formatos relativo/nome com extensão, sem validação de existência. M8 descreve categorias atribuídas em 1.298 referências de 137 repos: 84% é soma de never/deleted, não implementação comprovada. Popularidade não é maturidade. Acessibilidade fica exploratória, detector em revisão; associação task-level não executada.
+
+## Estado vigente do piloto e da avaliação humana
+
+Piloto encerrado como desenvolvimento do instrumento: P06/P07 adjudicados, P03 não determinável e revisão operacional 1.2 congelada. Manifestações e retificações em `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\m8_pilot_adjudicacao.md`. **Sem nova auditoria humana nesta entrega**, sem amostra principal ou compromisso de 80 casos. RQ2 descreve saídas automáticas, não desempenho validado; o piloto não fornece precisão, kappa ou intervalos de desempenho. IA declarada pelos participantes apenas na revisão posterior, não no preenchimento original.
+
+Acessibilidade/M9 é frente histórica/futura separada, não bloco de resultados do short. A seleção atual contém duas figuras e a tabela global de categorias; cobertura M8 é documentada em tabela de suporte. Leituras bibliográficas e diagramação final continuam pendentes.
+
+## Desenho inicial da auditoria humana M8 — histórico/substituído
+
+**Os planos prospectivos desta seção foram substituídos pela decisão acima.** Preservados para rastrear a preparação do piloto, não para instruir nova avaliação.
+
+**Registro: 2026-11-15. Status: piloto preparado; julgamentos humanos ainda pendentes neste registro.**
+
+A classificação histórica M8 precisa ser auditada porque suas etiquetas dependem da resolução dos caminhos, do histórico Git recuperado e das regras de classificação. Uma categoria atribuída automaticamente não comprova, por si só, a trajetória do arquivo nem a ausência de implementação. A auditoria examinará separadamente a interpretação do caminho, seu estado na árvore da âncora e as evidências históricas; conferir esses aspectos na amostra M8 não valida automaticamente todo o censo de referências.
+
+Andrew e Letícia avaliarão inicialmente os mesmos casos **de forma independente**, sem consultar a etiqueta automática ou o julgamento do outro. Se avaliassem juntos desde o início, teríamos uma decisão coletiva, mas não conseguiríamos distinguir concordância inicial de influência durante a discussão. A separação não testa a competência dos avaliadores: permite preservar suas interpretações e identificar ambiguidades das regras e insuficiências das evidências. A etiqueta automática fica oculta para não servir de resposta esperada. Conhecimento prévio de um caso deve ser registrado, pois a cegueira não pode ser garantida retrospectivamente.
+
+O fluxo será **julgamento individual → preservação das respostas → comparação → discussão das divergências → decisão justificada ou não determinável**. As respostas originais não serão sobrescritas pelo consenso. Divergência não significa automaticamente erro de um avaliador, e concordância não prova validade: ambos podem compartilhar uma interpretação equivocada. Evidência insuficiente continuará como desconhecida, sem imputação de categoria e sem consenso artificial.
+
+O **piloto de sete casos é treinamento**, com seleção intencional para diversidade, não uma amostra probabilística de validação. Serve para aperfeiçoar o codebook, a apresentação das evidências e a estimativa de esforço antes da amostra principal. Seus casos serão excluídos dessa amostra e não serão usados para estimar precisão, kappa ou intervalos de desempenho de validação. O protocolo candidato explicita critérios que podem diferir das regras históricas do script; essas diferenças precisam ser distinguidas de falhas de execução na interpretação da auditoria.
+
+Os julgamentos deverão ser humanos, não respostas de IA apenas assinadas pelos avaliadores. Assistência específica sobre um caso, se ocorrer, deve ser registrada junto às limitações para avaliação de seu impacto. A preparação automatizada dos dossiês não constitui avaliação humana nem padrão-ouro. Esta auditoria não comprova implementação funcional, não avalia acessibilidade/M9 e **não altera as RQs congeladas**.
+
+O procedimento operacional, os campos de resposta e as instruções individuais estão em `docs/m8_audit_pilot.md`. Distribuir somente os pacotes individuais de `data/m8_audit_pilot_v2`, sem a pasta de coordenação. Comparação com etiquetas automáticas, eventual concordância na amostra principal e síntese de erros dependerão da conclusão dos julgamentos e do protocolo final; não são resultados já obtidos.
+
+## Histórico exploratório — não usar como conclusão vigente
+
+As seções seguintes preservam a sequência e interpretações históricas. Formulações antigas sobre arquivos reais, implementação, maturidade ou acessibilidade respondida estão substituídas pelo registro vigente no início e pelo rascunho do short. Citações e rótulos originais não foram reescritos para simular decisões anteriores.
+
+## Pergunta histórica de acessibilidade — fora das RQs do short
+
+Esta hipótese foi preservada como histórico exploratório; não é a pergunta vigente do paper.
 
 Entre as tarefas marcadas como concluídas, a probabilidade de apontar para código ausente no commit-âncora é diferente para as tarefas de acessibilidade em relação às demais?
 
@@ -264,6 +328,34 @@ O resultado caracteriza o detector sob a unidade linha, o codebook v1 e os julga
 
 ---
 
+### Diagnóstico bilateral com contexto: preparação, não reestimativa
+
+**Pergunta e desenho.** Para examinar possíveis mudanças nos dois sentidos (`0→1` e `1→0`), o pacote passou a incluir todos os 22 negativos e uma seleção aleatória de 20 dos 78 positivos. `m9_review_context.py` garante cobertura das oito categorias detectadas disponíveis, com semente 42 e preenchimento aleatório, sem escolher automaticamente casos considerados limítrofes. Os grupos A–D são a atribuição original do avaliador, não novos julgamentos. A receita, campos, comandos e verificações estão na seção correspondente de `reproduction-steps.md`; a fila interpretativa continua em `docs/m9_round1_review.md`.
+
+**Resultado da preparação.** Foram gerados 42 itens de 41 specs, com texto conferido no JSONL, contexto de ±3 linhas e hierarquia de headings. As oito categorias estão representadas nos 20 positivos selecionados; isso é cobertura diagnóstica, não representatividade de todos os 39 estratos positivos da rodada 1. Os campos de julgamento revisado, categorias, justificativa, avaliador, decisão linha versus bloco, data e versão permanecem vazios. Nenhum rótulo foi adjudicado e não há nova precisão calculada.
+
+**Limites e decisão.** A revisão é bilateral, mas não autoriza substituir os 42 rótulos para reestimar precisão. Os negativos têm inclusão um dentro dos negativos amostrais; os positivos têm seleção por cobertura seguida de sorteio, sem probabilidades individuais calculadas. O manifesto distingue essas probabilidades da fração selecionada. Para reestimativa consistente, revisar os 100 ou definir um estimador de duas fases. O pacote não avalia a amostra negativa de revocação, não muda sua limitação condicional e não libera o 9.4. A exibição dos julgamentos originais pode ancorar a revisão, portanto ela não é cega nem prova confiabilidade independente. Não foi produzido gráfico: esta etapa só prepara evidências para julgamento humano, sem resultado novo de validade.
+
+### Registro do rascunho de revisão fornecido pelo pesquisador
+
+Os 42 julgamentos revisados enviados na conversa foram aplicados somente aos campos de revisão de `data/m9_review_context.csv`, inicialmente com `reviewer=ai-draft`; o pesquisador depois alterou a identificação para `Andrew`. Andrew é o único revisor identificado, não um segundo avaliador independente. A origem do script como rascunho de IA permanece na proveniência, separada da identidade do revisor; a alteração não comprova nova adjudicação cega. Não há kappa intercodificador aplicável. `review_date=2026-11-14` é a data local de registro/aplicação, não uma data de avaliação anterior comprovada. Os rótulos da rodada 1 permanecem intactos. A proveniência específica está em `data/m9_review_draft_provenance.json`; a receita e os backups estão em `reproduction-steps.md`.
+
+**Resultado diagnóstico do rascunho:** uma mudança `0→1` em landingt-P L80 e nenhuma `1→0` nos 20 positivos selecionados. Há **11/42** itens marcados `block`: **10/22** negativos originais e **1/20** positivos originais. Dos negativos originais, **9/22** continuam `0` e têm `block`; o décimo é o único flip. Portanto, nove não é o total de `block`. Os outros **12/22** negativos têm `line_only` e continuam `0`. Não foram alterados julgamentos para forçar uma contagem esperada.
+
+Esses resultados descrevem o rascunho fornecido, não adjudicação humana independente, precisão corrigida ou demonstração de que a unidade domina a queda ponderada. Zero flips nos 20 positivos não comprova os 78 positivos originais. A identificação de autoria nos CSVs da rodada 1 não contém marca explícita de IA, mas ausência de marca não estabelece autoria humana; sua proveniência comprova apenas fornecimento pelo pesquisador e aplicação automatizada, não a origem cognitiva dos julgamentos. Nenhuma atribuição foi removida para aparentar avaliação humana. O próximo passo continua sendo confirmar/revisar o rascunho com contexto e autoria explicitamente registrada.
+
+### Decisão de investigar a v2: unidade-bloco, definição ainda draft
+
+**Motivação.** Os **9/22** negativos originais mantidos em `0` e marcados `block` motivam investigar a codificação por bloco lógico, com requisito e cenários subordinados. A proposta em inglês está em `docs/m9_v2_definition.md`: mantém as oito categorias e o mapeamento conceitual WCAG, propõe fronteiras estruturais sem sobreposição e regras semânticas de desambiguação, sem alterar o extrator v1. A unidade de codificação/amostragem será bloco; a unidade de rastreabilidade continuará referência atribuída a tarefa, com regra própria de atribuição ainda a fixar.
+
+**Ressalvas.** A contagem 9/22 é diagnóstico de um único revisor, não demonstra dominância da unidade na perda de precisão ponderada nem garante que os nove casos integrem blocos positivos válidos. Grupos A–D e `block` se sobrepõem: obsidian L449 pertence ao grupo A e aos nove casos, portanto a divisão causal 9 + 6 + 6 + 1 não é uma partição demonstrada. Conteúdo de acessibilidade vizinho só pode integrar a classificação quando pertencer ao bloco pelas fronteiras prospectivas, não por proximidade conveniente. Zero flips nos positivos selecionados não comprova ausência de permissividade no restante. Não há kappa nem nova precisão.
+
+**Decisão e estado.** Investigar v2, não aprová-la. O documento é **2.0-draft, não congelado**. A gramática inicial está implementada/testada no parser `2.0-draft.1`, mas faltam revisar suas limitações estruturais, atribuir contexto às tarefas e definir o classificador contextual e o plano amostral com denominadores, probabilidades e estimadores novos. Nenhuma amostra v2 foi sorteada e nenhum desempenho v2 foi medido. As 300 linhas e contextos consultados são desenvolvimento/diagnóstico; não constituem validação independente. O congelamento deverá anteceder a nova medição, com versões e commits explícitos. O 9.4 permanece bloqueado.
+
+**Execução estrutural de desenvolvimento.** `m9_block_segmentation.py` particionou as **8.657 linhas de 41 specs** que contêm os 42 itens em **2.766 registros primários**, sem lacunas/sobreposição e com hashes verificáveis. Foram mapeadas as 42 linhas; 34 caíram em requisito, três em cenário, duas em linha de tabela, uma em parágrafo, uma em lista e uma em estrutura não suportada. São resultados da gramática, não rótulos de acessibilidade nem medidas de acerto. Os **88 diagnósticos** compreendem 56 registros não suportados (código indentado/quote/estrutura com pipe) e 32 extensões de tabela com linha vazia entre cabeçalho e delimitador. Isso não mede a cobertura de todos os dialetos Markdown: estruturas internas a requisitos/cenários já absorvidos não são recursivamente diagnosticadas.
+
+**Regressão e transparência.** A primeira execução interrompeu antes de gravar artefatos porque obsidian L449 era `unsupported`, não uma linha de tabela: o arquivo tem uma linha vazia entre cabeçalho e delimitador. A extensão genérica foi então documentada e testada no material de desenvolvimento, com diagnóstico explícito. Na execução final, L449 ocupa somente `[449,449]`; L451 é um rótulo em negrito, não um heading Markdown, e não foi absorvido. O validador reconstrói a gramática para conferir integridade; não é avaliador independente das fronteiras. **37 testes passaram** (18 novos e 19 existentes). Não há gráfico de desempenho; a tabela de fronteiras em `docs/m9_blocks_development.md` facilita a inspeção sem sugerir validade estatística.
+
 ## Glossário
 
 | Termo | Definição exata |
@@ -311,3 +403,38 @@ O resultado caracteriza o detector sob a unidade linha, o codebook v1 e os julga
 | Nova amostra para validar versão revisada | Reutilizar as 300 linhas como validação independente | Exemplos atuais passam a material de desenvolvimento/diagnóstico |
 | Manter regra e limiares da rodada 1 | Alterar o corte depois de observar resultados | A decisão original é repensar; revisão não autoriza escolha pós-hoc |
 | Commit de transparência posterior aos rótulos | Chamar o commit de pré-registro anterior | Não existe evidência por commit da anterioridade da regra aos julgamentos |
+| Pacote bilateral: 22 negativos e 20 positivos aleatórios com cobertura | Revisar apenas negativos ou selecionar positivos subjetivamente limítrofes | Diagnosticar conservadorismo e permissividade sem antecipar novos rótulos |
+| Probabilidade dos positivos não calculada, registrada como vazia | Usar 20/78 como probabilidade individual | Cobertura de categorias produz inclusão desigual; fração selecionada não é probabilidade individual |
+| Pacote contextual somente diagnóstico, sem gráfico de validade | Recalcular precisão por substituição simples dos 42 itens | Revisão completa ou estimador de duas fases é necessário para reestimativa |
+| Andrew como único revisor, sem kappa intercodificador | Interpretar mudança de identificação como segundo avaliador independente | Identidade do revisor e origem assistida do rascunho são registradas separadamente |
+| Investigar definição v2 por bloco, ainda draft | Declarar dominância ponderada da unidade ou aprovar o detector sem nova avaliação | 9/22 casos motivam investigação, mas causas se sobrepõem e pesos diferem; nova amostra ainda não existe |
+
+## Auditoria de consistência — 2026-11-15
+
+### Fechamento delimitado do piloto M8 — decisão inicial de 15/11/2026 (substituída abaixo)
+
+Os parágrafos desta subseção preservam a sequência decisória anterior às manifestações e à escolha de escopo. Pendências e intenção de auditoria principal aqui descritas não são o estado vigente; ver a decisão final abaixo.
+
+Andrew aprovou seguir com revisão técnica, adjudicação curta e orçamento fechado para a auditoria principal, admitindo rodada adicional somente se necessária. Não confundir aprovação do processo com adjudicação humana de categorias. O registro canônico do diagnóstico, relatos, propostas e pendências é `docs/m8_audit_pilot_review.md`, sob `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`; dados verificáveis e hashes em `data/m8_audit_pilot_review_20261115.json` na mesma raiz.
+
+A revisão comparou comandos e resultados dos snapshots: registros compartilhados idênticos; apenas o clone inicial não tem equivalente v2. A mudança de numeração é fragilidade da preparação, não erro demonstrado de Andrew; ele informou ter seguido o protocolo, sem confirmar versão dos dossiês. Não reescrever suas citações nem repetir sete avaliações por mera renumeração. Andrew informou que Letícia avaliou em 15/11/2026 e errou a data: preservar CSV e registrar relato, sem inventar instantes UTC.
+
+P06 expõe regra ambígua para renomeação de entrada seguida de exclusão; P07, remoção na própria âncora. Propostas estão separadas e aguardam ambos os humanos. P03 pode permanecer desconhecido por âncora indisponível. Não exigir consenso artificial nem usar etiqueta automática como gabarito. Declarações de conhecimento prévio, independência e assistência continuam pendentes; o agente organiza evidência e propõe regras, não é terceiro avaliador humano.
+
+Tempo observado (82/143 minutos; medianas 12/21) torna 80 casos um compromisso prematuro. Fixar horas, desenho, tamanho e limites antes do sorteio; não escolher tamanho após resultado conveniente. Pequena rodada nova só se restar regra essencial inaplicável, com objetivo prévio e identidades excluídas da avaliação principal. Sem precisão, kappa ou IC de desempenho no treinamento. Preservar respostas, classificações e RQs; avançar escrita em paralelo. Contextos de exclusão reforçam que ausência não implica trabalho faltando. Não criar agora novo campo obrigatório de ação ou abrir M9.
+
+Critério de fechamento: rastreabilidade ou limites explícitos; adjudicação/registro de dúvida P06/P07; P03 desconhecido salvo complementação; protocolo operacional congelado sem ambiguidade essencial identificada; originais preservados. **Revisão técnica concluída não significa piloto já encerrado.** Ver procedimento e verificações no registro canônico e em `reproduction-steps.md`.
+
+Revisão transversal de README, documentação em docs, gráficos, alt texts e dashboard. Corrigidas sínteses de unidades, sintaxe versus existência, categorias versus implementação, popularidade versus maturidade e exposição lexical não validada. Gráficos históricos fora do short também receberam legendas/notas corrigidas, sem reclassificar dados. O código compartilhado rotula never como nenhuma adição detectada. M7 mostra diferenças de strings, não renomes comprovados. Teste histórico por repo é separado da H0 task-level e sem correção amostral. Dois gráficos permanecem selecionados para o short. Resultados/rótulos/proveniência originais preservados; sem execução do 9.4.
+
+### Decisão final de escopo e fechamento documental — 15/11/2026
+
+O responsável pelo estudo escolheu **RQ1 central e RQ2 descritiva das categorias atribuídas pelo procedimento, sem nova auditoria humana nesta entrega**. Isso substitui a intenção anterior de definir orçamento, tamanho e sorteio de uma auditoria principal. Não executar 80 casos nem exigir nova rodada para o short de 24/11/2026. Eventual avaliação futura do classificador requer plano próprio, sem tamanho prometido. As RQs congeladas permanecem idênticas.
+
+Contribuição: caracterização empírica da ausência de caminhos de código associados a tarefas OpenSpec concluídas, complementada por composição histórica atribuída pelo procedimento no recorte M8 e por popularidade. Artefato reproduzível é suporte, não comprovação de validade; novidade frente à literatura depende das leituras pendentes. Não inferir funcionalidade ausente, causas reais, primazia ou maturidade. Piloto é desenvolvimento do instrumento, não contribuição principal ou estimativa de desempenho.
+
+Manifestações atribuídas a Andrew Paes e Leticia Batista, ambas datadas de 15/11/2026, foram fornecidas pelo responsável pelo estudo: P06/P07 adjudicados como `deleted_before_anchor`, com ressalva de recriações/conflitos e inclusão explícita da própria âncora. P03 permanece `nao_determinavel`. Revisão operacional 1.2 congelada; não se presume que o script histórico implemente essas regras e nenhuma classificação automática foi substituída. Piloto encerrado, sem precisão, kappa ou IC de desempenho.
+
+Retificações posteriores confirmadas pelo responsável: Letícia preencheu em **15/11/2026**, não 16/11; ambos consultaram primeira versão/numeração. Ambos declaram ausência de conhecimento prévio específico, acesso às etiquetas, consulta recíproca e IA durante o preenchimento original. IA apenas na revisão posterior para gramática, formatação e coerência textual; identificador “ChatGPT 6.1 Sol” conforme informado. Não é verificação independente pelo agente. CSVs e timestamps originais preservados; não inventar UTC nem recalcular duração sem base.
+
+Parecer técnico e transcrições/retificações estão, respectivamente, em `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\m8_pilot_parecer_tecnico_v2.md` e `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\m8_pilot_adjudicacao.md`. O JSON técnico anterior permanece intacto e não registra a adjudicação. Bloco de acessibilidade foi retirado do rascunho do short, não dos registros históricos de M9. Próximo trabalho: conferir cálculos e figuras, ler os oito trabalhos e integrar método, discussão e limitações; sem M9, novas RQs, commit ou push.

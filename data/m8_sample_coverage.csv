@@ -1,0 +1,5 @@
+star_bucket,selected_repos,observed_repos,no_results_repos,classified_references
+0-9,50,44,6,247
+10-99,45,41,4,486
+100+,57,52,5,565
+Total,152,137,15,1298

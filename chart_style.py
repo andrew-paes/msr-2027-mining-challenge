@@ -66,7 +66,7 @@ PALETTE = {
 #: classification -> (colour, hatch, human label). Shared by every chart that
 #: shows a classification so the same class is the same colour everywhere.
 CLASSES = [
-    ("never", VERMILLION, "///", "never (never committed)"),
+    ("never", VERMILLION, "///", "never (no addition detected)"),
     ("deleted_before_anchor", BROWN, "...", "deleted before anchor"),
     ("created_later", BLUE, "", "created later"),
     ("renamed", GREEN, "", "renamed"),

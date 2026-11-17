@@ -70,8 +70,8 @@ def main():
         f"Sample v1.1: n = {cs.fmt_int(total)} specs; skew {skew_val:.1f}, mean "
         f"{mean_val:.0f}, median {median_val:.0f}, maximum {cs.fmt_int(n_lines.max())} "
         f"lines. The {cs.fmt_int(above)} specs above the 99th percentile "
-        f"({clip:.0f} lines) are clipped for display only. Right skew this strong is why "
-        "every comparison that follows uses non-parametric tests.",
+        f"({clip:.0f} lines) are clipped for display only. This distribution guides "
+        "summaries of spec length, not the choice of tests for other outcomes.",
     )
 
     fig.tight_layout()

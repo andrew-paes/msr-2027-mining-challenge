@@ -15,6 +15,7 @@ SAMPLE = Path(SAMPLE_SPECMINE_DATA)
 FULL = Path(SPECMINE_DATA)
 
 CHART_SOURCES = {
+    "chart_paper_gap.png": (FULL / "openspec_code_refs.parquet",),
     "chart_m0_sample.png": (SAMPLE / "spec_content_features.parquet",
                             SAMPLE / "spec_files.parquet"),
     "chart_m0_tools.png": (SAMPLE / "spec_files.parquet",),

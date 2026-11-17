@@ -1,0 +1,1203 @@
+{
+  "schema_version": 1,
+  "human_adjudication": "pending",
+  "input_sha256": {
+    "data/m8_audit_pilot/Andrew/P01.md": "cedd7118e91b128750f796cf887c45808e0dff572d7d2ff58a4ca1d84d328e86",
+    "data/m8_audit_pilot_v2/COORDENACAO_NAO_COMPARTILHAR/P01_raw_evidence.json": "0e9205d532c914e291de986bbc0174ba157effe8a1f2a74a709776da62c8af17",
+    "data/m8_audit_pilot_v2/Andrew/P01.md": "7305d4725d46b410a0347e8474df781609bcc5b337d617f02f5ca5790521f229",
+    "data/m8_audit_pilot_v2/Leticia/P01.md": "7305d4725d46b410a0347e8474df781609bcc5b337d617f02f5ca5790521f229",
+    "data/m8_audit_pilot/Andrew/P02.md": "9283dca51f5f46e8da4284ac5bfc20e9bc05a0aa6ee4f2b4df5798eaacbd7f2c",
+    "data/m8_audit_pilot_v2/COORDENACAO_NAO_COMPARTILHAR/P02_raw_evidence.json": "773ab758992bbc6f9a50be0455fe1658adde2b5b06a15180c93c47c2779d9526",
+    "data/m8_audit_pilot_v2/Andrew/P02.md": "6837b75ccb8e54f33673bf4f3a59aa63a256be2bffb66fb00efddb66f3332615",
+    "data/m8_audit_pilot_v2/Leticia/P02.md": "6837b75ccb8e54f33673bf4f3a59aa63a256be2bffb66fb00efddb66f3332615",
+    "data/m8_audit_pilot/Andrew/P03.md": "8f1793747912c9000f12c195424a7bf42959378c80601b0e45bc51144794b6b7",
+    "data/m8_audit_pilot_v2/COORDENACAO_NAO_COMPARTILHAR/P03_raw_evidence.json": "7a2beed4e1d36e27e7bf4710330cf4f699c9a66fd524aee76869861b9895876e",
+    "data/m8_audit_pilot_v2/Andrew/P03.md": "fe2404e8c19f15753c0e9d13e6a40d3a8bd681b30c8a8968eb20272035e29b6f",
+    "data/m8_audit_pilot_v2/Leticia/P03.md": "fe2404e8c19f15753c0e9d13e6a40d3a8bd681b30c8a8968eb20272035e29b6f",
+    "data/m8_audit_pilot/Andrew/P04.md": "f1210486f57c2aeb834e2ba0952fc9f3e54f38f864babe3a4a14f6a3092879e9",
+    "data/m8_audit_pilot_v2/COORDENACAO_NAO_COMPARTILHAR/P04_raw_evidence.json": "ff2093900666852542937b7c564305ccd7b6535cad07a197c4c6875db37fbf42",
+    "data/m8_audit_pilot_v2/Andrew/P04.md": "5fd3906105cb926322517f700228635374c1fc522a3f64994572548bea5ae5ed",
+    "data/m8_audit_pilot_v2/Leticia/P04.md": "5fd3906105cb926322517f700228635374c1fc522a3f64994572548bea5ae5ed",
+    "data/m8_audit_pilot/Andrew/P05.md": "1c940759ad7720fa81ec766608933880824eaa27401ee37308e2f2487e51109c",
+    "data/m8_audit_pilot_v2/COORDENACAO_NAO_COMPARTILHAR/P05_raw_evidence.json": "d41c9104d39b8681c9d16a468bcc0dfc7fd081e9d134445ede0a68cf462cc76e",
+    "data/m8_audit_pilot_v2/Andrew/P05.md": "aa0e65753ee7887a4a5534d6a5028fa45810851fed6a1b74db21c5258c4cb708",
+    "data/m8_audit_pilot_v2/Leticia/P05.md": "aa0e65753ee7887a4a5534d6a5028fa45810851fed6a1b74db21c5258c4cb708",
+    "data/m8_audit_pilot/Andrew/P06.md": "132c34c1e23189c6503885b50549b8f8cca2a149fd6855e3240caaa5cad5028e",
+    "data/m8_audit_pilot_v2/COORDENACAO_NAO_COMPARTILHAR/P06_raw_evidence.json": "5512905c4778c3036f259c0dde611445d15fbd64556f2448fce5bc0478271c57",
+    "data/m8_audit_pilot_v2/Andrew/P06.md": "3caf3c33dc2718fa202677718d1c402cb9a24c0a5e1aef831b6d8ce96105557a",
+    "data/m8_audit_pilot_v2/Leticia/P06.md": "3caf3c33dc2718fa202677718d1c402cb9a24c0a5e1aef831b6d8ce96105557a",
+    "data/m8_audit_pilot/Andrew/P07.md": "7a83230f790ee009154f9765b4a97933a6a3060f5a1a7d1fa99a601d5bdd3645",
+    "data/m8_audit_pilot_v2/COORDENACAO_NAO_COMPARTILHAR/P07_raw_evidence.json": "d36eb15a1ca22a53a8d3a1b0440567b1154db28b172e157969d5bf796faf0467",
+    "data/m8_audit_pilot_v2/Andrew/P07.md": "14132f85d98a680d44497ea314e5fbb489bf5807ccc2f6b5a146eb25586b7e43",
+    "data/m8_audit_pilot_v2/Leticia/P07.md": "14132f85d98a680d44497ea314e5fbb489bf5807ccc2f6b5a146eb25586b7e43",
+    "data/m8_audit_pilot_v2/Andrew/respostas_Andrew.csv": "da9a3685079077b61d2794972dbd27c59a4ba3e6ed01ddc6b6f37f0c98dea364",
+    "data/m8_audit_pilot_v2/Leticia/respostas_Leticia.csv": "c6ddaffe655ec69f6e51429fc0ca56fbbd5c94e2eedb1ccdd9f1e51dc5b76746"
+  },
+  "evidence": {
+    "P01": {
+      "mapping": [
+        {
+          "old_id": "E001",
+          "v2_id": null,
+          "command_sha256": "7d178e182e1e6d4e8267a94eda99e931c9adc3aaae1c4bb0ea473ba60baf94db",
+          "changed_fields": [],
+          "unmatched_command": [
+            "git",
+            "clone",
+            "--no-checkout",
+            "https://github.com/oonid/toko-rs.git",
+            "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs"
+          ]
+        },
+        {
+          "old_id": "E002",
+          "v2_id": "E001",
+          "command_sha256": "6c54fe977450be158eae7e4d63c1fec1aa7addb13538332f8d7e944a72257a9b",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E003",
+          "v2_id": "E002",
+          "command_sha256": "6b6d7cdf273402fa175a575bda9522e127f0828d14dfae8267e7de29ccd7fd20",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E004",
+          "v2_id": "E003",
+          "command_sha256": "a3410c35020e782059b9122fe872648b19066cefe4842ba25f72fd72677145cb",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E005",
+          "v2_id": "E004",
+          "command_sha256": "0b1baa5e2aba807ea5e01e8da7f11e15c4425cf014102a56ba8e1c2e8de1f47b",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E006",
+          "v2_id": "E005",
+          "command_sha256": "cd4815125914cd27eb55acf45ea2d3fe8701f019a49b0e28c58c71b3cdd18cef",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E007",
+          "v2_id": "E006",
+          "command_sha256": "99aa7006b6aad38af533090b50b022394bad5aac8fc8968db7bf0275c7f079a3",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E008",
+          "v2_id": "E007",
+          "command_sha256": "aefebe8d6f1cedd84bbaa1df4ac72f4ed475eb32e33a0061086bd5e71259a3e7",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E009",
+          "v2_id": "E008",
+          "command_sha256": "24796b488f45f15a33bb070d10a9e58a3dd6cb578833a0a4080e970e81b22960",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E010",
+          "v2_id": "E009",
+          "command_sha256": "92c121c182a5b4dec86686231e4db8dab040b77bfddade32c8c62636d8804440",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E011",
+          "v2_id": "E010",
+          "command_sha256": "abdeaaed430db8bc586a18bd282d55cab783067b18bf9de86695c92010437ef0",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E012",
+          "v2_id": "E011",
+          "command_sha256": "a79216994e10a841abdd5db66159299d94c8af7d7a283b755a696fff161dd45c",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E013",
+          "v2_id": "E012",
+          "command_sha256": "30ea08c61e024569b4dfcef003d5f72f632d6995a8f589051a972599e869f356",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E014",
+          "v2_id": "E013",
+          "command_sha256": "d46fd2c3c1d57c1e55315bbba56aa9678cc1802625ca8b74286eeab34927b4d0",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E015",
+          "v2_id": "E014",
+          "command_sha256": "2f7923e7c4c6ba74c4e9baf5ddcdbfeda7b5fa10934e7ee3a5cfbdf15178c28c",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E016",
+          "v2_id": "E015",
+          "command_sha256": "dab545d4f30647c005be3b3aeb86972ee306a5dcc11fc6cfeeee5eab9773c08d",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E017",
+          "v2_id": "E016",
+          "command_sha256": "70988bec1afe60f80f647976379e2191d14f0ec09f510aa0fdb9d3b3cea820f7",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E018",
+          "v2_id": "E017",
+          "command_sha256": "694464ea08e434bb36ea97ccba2ce6d60127f40d0a683d8c56d64ad138ed72f5",
+          "changed_fields": [],
+          "unmatched_command": null
+        }
+      ],
+      "v2_only_ids": [],
+      "v2_reviewer_packets_identical": true
+    },
+    "P02": {
+      "mapping": [
+        {
+          "old_id": "E001",
+          "v2_id": null,
+          "command_sha256": "8c7a784dc0bb87c04fc3222a51e457a94f4631219076f55bd1eb3088fb5b8971",
+          "changed_fields": [],
+          "unmatched_command": [
+            "git",
+            "clone",
+            "--no-checkout",
+            "https://github.com/SC0RED/sc0red-services.git",
+            "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\SC0RED__sc0red-services"
+          ]
+        },
+        {
+          "old_id": "E002",
+          "v2_id": "E001",
+          "command_sha256": "00cc8db124be6573b5bdaed0763cc67360ecfdf97783026d254a02b1136e9500",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E003",
+          "v2_id": "E002",
+          "command_sha256": "fc1a4660fe187bbb3795dddea6c52dcd364b261cded98ea825808d29cc46ea39",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E004",
+          "v2_id": "E003",
+          "command_sha256": "fff8e8936a354040978d9f06ee94ed20fea42888402bcd084004473bc5823064",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E005",
+          "v2_id": "E004",
+          "command_sha256": "7bca16040251f3bac9443bed071604d39721060e6481a76803d97ea86a102363",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E006",
+          "v2_id": "E005",
+          "command_sha256": "2eb77a6a089af30ba57d792fee43b43081baa74acbb52cb4c881e311e8dc5c8b",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E007",
+          "v2_id": "E006",
+          "command_sha256": "64f3917d13424997ef274d3f6e7df0de3ac0199d3719e754850b8d9226e2358b",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E008",
+          "v2_id": "E007",
+          "command_sha256": "d95f541ddcbc287e12fac795d56a945c8a852b0a016bd977c47bf4c1269af3ee",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E009",
+          "v2_id": "E008",
+          "command_sha256": "b217fec29562ab8d1fc80629b500cef84c1c778dca308b2f7322123f83e38d38",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E010",
+          "v2_id": "E009",
+          "command_sha256": "7f40fd55118df5f4d53c93db1d697e28d5027a98abe9dfa00a19b756b427fafc",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E011",
+          "v2_id": "E010",
+          "command_sha256": "00ab67af1583a064a935513286b8ad9c5dd244b31791084a48f9bdedf42cab1c",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E012",
+          "v2_id": "E011",
+          "command_sha256": "cc391d98a279dddf271fab8579cb9fdc15b9002fc061e16a989f4499e28511c5",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E013",
+          "v2_id": "E012",
+          "command_sha256": "f3ef170b5c3af493caa5fda20153c593c3ce7ed5ead44b203df6940ab5d2d600",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E014",
+          "v2_id": "E013",
+          "command_sha256": "5def8cae68a60ffe371db71db2b832ae87283b5af4c27e4ac30b2c4dd239fc20",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E015",
+          "v2_id": "E014",
+          "command_sha256": "d765ba6909751548f33c0d933506950f19a11499e603bb2f59abb0a36fdfb093",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E016",
+          "v2_id": "E015",
+          "command_sha256": "b9bdc89f6ed50e711ae3fc44472b1ebd30ffff9411a82ff7e059a6c41e7dcbb4",
+          "changed_fields": [],
+          "unmatched_command": null
+        }
+      ],
+      "v2_only_ids": [],
+      "v2_reviewer_packets_identical": true
+    },
+    "P03": {
+      "mapping": [
+        {
+          "old_id": "E001",
+          "v2_id": null,
+          "command_sha256": "2cab442393ddad2482c10dcf9124c50ba88ca8a91e7ea76688433360731f490d",
+          "changed_fields": [],
+          "unmatched_command": [
+            "git",
+            "clone",
+            "--no-checkout",
+            "https://github.com/carverauto/serviceradar.git",
+            "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\carverauto__serviceradar"
+          ]
+        },
+        {
+          "old_id": "E002",
+          "v2_id": "E001",
+          "command_sha256": "504cd51f5d3ad458bbd26bd8ce63c5c135eb13300472dd42ca0b3b23d66b493f",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E003",
+          "v2_id": "E002",
+          "command_sha256": "501ff3aa74676668bf20647bcaa9767365f3e5f0300865d94b83fff322871c3a",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E004",
+          "v2_id": "E003",
+          "command_sha256": "4535cfd7974944a2b101cd5aad3f107504871a406acbef0bacc6d99487325e00",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E005",
+          "v2_id": "E004",
+          "command_sha256": "3230233ff210f17f1bfa5dec46ac4f8d1df8808b7529951b3ef95610c2785b92",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E006",
+          "v2_id": "E005",
+          "command_sha256": "3b68981e39a0adc2caa8927ef31aa4d19238c088306364e2ed6933eff97f42bf",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E007",
+          "v2_id": "E006",
+          "command_sha256": "099ea5645e47609cdceb73ec120b0ef6e7e38bb24998b31d904022f6ab458148",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E008",
+          "v2_id": "E007",
+          "command_sha256": "97fd81049f950beb18af7bddd285e65900cf7c6d6838936ccdd80d0071983ab6",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E009",
+          "v2_id": "E008",
+          "command_sha256": "c0a25126e430206e71a574ae07247c261c36041c197ca7120bacd321e6cf3be0",
+          "changed_fields": [],
+          "unmatched_command": null
+        }
+      ],
+      "v2_only_ids": [],
+      "v2_reviewer_packets_identical": true
+    },
+    "P04": {
+      "mapping": [
+        {
+          "old_id": "E001",
+          "v2_id": null,
+          "command_sha256": "aeecd266bb0b2adf3011ce3afe507361c7c9c827308e2ac7e8ad259bb3398957",
+          "changed_fields": [],
+          "unmatched_command": [
+            "git",
+            "clone",
+            "--no-checkout",
+            "https://github.com/tatargabor/set-core.git",
+            "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\tatargabor__set-core"
+          ]
+        },
+        {
+          "old_id": "E002",
+          "v2_id": "E001",
+          "command_sha256": "0177102a20020d0ffd97d022df13aae853598d10931812512c0962521c7bd560",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E003",
+          "v2_id": "E002",
+          "command_sha256": "3c07cc5e8f1ad5ba9b18746739d58a81ee86109190e091d85befe01cc489f326",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E004",
+          "v2_id": "E003",
+          "command_sha256": "767bbc1d9d4f16f134edfcfb3f341470f695ed0564a87e44e9c089267b1fc668",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E005",
+          "v2_id": "E004",
+          "command_sha256": "7d4c836d615fe3963cd72a80d8510fc3e162bdbea8a4dc21d42ff4ae6889f6d9",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E006",
+          "v2_id": "E005",
+          "command_sha256": "43995f623ef414d19b34db188d31c6c9213f1f25e4a10b99c0023735ebbb0fd0",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E007",
+          "v2_id": "E006",
+          "command_sha256": "0e9b7e1939d75af4011b4480c999dad1cad0eace405c354bc7678f3d8362a4f5",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E008",
+          "v2_id": "E007",
+          "command_sha256": "6be6973d152f18a73d0ca51e277b76dc63efd2c50a880f293612de4cf8e29b9e",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E009",
+          "v2_id": "E008",
+          "command_sha256": "14224f1371b4cf6cd945ae1ac59a0050ba4c482a0256ac7bcf34851db84e45bd",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E010",
+          "v2_id": "E009",
+          "command_sha256": "3c51287034682df55a0fd32d286d9b879f49d8fbc72837af58115d8a96eac6ae",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E011",
+          "v2_id": "E010",
+          "command_sha256": "478578a370960e5f5def2b2592d990003d05824839fc4235cb01a2b316fa7f2c",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E012",
+          "v2_id": "E011",
+          "command_sha256": "693046680c7acf9db618f7c9ed2d90c7a80ed7b77fa63e914fdd5022742cc360",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E013",
+          "v2_id": "E012",
+          "command_sha256": "7a79044440a73c805183cbbc734896cd7ca6839d9434cc01a2498fe25f52eef9",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E014",
+          "v2_id": "E013",
+          "command_sha256": "ab702f68f7942149b5db9b7e21a59cf7c8cfd2f76c61eb8afaf38c9e2432fc40",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E015",
+          "v2_id": "E014",
+          "command_sha256": "5fef926882497b80e69dc1824d697a8529fb19f646a868217c275ac695627b60",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E016",
+          "v2_id": "E015",
+          "command_sha256": "5d879d7beb38cdb26c66896b7a6a08abadff7ddc2ef843110d5dc1d77958c065",
+          "changed_fields": [],
+          "unmatched_command": null
+        }
+      ],
+      "v2_only_ids": [],
+      "v2_reviewer_packets_identical": true
+    },
+    "P05": {
+      "mapping": [
+        {
+          "old_id": "E001",
+          "v2_id": null,
+          "command_sha256": "2187d0bdd7125dec7fa2ac00bf5a8a372fd97c826dc02535e7e5334c098b2605",
+          "changed_fields": [],
+          "unmatched_command": [
+            "git",
+            "clone",
+            "--no-checkout",
+            "https://github.com/victorzhuk/go-ent.git",
+            "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\victorzhuk__go-ent"
+          ]
+        },
+        {
+          "old_id": "E002",
+          "v2_id": "E001",
+          "command_sha256": "2ed513d1ba70b65e621ac1f6744eee6648e38ce972f472a2e93a79d8a0e4d2ee",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E003",
+          "v2_id": "E002",
+          "command_sha256": "3b27ecf7b6f1487d52082ba12dd20aafc5f7b6d7f72b5b6f6caddf6b0562597f",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E004",
+          "v2_id": "E003",
+          "command_sha256": "7345bcd721d28d54030fea1245a98f3cdaba6b7bcf9139bb61a9fa00427e2791",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E005",
+          "v2_id": "E004",
+          "command_sha256": "46fa16df219ff080d2d37de02ff2191326430e712de608329c7e2bc92db876a8",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E006",
+          "v2_id": "E005",
+          "command_sha256": "328f4a64ef3488fdce12058533cde3c02fbb95f16316ea14277b6e9ae2326801",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E007",
+          "v2_id": "E006",
+          "command_sha256": "dc3847fbc6953bf713de4ce0a7460dc51e8ed61c91b84b59d1c1092f0020c9b3",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E008",
+          "v2_id": "E007",
+          "command_sha256": "7ca12a2d922214a1bcd88ba177b12924e4ef5480baa5c648690905b0ef7ddf98",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E009",
+          "v2_id": "E008",
+          "command_sha256": "039e0938ad24b064384bf83012de1edf0ce8824ff57e30a73398a6a6d6df9463",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E010",
+          "v2_id": "E009",
+          "command_sha256": "bf3a621e365d0f419f9d3a68187c92f62e8cc7006cbfd839778b9ea2efca4321",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E011",
+          "v2_id": "E010",
+          "command_sha256": "47f7c8ad73ae16335b82186353f86463bdb056435d30e6bc724e0714ffdc48a6",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E012",
+          "v2_id": "E011",
+          "command_sha256": "ee6a2d8f74a93da753959dd395b9a1b10b78357fdf14989ef36b7124d42bbcf0",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E013",
+          "v2_id": "E012",
+          "command_sha256": "3cf4b8491dc88f3d5df857515308beab3e1570b6b0a80881e8af2f1a032a3157",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E014",
+          "v2_id": "E013",
+          "command_sha256": "9ad94a81228a125a6d252f24fd1648e7f5c3ff13fa1d630a9fecaee0d2320d10",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E015",
+          "v2_id": "E014",
+          "command_sha256": "f6e95a962135256ec80f6fb0d8621f47ae68a85424141f3b34439459430558bc",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E016",
+          "v2_id": "E015",
+          "command_sha256": "b3851e7cb1434af2f381a2f5c9c46a4010ccd963fde690931a8586fc3ea02d3c",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E017",
+          "v2_id": "E016",
+          "command_sha256": "261c16d1346e0291d23ce2bbfe2ba89c5cc48762b716c03dfd1638c5a43b9f5b",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E018",
+          "v2_id": "E017",
+          "command_sha256": "08c8643940deecee32181ab4f1e3d502c14e972c49b2459f8343a53ecf6ed893",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E019",
+          "v2_id": "E018",
+          "command_sha256": "f7a6b782495fc464010cd4443c8b2900b0f6ab016d295073cd4fe97278fbcc2b",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E020",
+          "v2_id": "E019",
+          "command_sha256": "aed3e4bb15c839af8bfa92563d8383deb7d308d9e62083f9fc70d76723d9c243",
+          "changed_fields": [],
+          "unmatched_command": null
+        }
+      ],
+      "v2_only_ids": [],
+      "v2_reviewer_packets_identical": true
+    },
+    "P06": {
+      "mapping": [
+        {
+          "old_id": "E001",
+          "v2_id": null,
+          "command_sha256": "b4f4dbd821d40fc6cc95ade936180cd65a8f4748c5717376c3c77580bb904387",
+          "changed_fields": [],
+          "unmatched_command": [
+            "git",
+            "clone",
+            "--no-checkout",
+            "https://github.com/BlackBeltTechnology/pi-agent-dashboard.git",
+            "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\BlackBeltTechnology__pi-agent-dashboard"
+          ]
+        },
+        {
+          "old_id": "E002",
+          "v2_id": "E001",
+          "command_sha256": "272e02bdc365bf04322968346d3b843f0d8cc650a090b28347a702ec3c32da67",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E003",
+          "v2_id": "E002",
+          "command_sha256": "b084d8e0d436554e413e3ba4aaa0131e8a69b115fc4e409e9103f2d92c533da1",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E004",
+          "v2_id": "E003",
+          "command_sha256": "4b6964f7dd5fe812a74917f699eb72c761fa380f4453c2c62e09caf5cbaed163",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E005",
+          "v2_id": "E004",
+          "command_sha256": "7bcf06e3dffb2f753f9cf658a73c07ec9fbc305b27bfe6f9475cbec6c9fd1b16",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E006",
+          "v2_id": "E005",
+          "command_sha256": "1a534d242f9b3ffcf852ac359ecfb7a3c3dec34bd16c1b6b74770de6df1023b7",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E007",
+          "v2_id": "E006",
+          "command_sha256": "5fec2a2fcb2f876378c9470dcd1dcff632443fba7fa9b8bc8816d0f2a85e9a73",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E008",
+          "v2_id": "E007",
+          "command_sha256": "2e20ed8040ecbedbe17f3ef0b691d95b21af343940992fa3be70f17aeff1afd6",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E009",
+          "v2_id": "E008",
+          "command_sha256": "2f23cbe6592a5b06ec541331c2dab7ce276cdf983f156d7270a7680231f79011",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E010",
+          "v2_id": "E009",
+          "command_sha256": "6e8fe5f7ec45d9192fa3e74c8c40c08c73e14e4939ebb05fcef52bb9a3bd413d",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E011",
+          "v2_id": "E010",
+          "command_sha256": "5358fa0ad68cc2d69fda00e16dc824d2fce2d442a610af1e88db61411f852bba",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E012",
+          "v2_id": "E011",
+          "command_sha256": "71ee50beb9dccac9957063e7410248c82aa954251c3f9a9c096987ba248ce988",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E013",
+          "v2_id": "E012",
+          "command_sha256": "8377ef7e577b695e6aba265174fb6123ec46fc11e343462b9c5dd891dca525c4",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E014",
+          "v2_id": "E013",
+          "command_sha256": "d65c6eabe556e00e9330b9fd163e19719f564bf318a96e73b41f874aa62997cc",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E015",
+          "v2_id": "E014",
+          "command_sha256": "1804d382698c62fb3bc5919e7ac142b29faabbbde23a4ac96364db7b6af5735c",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E016",
+          "v2_id": "E015",
+          "command_sha256": "6242b7d5ba6f2a550dc4319ba34791346906351b8f3c4e1377891735cf316b23",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E017",
+          "v2_id": "E016",
+          "command_sha256": "f8b58973a543fcbb7f89abf80985e2c7394de9dcacbfcbf1937901133952e226",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E018",
+          "v2_id": "E017",
+          "command_sha256": "930605949fed22c7cc233e70a1fb5e9af96844b7f3e5e378a1a9d94b338ec6dc",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E019",
+          "v2_id": "E018",
+          "command_sha256": "d23afff9f587ad73258b4d6993356996c8d9e55de4b2d965c91c2ebf6e4b72b4",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E020",
+          "v2_id": "E019",
+          "command_sha256": "e4ec0ca6ddec3b4276e3b63804a128d1ff10bbcc36cbd22a284bdc91206e6366",
+          "changed_fields": [],
+          "unmatched_command": null
+        }
+      ],
+      "v2_only_ids": [],
+      "v2_reviewer_packets_identical": true
+    },
+    "P07": {
+      "mapping": [
+        {
+          "old_id": "E001",
+          "v2_id": null,
+          "command_sha256": "c4c935812bb71ba48c4a4dffbd90c2321cc0ed3417fd42d9664d7714c733304a",
+          "changed_fields": [],
+          "unmatched_command": [
+            "git",
+            "clone",
+            "--no-checkout",
+            "https://github.com/victorGPT/vibeusage.git",
+            "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\victorGPT__vibeusage"
+          ]
+        },
+        {
+          "old_id": "E002",
+          "v2_id": "E001",
+          "command_sha256": "d8cbb96a68287aa7e508f08dceee50b0aecfb1f0015d234c13209a7eda9357f6",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E003",
+          "v2_id": "E002",
+          "command_sha256": "b6bfec796dd2a54957ae05bca7c01b80ce5ff976b59359af417f91e382f4bfd0",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E004",
+          "v2_id": "E003",
+          "command_sha256": "fd7b6407ac15eaec7bb7b31d245f929858317ba2e8c0f820235faea3dc2bb06b",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E005",
+          "v2_id": "E004",
+          "command_sha256": "d97c2ee4967cbd6da45dd6016209a1a6f4ac3bbd3655db5fcd504cf811a0cfaf",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E006",
+          "v2_id": "E005",
+          "command_sha256": "f39747af7d1c212fd602dc38d4c7c175ee5e4344c4b0175820bef7773d8bb716",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E007",
+          "v2_id": "E006",
+          "command_sha256": "5a3a67f64be516d36c261ae5180a86c12361a2b4f4ececb81f8a65d0d9f32703",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E008",
+          "v2_id": "E007",
+          "command_sha256": "0a1047e573dc2f0fea7cb4897709fbdb9e00e33b2e583b7271729db21aa74a8d",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E009",
+          "v2_id": "E008",
+          "command_sha256": "2a51113dd08b173f00bbc805f3d1e43287c2915098c7ec14e319d744656e3bd3",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E010",
+          "v2_id": "E009",
+          "command_sha256": "2909977c70754c81018684cc8598170552f4a3313d504bbb96b954907d0454f2",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E011",
+          "v2_id": "E010",
+          "command_sha256": "74d35202dcc1538a08aaaf61fb28f873f71b27e87338afb3c7533b8aa51b7fd1",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E012",
+          "v2_id": "E011",
+          "command_sha256": "19dca22289d467c460c6cfd5af96a950d79ffb4774c4bc09fc85c15dff46de37",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E013",
+          "v2_id": "E012",
+          "command_sha256": "b5dbfbfbbbeb6d1540e1c68c51abc58b3dd4f3240dd26919a16d87bdec3bdecc",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E014",
+          "v2_id": "E013",
+          "command_sha256": "93f866947d66799a9cc2e9ab9c7abface7d8588ffc50133227076bd6bfe1d788",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E015",
+          "v2_id": "E014",
+          "command_sha256": "cbea0d81186d3bfd3d8114a77d917626c60a102a8c73eab89b1c23a4383be94e",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E016",
+          "v2_id": "E015",
+          "command_sha256": "bb114247d4c0d2df2b5e349f09b3848b18c4441243e612ef55a311cdd780e698",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E017",
+          "v2_id": "E016",
+          "command_sha256": "e0e433f60d8afafe25d6aadb70843195a2fee645d46bd4c2c609987e8ffa7e10",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E018",
+          "v2_id": "E017",
+          "command_sha256": "e0e433f60d8afafe25d6aadb70843195a2fee645d46bd4c2c609987e8ffa7e10",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E019",
+          "v2_id": "E018",
+          "command_sha256": "4967de6a739791e611795e813421adfb0b82468d2d2d2c5e52ce990a0b147a3d",
+          "changed_fields": [],
+          "unmatched_command": null
+        },
+        {
+          "old_id": "E020",
+          "v2_id": "E019",
+          "command_sha256": "74f8f424d9b030fd7371ba568f74c9d45fc4b5702b6510d0e120f1f41493627a",
+          "changed_fields": [],
+          "unmatched_command": null
+        }
+      ],
+      "v2_only_ids": [],
+      "v2_reviewer_packets_identical": true
+    }
+  },
+  "answer_checks": {
+    "Andrew": {
+      "P01": {
+        "invalid_v2_ids": [
+          "E018"
+        ],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      },
+      "P02": {
+        "invalid_v2_ids": [
+          "E016"
+        ],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      },
+      "P03": {
+        "invalid_v2_ids": [
+          "E009"
+        ],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      },
+      "P04": {
+        "invalid_v2_ids": [
+          "E016"
+        ],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      },
+      "P05": {
+        "invalid_v2_ids": [
+          "E020"
+        ],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      },
+      "P06": {
+        "invalid_v2_ids": [
+          "E020"
+        ],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      },
+      "P07": {
+        "invalid_v2_ids": [
+          "E020"
+        ],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      }
+    },
+    "Leticia": {
+      "P01": {
+        "invalid_v2_ids": [],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": true
+      },
+      "P02": {
+        "invalid_v2_ids": [],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": true
+      },
+      "P03": {
+        "invalid_v2_ids": [],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      },
+      "P04": {
+        "invalid_v2_ids": [],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": true
+      },
+      "P05": {
+        "invalid_v2_ids": [],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": true
+      },
+      "P06": {
+        "invalid_v2_ids": [],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      },
+      "P07": {
+        "invalid_v2_ids": [],
+        "invalid_legacy_ids": [],
+        "duration_matches": true,
+        "empty_blockers": false
+      }
+    }
+  },
+  "comparison": {
+    "P01": {
+      "evidence_sufficient": {
+        "Andrew": "sim",
+        "Leticia": "sim"
+      },
+      "path_interpretation": {
+        "Andrew": "claro",
+        "Leticia": "claro"
+      },
+      "anchor_state": {
+        "Andrew": "ausente",
+        "Leticia": "ausente"
+      },
+      "history_category": {
+        "Andrew": "created_later",
+        "Leticia": "created_later"
+      }
+    },
+    "P02": {
+      "evidence_sufficient": {
+        "Andrew": "sim",
+        "Leticia": "sim"
+      },
+      "path_interpretation": {
+        "Andrew": "claro",
+        "Leticia": "claro"
+      },
+      "anchor_state": {
+        "Andrew": "ausente",
+        "Leticia": "ausente"
+      },
+      "history_category": {
+        "Andrew": "never",
+        "Leticia": "never"
+      }
+    },
+    "P03": {
+      "evidence_sufficient": {
+        "Andrew": "nao",
+        "Leticia": "nao"
+      },
+      "path_interpretation": {
+        "Andrew": "claro",
+        "Leticia": "claro"
+      },
+      "anchor_state": {
+        "Andrew": "nao_verificavel",
+        "Leticia": "nao_verificavel"
+      },
+      "history_category": {
+        "Andrew": "nao_determinavel",
+        "Leticia": "nao_determinavel"
+      }
+    },
+    "P04": {
+      "evidence_sufficient": {
+        "Andrew": "sim",
+        "Leticia": "sim"
+      },
+      "path_interpretation": {
+        "Andrew": "claro",
+        "Leticia": "claro"
+      },
+      "anchor_state": {
+        "Andrew": "ausente",
+        "Leticia": "ausente"
+      },
+      "history_category": {
+        "Andrew": "never",
+        "Leticia": "never"
+      }
+    },
+    "P05": {
+      "evidence_sufficient": {
+        "Andrew": "sim",
+        "Leticia": "sim"
+      },
+      "path_interpretation": {
+        "Andrew": "claro",
+        "Leticia": "claro"
+      },
+      "anchor_state": {
+        "Andrew": "ausente",
+        "Leticia": "ausente"
+      },
+      "history_category": {
+        "Andrew": "deleted_before_anchor",
+        "Leticia": "deleted_before_anchor"
+      }
+    },
+    "P06": {
+      "evidence_sufficient": {
+        "Andrew": "sim",
+        "Leticia": "parcial"
+      },
+      "path_interpretation": {
+        "Andrew": "claro",
+        "Leticia": "claro"
+      },
+      "anchor_state": {
+        "Andrew": "ausente",
+        "Leticia": "ausente"
+      },
+      "history_category": {
+        "Andrew": "deleted_before_anchor",
+        "Leticia": "nao_determinavel"
+      }
+    },
+    "P07": {
+      "evidence_sufficient": {
+        "Andrew": "parcial",
+        "Leticia": "parcial"
+      },
+      "path_interpretation": {
+        "Andrew": "claro",
+        "Leticia": "claro"
+      },
+      "anchor_state": {
+        "Andrew": "ausente",
+        "Leticia": "ausente"
+      },
+      "history_category": {
+        "Andrew": "nao_determinavel",
+        "Leticia": "nao_determinavel"
+      }
+    }
+  },
+  "equal_answer_counts": {
+    "evidence_sufficient": 6,
+    "path_interpretation": 7,
+    "anchor_state": 7,
+    "history_category": 6
+  },
+  "time": {
+    "Andrew": {
+      "total_minutes": 82.0,
+      "median_minutes": 12.0
+    },
+    "Leticia": {
+      "total_minutes": 143.0,
+      "median_minutes": 21.0
+    }
+  }
+}

@@ -68,7 +68,7 @@ def main():
         "; ".join(f"{cs.word(t)} {cs.fmt_int(s)} of {cs.fmt_int(f)}"
                    for t, s, f, _ in rows)
         + ". The sample cannot carry a census of the spec layer, but the pull-request "
-        "layer is usable as-is.",
+        "layer has much higher coverage, not demonstrated freedom from selection bias.",
     )
 
     fig.tight_layout()

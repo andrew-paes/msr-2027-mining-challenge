@@ -1,5 +1,25 @@
 # MSR 2027 Mining Challenge — SpecMine discovery walkthrough
 
+<!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
+**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
+
+**RQ1 — principal, censo por referência**
+
+Com que frequência as referências a código associadas a tarefas OpenSpec concluídas estão ausentes no commit-âncora, e como essa frequência varia entre mudanças ativas e arquivadas?
+
+**RQ2 — secundária, descritiva/preliminar**
+
+Como as referências ausentes da amostra M8, com caminhos relativos e extensão, são classificadas pelo procedimento de análise histórica, e como essa composição varia entre faixas de popularidade dos repositórios?
+
+**Canonical English wording**
+
+**RQ1:** How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
+
+**RQ2:** How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
+
+Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.
+<!-- END FROZEN RESEARCH QUESTIONS -->
+
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![MSR 2027](https://img.shields.io/badge/MSR-2027-red.svg)](https://2027.msrconf.org/track/msr-2027-mining-challenge)
@@ -9,15 +29,14 @@ A reproduction-ready walkthrough of a discovery on the
 (spec-driven development), one of the two datasets offered in the **MSR 2027
 Mining Challenge**. The other dataset, **GitSkills** (agent skills), was explored
 and then scoped out: the traceability question that SpecMine supports was both
-the most novel and the most data-supported, so this repository is SpecMine-only
+supported by the available fields, so this repository is SpecMine-only
 (GitSkills appears below only as the scoped-out alternative).
 
-**The central result.** Of the 332,168 spec tasks marked *done* with a resolvable
-anchor commit, **10.3%** (34,227) have no code at that commit, concentrated in active change proposals (17.7% vs 9.0% archived). Of those, **91%**
-are genuine file references (not path noise), and **84.0%** are genuinely absent
-— **54.5% never written on any branch**, 29.5% written then removed — with the
-never/deleted composition inverting with repository maturity, and accessibility
-requirements correlating with more "never".
+**The central result.** Among 332,168 references attached to completed OpenSpec tasks with a non-null anchor, 34,227 (10.3%) were recorded as absent. The denominator includes 119 ambiguous states; 8,746 completed references without an anchor are excluded. Active and archived rates are 17.7% and 9.0%. These are reference counts, not distinct tasks or proof of implementation failure.
+
+Approximately 91% of absent references have relative-path-with-extension or bare-filename-with-extension forms; syntax does not validate existence or resolution. The preliminary M8 procedure assigned 54.5% of 1,298 observed relative-path references to `never` and 29.5% to `deleted_before_anchor`. Their 84% sum is not proof of non-implementation. These unweighted results cover 137 of 152 sampled repositories; popularity is not maturity. Accessibility is a separate historical/future workstream, outside this short; its validation records do not establish task/repository exposure.
+
+**Short-paper scope.** RQ1: reference absence by lifecycle (census). RQ2: procedure-assigned history categories (descriptive/preliminary). **No new human audit in this delivery.** The seven-case pilot is closed as instrument development, not classifier performance validation; decisions are recorded in `docs/m8_pilot_adjudicacao.md`. Use only `data/chart_paper_gap.png` and `data/chart_by_bucket.png`; supporting M8 coverage is in `docs/m8_sample_coverage.md`. See `docs/short_paper_results.md`. Accessibility/M9 results are outside this short; its separate decisions remain in `docs/m9_analysis_plan.md`. The M9 discovery gallery is a historical project walkthrough, not the paper's result selection.
 
 ## The discovery, step by step (M0–M9)
 
@@ -32,10 +51,10 @@ isolation:
 | M2 | `m2_pivot.py` | Which question does the data support? | all 5,992 PRs merged → traceability |
 | M3 | `m3_census.py` | Does the gap exist at scale, and where? | 34,227 = 10.3%; 17.7% change_proposal vs 9.0% archived |
 | M4 | `m4_discovery.py` | Is `exists_at_anchor` binary? | 0 / 1 / 2 / NULL — under-documented |
-| M5 | `m5_taxonomy.py` | Real file or path noise? | 91% real files |
-| M6 | `m6_accessibility.py` | Are accessibility reqs verifiable? | 27.1% |
+| M5 | `m5_taxonomy.py` | What path forms occur? | 91% relative/bare forms with extensions |
+| M6 | `m6_accessibility.py` | Which candidates carry the lexical indicator? | 27.1% |
 | M7 | `m7_calibration.py` | How much is path normalization? | 15.2% |
-| M8 | `m8_bridge.py` | How many are truly "never"? | 54.5% never; inverts with maturity |
+| M8 | `m8_bridge.py` | Which history categories are assigned? | 54.5% assigned never; varies by popularity |
 | M9 | `m9_discovery_summary.py` | The whole arc | — |
 
 Run any milestone to reproduce its number:
@@ -47,7 +66,7 @@ py m1_sample_full.py
 py m9_discovery_summary.py
 ```
 
-Each milestone follows the same three-tier bootstrap: (1) a **committed CSV**
+Depending on the milestone, available execution paths include: (1) a **committed CSV**
 fast path, (2) **regeneration** from the raw data if the CSV is missing, and (3)
 a **friendly message** pointing at the missing dataset if neither is available.
 Milestones that produce a chart also report whether that chart is *stale*
@@ -146,8 +165,7 @@ committed so results can be checked without re-running the expensive stages.
 ### The commands
 
 `make charts` re-runs the whole chain in dependency order — `taxonomy.py`,
-`extract_accessibility.py`, `clone_classify.py`, then the fourteen `chart_*.py` — so every
-CSV and every PNG is regenerated from the current dataset. It is the canonical
+`extract_accessibility.py`, `clone_classify.py`, then the fifteen chart-generation scripts — using current inputs and reusing saved frame/sample artifacts where present. It can overwrite historical derived outputs; archive them before intentionally rerunning extraction or classification. It is the canonical
 answer to "the data changed; make the pictures match."
 
 `make clone` (≡ `py clone_classify.py --clone-only`) materializes the clone-classify frame and
@@ -176,19 +194,11 @@ repositories are *mutable*: commits are added, history is rewritten (force-push)
 and repositories are deleted or renamed. Two runs that re-clone from scratch on
 different dates can therefore classify the same `anchor_sha` differently — a
 commit that is "created later" today can be "never" tomorrow if the branch was
-deleted. This is the single non-deterministic step, and it is isolated from the
-deterministic ones for exactly that reason. To bound the effect:
+deleted. Frame order also affects redraws; preserve the saved frame and sample.
 
-- **Frozen clones.** `clone_repo()` is idempotent: it reuses any repository
-  already under `clones/` (verified with `git rev-parse --verify HEAD`) and only
-  clones the missing ones. Re-running `make classify` (or `make charts`) on the
-  same checkout reproduces `classification_results.csv` exactly; the non-determinism
-  appears only if you delete `clones/` and re-clone.
-- **`ALL_BRANCHES = True`.** "never" is the conservative reading — the path was
-  never committed on *any* ref, so an unmerged feature branch counts as
-  implemented, not missing.
-- **A fixed, seeded sample.** Classification runs on a stratified sample (below),
-  so re-runs target the same repositories.
+- **Reused clones are not a preservation guarantee.** The script reuses repositories with a valid HEAD, without certifying completeness or immutability. Changed local clones, previously failed repos becoming available, and Git errors can affect reruns. Archive evidence before intentional reclassification.
+- **`ALL_BRANCHES = True`.** The search uses recovered refs, not all historical or inaccessible branches. `never` means no addition detected for the resolved path. It is not proof of non-implementation or a demonstrated conservative bias.
+- **A saved sample.** Reuse the committed frame and sample. Seed 42 alone does not stabilize unordered SQL output or reconstruct probabilities of inclusion.
 - **Failures are recorded, not guessed.** A repository that cannot be cloned
   (deleted, renamed, made private, network error) is listed at the end of the run
   and excluded from the denominators.
@@ -208,16 +218,11 @@ deterministic ones for exactly that reason. To bound the effect:
 `10–99`, `100+`), and draws a fixed number of repositories per bucket —
 `TARGETS = {"0-9": 50, "10-99": 45, "100+": 57}` — allocated proportionally to
 the dominant language within each bucket (largest-remainder). The draw uses a
-fixed seed (`SEED = 42`), so `data/classification_sample.csv` is reproducible; the `100+`
-bucket is a census (57 = every qualifying repository), not a sample. In the run
-committed here the sample is 152 repositories (50/45/57); 15 failed to clone and
-were excluded, leaving 137 classified repositories and 1,298 references. All
-"never / deleted / …" rates are therefore sample estimates, with the `100+`
-bucket exhaustive.
+fixed seed (`SEED = 42`), but exact redraws also depend on frame order. Saved frame and sample files preserve the actual selection. All 57 eligible 100+ repositories were selected, but five have no results. Overall, 137 of 152 selected repositories yielded 1,298 classified references. These are unweighted observed proportions, not a census of any complete star band or population estimates. Weighting requires star-band/language inclusion probabilities and nonresponse treatment.
 
 ## Chart accessibility, legibility and consistency
 
-The fourteen figures are generated, not hand-tuned, and they all go through
+The fifteen figures are generated, not hand-tuned, and they all go through
 `chart_style.py` — one set of type sizes, one palette, one way of writing a
 title, a label and a footnote. The rules are executable: `make check`
 (`check_charts.py`) fails when a figure breaks one of them.
@@ -225,7 +230,7 @@ title, a label and a footnote. The rules are executable: `make check`
 | Rule | Why | Where |
 |---|---|---|
 | Alt text for every figure, embedded in the PNG (`Description`) and in `data/chart_alttext.json` | a screen reader gets the finding, not a file name | `chart_style.alt_text`, `check_charts.py` |
-| The dashboard prints that alt text as the figure caption and offers the table behind it | the numbers stay reachable without seeing the picture | `app.py`, `chart_tables.py` |
+| The dashboard prints alt text; 14 walkthrough figures have tables, and the additional paper figure has a separate audit CSV | the numbers stay reachable without seeing the picture | `app.py`, `chart_tables.py` |
 | Every palette colour ≥ 3:1 against white, and every filled shape carries a dark outline | WCAG 1.4.11 (non-text contrast): a segment boundary has to be perceivable | `chart_style.PALETTE`, `check_charts.py` |
 | The two dominant classes add a hatch texture and every wide segment is labelled | WCAG 1.4.1 (use of colour): colour is never the only channel | `chart_style.CLASSES`, `chart_by_bucket.py` |
 | Body text 11 pt, 200 dpi, figure width 7.4–10.6 in | readable in a ~1200 px container instead of upscaled or shrunk | `chart_style.apply_style` |
@@ -308,3 +313,15 @@ Challenge track: <https://2027.msrconf.org/track/msr-2027-mining-challenge>
 
 The underlying datasets are released under their own licenses (SpecMine: CC BY 4.0,
 with file contents under each source repository's license).
+
+## Focused verification without re-cloning
+
+```powershell
+python -B chart_paper_gap.py
+python -B chart_by_bucket.py
+python -B check_charts.py
+python -B -m unittest test_chart_paper_gap test_m9_block_segmentation test_m9_validation test_m9_review_context -q
+python -B test_app.py
+```
+
+Use individual chart scripts to refresh images from fixed CSVs. Do not run `make charts` merely to edit wording: it also extracts data and runs mutable Git classification. Saved frame/sample files are essential because seed 42 alone does not stabilize an unordered SQL frame. Population estimates need star-band/language inclusion probabilities and nonresponse treatment; even the 100+ band has incomplete observed coverage.

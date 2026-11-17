@@ -18,7 +18,7 @@ ORDER = ["clean_path", "bare_filename", "non_file"]
 LABELS = {
     "clean_path": "clean relative path",
     "bare_filename": "bare filename (basename only)",
-    "non_file": "non-file (glob, absolute or no extension)",
+    "non_file": "other forms (glob, absolute or no extension)",
 }
 BLUE_HATCH = {"clean_path": "", "bare_filename": "///", "non_file": ""}
 
@@ -51,17 +51,17 @@ def main():
 
     cs.title(
         ax,
-        "Almost all of the missing are real file references",
-        f"taxonomy of the {cs.fmt_int(total)} done-but-missing references; blue = real "
-        "file reference (hatched when only the basename is given), grey = not a file",
+        "Path formats of references recorded as absent",
+        f"syntax of {cs.fmt_int(total)} done-but-missing references; "
+        "hatched bars indicate bare filenames, not validated paths",
         width=78,
     )
 
     cs.source_note(
         fig,
         "The taxonomy is a pure function of each path string (taxonomy.classify_path, "
-        "reused by M5 and M7 so the definition cannot drift). Only the non-file class is "
-        "noise; the missing is a real absence of code, not malformed references.",
+        "reused by M5 and M7). Shape does not validate existence, meaning or resolver "
+        "accuracy; other forms are not necessarily noise.",
     )
 
     fig.tight_layout()

@@ -2,6 +2,8 @@
 
 ## Estado e proveniência
 
+Atualização de estado em 15/11/2026: a rodada 1 foi registrada no commit `d1baabd`, posterior à rotulagem. O futuro “ocorrerá” no registro histórico abaixo descreve aquele momento, não uma pendência atual. Resultados/rótulos permanecem congelados; associação task-level não executada. O plano vigente está em `m9_analysis_plan.md`.
+
 Registro posterior à observação dos resultados, em 14/11/2026. Este documento não é um pré-registro e não substitui o plano prospectivo necessário antes do 9.4. A regra de decisão foi escrita no fluxo de trabalho antes da aplicação dos rótulos; seu primeiro registro em commit nesta entrega ocorrerá depois da rotulagem. Não há comprovação por commit de anterioridade aos rótulos.
 
 Os julgamentos foram fornecidos pelo pesquisador na conversa e aplicados sem adjudicação pelo agente. A precisão tem 100 julgamentos explícitos; a amostra negativa tem quatro positivos explícitos e 196 negativos por instrução do pesquisador. Não houve segundo avaliador independente. Os arquivos `data/m9_vocab_sample.csv` e `data/m9_recall_sample.csv` são a rodada 1 encerrada e não devem ser sobrescritos durante a revisão. A proveniência e os hashes estão em `data/m9_user_labels_provenance.json`; `data/m9_labels_before_user` preserva os arquivos anteriores à rotulagem, não uma avaliação independente. O script auxiliar de aplicação foi removido a pedido do pesquisador; seu hash no registro é apenas uma referência histórica, não um arquivo atualmente disponível.
@@ -75,13 +77,19 @@ As chaves completas abaixo correspondem aos negativos da rodada 1. A coluna de j
 
 ## Procedimento futuro de revisão
 
-1. Recuperar o texto original e contexto local do JSONL usando o mesmo SHA16 e linha; verificar correspondência com o CSV. Proposta: até cinco linhas antes/depois, ampliando até o cenário/seção quando necessário e registrando o intervalo efetivamente consultado.
+1. Preparação implementada em `m9_review_context.py`: recuperar o texto original e contexto local do JSONL usando o mesmo SHA16 e linha; exigir correspondência com o CSV e metadados. O pacote bilateral inclui todos os 22 negativos e 20 positivos aleatórios com cobertura das oito categorias detectadas, semente 42 e janela inicial de três linhas antes/depois. A hierarquia de headings acompanha cada item; ampliar manualmente o contexto quando necessário e registrar o intervalo adicional consultado, sem inferir automaticamente um bloco como nova unidade. A receita e a execução estão em `reproduction-steps.md`; a justificativa e os limites analíticos, na seção M9 de `reasoning.md`.
 2. Criar um artefato separado com chave, texto, intervalo/contexto, rótulo e comentário originais, grupo proposto, rótulo revisado proposto, categorias propostas, justificativa, avaliador, data, versão do codebook e decisão final. Campos novos ficam vazios até julgamento humano.
 3. Examinar se o teste expressa comportamento de acessibilidade ou usa um atributo apenas instrumentalmente. Formato GIVEN/WHEN/THEN não determina o rótulo sozinho.
 4. Manter separados o julgamento da linha sob v1 e uma eventual interpretação do bloco. Um heading pode continuar negativo para a unidade linha, mesmo que o bloco seja positivo. Mudar para bloco exige definir fronteiras, deduplicação, universo e denominadores novos; não é só relabeling.
 5. Não converter automaticamente os grupos B, C ou D em positivos. Registrar inclusive decisões de manter `0`. Se só o avaliador original revisar, chamar de revisão intra-avaliador, não confiabilidade independente. Kappa após adjudicação não estima a concordância inicial.
-6. A fila dos 22 é diagnóstico direcionado, não amostra representativa adicional. Para uma avaliação contextualizada consistente, será necessário examinar também a política aplicada aos positivos e aos negativos da amostra de revocação. Não substituir só os negativos e apresentar o resultado como nova avaliação independente.
+6. Os 42 itens constituem diagnóstico bilateral, não nova aprovação. Os 22 negativos têm inclusão igual a um dentro dos negativos da rodada 1; as probabilidades individuais dos positivos com cobertura de categorias não foram calculadas. A fração 20/78 não é essa probabilidade. Não substituir simplesmente 42 rótulos para recalcular precisão: revisar os 100 ou definir formalmente um estimador de duas fases. Também será necessário examinar a política aplicada à amostra de revocação. O pacote exibe os julgamentos e grupos originais, portanto não é uma avaliação cega independente.
 7. Só então decidir entre desambiguação lexical, contexto, revisão do codebook, mudança de unidade ou combinação. As 300 linhas atuais tornam-se material de diagnóstico/desenvolvimento. Congelar a nova definição antes de avaliar outra amostra aleatória, sem reutilizar as 300 como validação independente; registrar exclusões e eventual mudança do universo-alvo.
+
+## Estado posterior: rascunho contextual aplicado, confirmação pendente
+
+O pacote de 42 itens recebeu os campos enviados pelo pesquisador, identificados como `Andrew`, em `data/m9_review_context.csv`. A data 2026-11-14 é de registro local. O pacote anterior está em `data/m9_review_before_draft`; a proveniência posterior está em `data/m9_review_draft_provenance.json`. Não houve adjudicação humana independente nem alteração da rodada 1. A contagem detalhada é um flip para cima, zero para baixo e 11 itens `block`; nove corresponde somente aos negativos que continuam `0` e têm `block`. A receita consta em `reproduction-steps.md`, e a interpretação em `reasoning.md`, sem recalcular precisão.
+
+A identificação inicial era `ai-draft`; Andrew foi posteriormente identificado pelo pesquisador como único revisor, não independente, sem kappa intercodificador. O hash atual foi reconciliado na proveniência com preservação do anterior no histórico, sem apagar a origem do rascunho. A investigação de blocos agora tem uma definição separada em `m9_v2_definition.md`, ainda draft e sem nova amostra; ela não converte automaticamente os casos vizinhos em positivos nem confirma uma decomposição causal exclusiva dos 22 negativos.
 
 ## Limites do commit de transparência
 

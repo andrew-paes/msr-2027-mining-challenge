@@ -54,6 +54,7 @@ charts:
 	$(PYTHON) chart_m1_tools.py
 	$(PYTHON) chart_m2.py
 	$(PYTHON) chart_census.py
+	$(PYTHON) chart_paper_gap.py
 	$(PYTHON) chart_m4.py
 	$(PYTHON) chart_taxonomy.py
 	$(PYTHON) chart_accessibility.py

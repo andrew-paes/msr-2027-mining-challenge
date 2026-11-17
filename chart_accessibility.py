@@ -48,7 +48,7 @@ def main():
     )
     cs.pct_axis(ax, "x", 0)
     cs.hgrid(ax)
-    ax.set_xlabel("accessibility requirement lines that are verifiable")
+    ax.set_xlabel("candidate lines carrying the lexical verifiable indicator")
 
     cs.legend(
         ax,
@@ -58,8 +58,8 @@ def main():
     )
     cs.title(
         ax,
-        "Formal spec tools write testable accessibility requirements",
-        "share of requirement lines that are verifiable, by spec tool; the dotted line "
+        "Lexical verifiability indicators in detected candidate lines",
+        "share of detected candidates with the indicator, by tool; the dotted line "
         f"marks the overall {overall:.1f}% (n = {cs.fmt_int(total_lines)} lines in "
         f"{cs.fmt_int(total_repos)} repositories)",
         width=76,
@@ -70,8 +70,8 @@ def main():
     cs.source_note(
         fig,
         f"Tools with fewer than {MIN_LINES} lines are omitted ({omitted} tools). "
-        "A line counts as verifiable when it carries a mandatory verb (shall, must) or "
-        "a measurable threshold (a number, a ratio, or a WCAG A/AA/AAA level).",
+        "The indicator uses mandatory verbs or measurable thresholds. Candidates are "
+        "not human-confirmed requirements; OpenSpec round-1 validation requires detector revision.",
     )
 
     fig.tight_layout()

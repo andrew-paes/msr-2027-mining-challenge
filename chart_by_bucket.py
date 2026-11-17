@@ -1,8 +1,8 @@
-"""Generate the clone-classify stacked-bar chart (never/deleted by maturity).
+"""Generate the preliminary history-category chart by repository popularity.
 
 Writes ``data/chart_by_bucket.png`` — a 100% stacked bar of the classification
-outcomes by star bucket, so the maturity inversion (R3) is visible at a glance:
-churn dominates immature repositories, non-implementation dominates mature ones.
+outcomes by star bucket for observed sampled relative-path references.
+Categories are procedure-assigned, not proof of implementation status.
 
 Usage:
     python chart_by_bucket.py
@@ -57,12 +57,13 @@ def main():
     cs.pct_axis(ax, "y", 0)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{bucket} stars" for bucket in BUCKETS])
-    ax.set_ylabel("share of the bucket's references")
+    ax.set_ylabel("share of classified references")
     ax.grid(False, axis="x")
 
     cs.legend(
         ax,
-        [(cs.CLASS_LABEL[key], cs.CLASS_COLOR[key], cs.CLASS_HATCH[key])
+        [("never (no addition detected)" if key == "never" else cs.CLASS_LABEL[key],
+          cs.CLASS_COLOR[key], cs.CLASS_HATCH[key])
          for key in observed],
         loc="upper center",
         bbox_to_anchor=(0.5, -0.1),
@@ -71,18 +72,17 @@ def main():
     )
     cs.title(
         ax,
-        "Churn gives way to non-implementation as repositories mature",
-        "classification of the sampled references in each repository star bucket; "
-        f"segments above {MIN_LABEL_SHARE:.0f}% are labelled",
+        "Procedure-assigned history categories",
+        "Sampled missing relative paths with extensions, by repository popularity",
         width=62,
     )
 
     cs.source_note(
         fig,
-        "The never share rises with maturity while deleted-before-anchor falls: in "
-        "0-star repositories the references were written and then removed, in 100+ star "
-        "repositories most were never written at all. Counts are sample estimates (the "
-        "100+ bucket is a census).",
+        "Unweighted observed proportions, not validated implementation status. "
+        "'Never': no addition detected in recovered history. "
+        "Coverage is incomplete in every band. "
+        f"Segments at least {MIN_LABEL_SHARE:.0f}% are labelled.",
         y=-0.02,
     )
 

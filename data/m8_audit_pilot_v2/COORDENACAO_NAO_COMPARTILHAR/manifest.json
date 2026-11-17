@@ -1,0 +1,108 @@
+{
+  "generated_utc": "2026-11-15T21:04:32.121701+00:00",
+  "source_sha256": "dd00ba7d0723cbe9a82a658fb8f90f1c8ec2a48d36d7262b78578252d3c5ae8c",
+  "script_sha256": "71d471eb09da67edfbb06e711d28ed4c4a74dc14bdfb4080cb22e6e2e1ae895e",
+  "selection": "purposive category diversity; deterministic SHA256 ordering; seven distinct repos",
+  "training_only": true,
+  "blind_limit": "Prior exposure and repository browsing can reveal labels.",
+  "cases": [
+    {
+      "case_id": "P01",
+      "identity_sha256": "09c011f5b76749aa0a430eac84fa18f0f2520b097f324ce700724fe4118cec72",
+      "original": {
+        "repo_name": "oonid/toko-rs",
+        "code_path": "tests/order_test.rs",
+        "artifact_path": "openspec/changes/implementation-p1-core-mvp/tasks.md",
+        "anchor_sha": "ba6a00e8dfe84155cb3ab372bd682be5ec29eef8",
+        "classification": "created_later",
+        "alt_path": "",
+        "star_bucket": "0-9"
+      },
+      "collection_status": "collected_not_human_verified"
+    },
+    {
+      "case_id": "P02",
+      "identity_sha256": "00f0e0f4f320bff0ba6b5f378bd7c33365e38d09bfdac61d9816f2c6f93878e4",
+      "original": {
+        "repo_name": "SC0RED/sc0red-services",
+        "code_path": "src/mcp/api_client.py",
+        "artifact_path": "openspec/changes/archive/2026-04-24-mcp-direct-repository/tasks.md",
+        "anchor_sha": "a345c90160064d7b18ed9ce808f7e591d50e4593",
+        "classification": "never",
+        "alt_path": "",
+        "star_bucket": "0-9"
+      },
+      "collection_status": "collected_not_human_verified"
+    },
+    {
+      "case_id": "P03",
+      "identity_sha256": "03c1da94f97cd5688687dc9260f21d7e3e7b4cdcadb759d6f0f8a3db8a838a95",
+      "original": {
+        "repo_name": "carverauto/serviceradar",
+        "code_path": "js/cli/scripts/bazel_test.sh",
+        "artifact_path": "openspec/changes/improve-dashboard-sdk-developer-experience/tasks.md",
+        "anchor_sha": "b49b967f1fc4f9c3c97db6c6d7c5834b67f06384",
+        "classification": "other",
+        "alt_path": "",
+        "star_bucket": "100+"
+      },
+      "collection_status": "blocked_anchor_unavailable"
+    },
+    {
+      "case_id": "P04",
+      "identity_sha256": "00aa97fb5ef7863215aa114265113c221c4af12ee69a352c0fda8aec2886226f",
+      "original": {
+        "repo_name": "tatargabor/set-core",
+        "code_path": "tests/unit/test_dispatcher_focus_injection.py",
+        "artifact_path": "openspec/changes/archive/2026-04-27-design-binding-completeness/tasks.md",
+        "anchor_sha": "460657778e1de3d3cfb1d72e8c358d2d996e483c",
+        "classification": "never",
+        "alt_path": "",
+        "star_bucket": "10-99"
+      },
+      "collection_status": "collected_not_human_verified"
+    },
+    {
+      "case_id": "P05",
+      "identity_sha256": "01320af789fa9f3df43dd56f254c6f88ee3e354eaf36225bea0b03e723b5fd8f",
+      "original": {
+        "repo_name": "victorzhuk/go-ent",
+        "code_path": "internal/worker/pool.go",
+        "artifact_path": "openspec/changes/archive/add-acp-agent-mode/tasks.md",
+        "anchor_sha": "6e254c9ed4a2b06b36302aa88af07566d56b6f00",
+        "classification": "deleted_before_anchor",
+        "alt_path": "",
+        "star_bucket": "0-9"
+      },
+      "collection_status": "collected_not_human_verified"
+    },
+    {
+      "case_id": "P06",
+      "identity_sha256": "16e1f946fcfb62a0964617dd792fcd6f6ff93d26333e4875d01370c4a77cf719",
+      "original": {
+        "repo_name": "BlackBeltTechnology/pi-agent-dashboard",
+        "code_path": "packages/shared/src/resolve-jiti.ts",
+        "artifact_path": "openspec/changes/archive/2026-05-10-replace-tsx-with-jiti/tasks.md",
+        "anchor_sha": "3b910ec433798da5b3c859e5ea0cfed40419d870",
+        "classification": "renamed",
+        "alt_path": "",
+        "star_bucket": "100+"
+      },
+      "collection_status": "collected_not_human_verified"
+    },
+    {
+      "case_id": "P07",
+      "identity_sha256": "00f7ad26c86cd0347c002f9e0b05892b54edae5550c176bf85404a8bdd596066",
+      "original": {
+        "repo_name": "victorGPT/vibeusage",
+        "code_path": "src/lib/integrations/openclaw-legacy.js",
+        "artifact_path": "openspec/changes/refactor-openclaw-sanitized-usage-ingress/tasks.md",
+        "anchor_sha": "e4a0fa88263a0c0730354aaf6d78a34421ff401c",
+        "classification": "deleted_before_anchor",
+        "alt_path": "",
+        "star_bucket": "100+"
+      },
+      "collection_status": "collected_not_human_verified"
+    }
+  ]
+}

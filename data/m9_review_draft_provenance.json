@@ -1,0 +1,35 @@
+{
+  "source": "Review judgments supplied by the user in a script initially described as AI draft; reviewer identifier later set to Andrew by the user. AI-draft origin retained; no independent assessment by this agent.",
+  "reviewer": "Andrew",
+  "registered_at": "2026-11-14T23:12:40.320887-03:00",
+  "review_date_semantics": "Registration/application date, not independently verified date of original draft evaluation",
+  "round1_labels_modified": false,
+  "before_csv_sha256": "573719f0259906a60329604472dc4741774494addfef2b27b8ca75c748c68793",
+  "after_csv_sha256": "ffd56521f7dc45cafdfeb640db7b7824d42803e664b7f67e0da6f9b9b9693f5f",
+  "summary": {
+    "flip_up": 1,
+    "flip_down": 0,
+    "block_total": 11,
+    "original_negative_block": 10,
+    "retained_negative_block": 9
+  },
+  "markdown_status": "Original reading copy, not a rendered adjudicated review",
+  "initial_manifest_status": "Frozen initial-package manifest; its CSV hash refers to the archived initial CSV",
+  "independent_human_adjudication": false,
+  "history": [
+    {
+      "event": "Reviewer identifier corrected from ai-draft to Andrew by user; current CSV hash reconciled",
+      "recorded_at_utc": "2026-11-15T02:33:21.198271+00:00",
+      "previous_after_csv_sha256": "1501379ee042d94a896ef2787c763c6c47732131abc56fb6296c4ff4af982309",
+      "current_after_csv_sha256": "ffd56521f7dc45cafdfeb640db7b7824d42803e664b7f67e0da6f9b9b9693f5f",
+      "previous_reviewer_identifier": "ai-draft",
+      "current_reviewer_identifier": "Andrew",
+      "note": "Earlier metadata already said Andrew while retaining the ai-draft CSV hash; preserved here rather than silently discarded"
+    }
+  ],
+  "review_design": "single reviewer, not independent",
+  "n_reviewers": 1,
+  "inter_coder_kappa": null,
+  "inter_coder_kappa_status": "Not applicable: no independent second coder",
+  "human_confirmation_scope": "User identified Andrew as the single reviewer and accepted the corrected counts; do not infer independent inter-coder validation or new blind adjudication."
+}

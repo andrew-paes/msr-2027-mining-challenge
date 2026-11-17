@@ -1,8 +1,7 @@
-"""Generate the clone-classify overall-outcome chart (the genuinely-absent view).
+"""Generate the preliminary procedure-assigned history-category chart.
 
 Writes ``data/chart_outcomes.png`` — the classification distribution across all
-sampled references, so "genuinely absent" (never + deleted_before_anchor) is
-visible at a glance.
+observed sampled relative-path references, without population weighting.
 
 Usage:
     python chart_outcomes.py
@@ -51,26 +50,24 @@ def main():
 
     absent = (counts.get("never", 0) + counts.get("deleted_before_anchor", 0))
     ax.text(0.985, 0.06,
-            f"{absent / total * 100:.1f}% genuinely absent\n"
+            f"{absent / total * 100:.1f}% assigned to\n"
             "(never + deleted before anchor)",
             transform=ax.transAxes, ha="right", va="bottom", fontsize=9.5,
             color=cs.INK)
 
-    cs.title(ax, "Most of the missing were never implemented",
+    cs.title(ax, "Procedure-assigned history categories",
              f"classification of the {cs.fmt_int(total)} sampled references in {repos} "
-             "repositories; the two absent classes carry a hatch texture",
+             "repositories; never and deleted categories carry a hatch texture",
              width=72)
 
     cs.source_note(
         fig,
         (f"The sample is {repos} of the {drawn} repositories drawn for clone-classify "
-         f"({drawn - repos} could not be cloned), so these are sample estimates, not "
-         "census counts"
+         f"({drawn - repos} have no results), so these are unweighted observed proportions"
          if drawn else
-         f"The sample is {repos} classified repositories, so these are sample estimates")
-        + "; the 100+ star bucket is exhaustive. All-branch classification makes "
-        "'never' the conservative reading: an unmerged feature branch counts as "
-        "implemented.",
+         f"The sample is {repos} classified repositories; proportions are unweighted")
+        + ". Never means no addition detected for the path in recovered history, "
+        "not proof of non-implementation. Clone failures limit all-band coverage.",
     )
 
     fig.tight_layout()

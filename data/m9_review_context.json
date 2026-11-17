@@ -1,0 +1,312 @@
+{
+  "purpose": "Bilateral diagnostic; NOT approval or corrected precision",
+  "seed": 42,
+  "window": 3,
+  "requested_positive_n": 20,
+  "negative_candidates_n": 22,
+  "positive_candidates_n": 78,
+  "negative_selected_n": 22,
+  "positive_selected_n": 20,
+  "positive_category_coverage": {
+    "compliance": 9,
+    "visual": 4,
+    "assistive_technology": 11,
+    "general": 8,
+    "interaction": 7,
+    "semantic": 6,
+    "motor_cognitive": 2,
+    "media": 1
+  },
+  "selection": "All negatives; positives sorted by key, random category coverage then random fill",
+  "category_order": [
+    "compliance",
+    "assistive_technology",
+    "interaction",
+    "visual",
+    "media",
+    "semantic",
+    "motor_cognitive",
+    "general"
+  ],
+  "inclusion_probability_status": "Negative pi=1 within round-1 negatives; positive pi not computed",
+  "selection_fraction_is_not_individual_probability": true,
+  "source_csv": "C:\\Users\\andre\\source\\repos\\msr-2027\\msr-2027-mining-challenge\\data\\m9_vocab_sample.csv",
+  "source_csv_sha256": "580ac71cbf6fe9a64b58b2eb5a75d37f85858c9dbda233c829972724d045b061",
+  "source_manifest_sha256": "9aaf28114f7c0f5250a726a5d814401f905af4e53b0abbd6892840fae50c9e15",
+  "groups_source": "C:\\Users\\andre\\source\\repos\\msr-2027\\msr-2027-mining-challenge\\docs\\m9_round1_review.md",
+  "groups_source_sha256": "e47f64182686e14d7887477fe3428e6345bac57826f180f19c7a5dcff176b0c3",
+  "jsonl_source": "C:\\Users\\andre\\source\\repos\\msr-2027\\specmine-official\\data\\specmine\\specmine-zenodo\\specs.jsonl\\specs.jsonl",
+  "jsonl_sha256": "713dd590643e46f6418a04bef50dc9dd3aba7bac001f67be97480ff38d7ae69a",
+  "script_sha256": "ff3de6138bc63f064f41f75856ec83c63b92b7f1b624b55d20fb804f10951ea7",
+  "human_fields": [
+    "revised_label",
+    "revised_categories",
+    "review_justification",
+    "reviewer",
+    "line_vs_block_decision",
+    "review_date",
+    "review_codebook_version"
+  ],
+  "selected_keys": [
+    {
+      "file_url_sha16": "07c9273003decd71",
+      "line_number": 37,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "1b48cdb25e609c44",
+      "line_number": 165,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "2ef7bccf0fe5f170",
+      "line_number": 80,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "30a1d08c51034fa8",
+      "line_number": 44,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "3915f86c5f61098f",
+      "line_number": 21,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "425ce3f9b15678fb",
+      "line_number": 35,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "582a5d2e0c72febe",
+      "line_number": 74,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "60ee87e718808713",
+      "line_number": 94,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "64dd52ebe6085e3c",
+      "line_number": 245,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "699d69a62ab16bd9",
+      "line_number": 198,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "6a0b2e293f99dc8a",
+      "line_number": 31,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "71cfb745846deff1",
+      "line_number": 507,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "767b14fd71d1e9cc",
+      "line_number": 23,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "772793fbc9ced42b",
+      "line_number": 64,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "79ab37216defd053",
+      "line_number": 449,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "8c4fdf82ea0565d1",
+      "line_number": 32,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "a52792ebb4de1d7d",
+      "line_number": 42,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "a7f9d33c3d3f40c8",
+      "line_number": 5,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "b008d6b82b5a8cfe",
+      "line_number": 185,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "e1b3c2dae94505ce",
+      "line_number": 24,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "e736bc4760ce4101",
+      "line_number": 170,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "fad3cc54687b33aa",
+      "line_number": 34,
+      "original_label": 0,
+      "selection_reason": "all_negatives"
+    },
+    {
+      "file_url_sha16": "04fcfff97c76a15d",
+      "line_number": 3,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "08262f8a6c515ac5",
+      "line_number": 31,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "0b45f1b2a70a21bd",
+      "line_number": 137,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "19c38304625e3213",
+      "line_number": 116,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "298fe6418e5cfb1c",
+      "line_number": 62,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "2b32210c11a0f3d2",
+      "line_number": 134,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "2c46fca721556cbb",
+      "line_number": 93,
+      "original_label": 1,
+      "selection_reason": "category_coverage:compliance"
+    },
+    {
+      "file_url_sha16": "3741c66aaa0fd62e",
+      "line_number": 24,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "4e4b2ee1ce074f60",
+      "line_number": 4,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "4ee1bee137e36383",
+      "line_number": 163,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "53674625a48d2fb8",
+      "line_number": 69,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "53674625a48d2fb8",
+      "line_number": 110,
+      "original_label": 1,
+      "selection_reason": "category_coverage:motor_cognitive"
+    },
+    {
+      "file_url_sha16": "54f96c4329fd3a2d",
+      "line_number": 16,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "5d6923bbcf9ca87e",
+      "line_number": 330,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "74f6675f66b31d77",
+      "line_number": 49,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "ad2ac024abe66210",
+      "line_number": 257,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "de37ad1bf5735c12",
+      "line_number": 144,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "dedc93ea55547bde",
+      "line_number": 48,
+      "original_label": 1,
+      "selection_reason": "random_fill"
+    },
+    {
+      "file_url_sha16": "dfbb7074c925b63d",
+      "line_number": 187,
+      "original_label": 1,
+      "selection_reason": "category_coverage:media"
+    },
+    {
+      "file_url_sha16": "ebe647d6fd3dbb24",
+      "line_number": 267,
+      "original_label": 1,
+      "selection_reason": "category_coverage:semantic"
+    }
+  ],
+  "csv_sha256": "573719f0259906a60329604472dc4741774494addfef2b27b8ca75c748c68793",
+  "markdown_sha256": "24fe81e574d39f496aeffc79f34aaeedd083433c2eb6b7f5670e6642ab256424",
+  "context_parser": "ATX/Setext ancestors; fenced-code exclusion; not full CommonMark",
+  "limitations": [
+    "Displayed original labels can anchor review; not blinded reliability",
+    "No automatic block classification or revised labels",
+    "No phase-two estimator; no global recall inference"
+  ]
+}

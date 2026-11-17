@@ -1,0 +1,254 @@
+{
+  "status": "collected_not_human_verified",
+  "resolved_path": "tests/order_test.rs",
+  "ancestry_events_total": 1,
+  "ancestry_events_checked": 1,
+  "records": [
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "rev-parse",
+        "--git-dir"
+      ],
+      "returncode": 0,
+      "stdout": ".git\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "remote",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdout": "origin\thttps://github.com/oonid/toko-rs.git (fetch)\norigin\thttps://github.com/oonid/toko-rs.git (push)\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "rev-parse",
+        "--is-shallow-repository"
+      ],
+      "returncode": 0,
+      "stdout": "false\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "show-ref"
+      ],
+      "returncode": 0,
+      "stdout": "d54adb491a8cfb6934c301cddbd56af8da351d7d refs/heads/master\nd54adb491a8cfb6934c301cddbd56af8da351d7d refs/remotes/origin/HEAD\nd54adb491a8cfb6934c301cddbd56af8da351d7d refs/remotes/origin/master\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "config",
+        "--get",
+        "remote.origin.fetch"
+      ],
+      "returncode": 0,
+      "stdout": "+refs/heads/*:refs/remotes/origin/*\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "replace",
+        "-l"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "status",
+        "--porcelain"
+      ],
+      "returncode": 0,
+      "stdout": "D  .env.example\nD  .gitignore\nD  .gitmodules\nD  .rustfmt.toml\nD  Cargo.lock\nD  Cargo.toml\nD  Makefile\nD  README.md\nD  docker-compose.yml\nD  docs/audit-master-checklist.md\nD  docs/audit-p1-task12.md\nD  docs/audit-p1-task14.md\nD  docs/audit-p1-task18.md\nD  docs/audit-p1-task19.md\nD  docs/audit-p1-task20.md\nD  docs/audit-p1-task21.md\nD  docs/audit-p1-task22.md\nD  docs/audit-p1-task23.md\nD  docs/audit-p1-task24.md\nD  docs/audit-p1-task25.md\nD  docs/audit-p1-task26.md\nD  docs/audit-p1-task27.md\nD  docs/audit-p1-task28.md\nD  docs/audit-p1-task29.md\nD  docs/audit-p1-task30.md\nD  docs/audit-p1-task31.md\nD  docs/audit-p1-task32.md\nD  docs/audit-p1-task33.md\nD  docs/audit-p1-task34.md\nD  docs/audit-p1-task35.md\nD  docs/audit-p1-task36.md\nD  docs/audit-p1-task37.md\nD  docs/cart-module.md\nD  docs/customer-module.md\nD  docs/database-ext-sqlite.md\nD  docs/database.md\nD  docs/order-module.md\nD  docs/p1_additions.md\nD  docs/planning/implementation_plan.md\nD  docs/planning/medusa_api_analysis.md\nD  docs/planning/medusa_database_analysis.md\nD  docs/planning/task.md\nD  docs/planning/toko_rs_api_contract.md\nD  docs/planning/toko_rs_crate_evaluation.md\nD  docs/planning/toko_rs_final_schema.md\nD  docs/product-module.md\nD  docs/project-scaffold.md\nD  docs/seed-data.md\nD  docs/testing.md\nD  migrations/001_products.sql\nD  migrations/002_customers.sql\nD  migrations/003_carts.sql\nD  migrations/004_orders.sql\nD  migrations/005_payments.sql\nD  migrations/006_order_lifecycle.sql\nD  migrations/007_customers_phone_unique.sql\nD  migrations/008_event_outbox.sql\nD  migrations/sqlite/001_products.sql\nD  migrations/sqlite/002_customers.sql\nD  migrations/sqlite/003_carts.sql\nD  migrations/sqlite/004_orders.sql\nD  migrations/sqlite/005_payments.sql\nD  migrations/sqlite/006_order_lifecycle.sql\nD  migrations/sqlite/007_customers_phone_unique.sql\nD  migrations/sqlite/008_event_outbox.sql\nD  openspec/changes/implementation-p1-core-mvp/.openspec.yaml\nD  openspec/changes/implementation-p1-core-mvp/README.md\nD  openspec/changes/implementation-p1-core-mvp/design.md\nD  openspec/changes/implementation-p1-core-mvp/proposal.md\nD  openspec/changes/implementation-p1-core-mvp/specs/cart-module/spec.md\nD  openspec/changes/implementation-p1-core-mvp/specs/customer-module/spec.md\nD  openspec/changes/implementation-p1-core-mvp/specs/database-schema/spec.md\nD  openspec/changes/implementation-p1-core-mvp/specs/error-handling/spec.md\nD  openspec/changes/implementation-p1-core-mvp/specs/foundation/spec.md\nD  openspec/changes/implementation-p1-core-mvp/specs/order-export/spec.md\nD  openspec/changes/implementation-p1-core-mvp/specs/order-module/spec.md\nD  openspec/changes/implementation-p1-core-mvp/specs/product-module/spec.md\nD  openspec/changes/implementation-p1-core-mvp/specs/testing/spec.md\nD  openspec/changes/implementation-p1-core-mvp/tasks.md\nD  openspec/config.yaml\nD  scripts/init-dbs.sh\nD  specs/admin.oas.yaml\nD  specs/store-modification.md\nD  specs/store.oas.yaml\nD  src/cart/mod.rs\nD  src/cart/models.rs\nD  src/cart/repository.rs\nD  src/cart/routes.rs\nD  src/cart/types.rs\nD  src/config.rs\nD  src/customer/mod.rs\nD  src/customer/models.rs\nD  src/customer/repository.rs\nD  src/customer/routes.rs\nD  src/customer/types.rs\nD  src/db.rs\nD  src/error.rs\nD  src/event/mod.rs\nD  src/event/models.rs\nD  src/event/repository.rs\nD  src/event/routes.rs\nD  src/event/types.rs\nD  src/extract.rs\nD  src/invoice/mod.rs\nD  src/invoice/models.rs\nD  src/invoice/repository.rs\nD  src/invoice/routes.rs\nD  src/invoice/types.rs\nD  src/lib.rs\nD  src/main.rs\nD  src/order/mod.rs\nD  src/order/models.rs\nD  src/order/repository.rs\nD  src/order/routes.rs\nD  src/order/types.rs\nD  src/payment/mod.rs\nD  src/payment/models.rs\nD  src/payment/repository.rs\nD  src/product/mod.rs\nD  src/product/models.rs\nD  src/product/repository.rs\nD  src/product/routes.rs\nD  src/product/types.rs\nD  src/seed.rs\nD  src/types.rs\nD  src/webhook/dispatcher.rs\nD  src/webhook/mod.rs\nD  src/webhook/models.rs\nD  src/webhook/repository.rs\nD  src/webhook/routes.rs\nD  src/webhook/types.rs\nD  tests/cart_test.rs\nD  tests/common/mod.rs\nD  tests/contract_test.rs\nD  tests/customer_test.rs\nD  tests/e2e/admin_products.rs\nD  tests/e2e/cart_manipulation.rs\nD  tests/e2e/common/mod.rs\nD  tests/e2e/customer_lifecycle.rs\nD  tests/e2e/errors_validation.rs\nD  tests/e2e/guest_checkout.rs\nD  tests/e2e/main.rs\nD  tests/e2e/p1_lifecycle.rs\nD  tests/e2e/response_shapes.rs\nD  tests/event_test.rs\nD  tests/invoice_test.rs\nD  tests/order_export_test.rs\nD  tests/order_test.rs\nD  tests/product_test.rs\nD  tests/webhook_test.rs\nD  vendor/medusa\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "cat-file",
+        "-t",
+        "ba6a00e8dfe84155cb3ab372bd682be5ec29eef8"
+      ],
+      "returncode": 0,
+      "stdout": "commit\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "show",
+        "-s",
+        "--format=fuller",
+        "ba6a00e8dfe84155cb3ab372bd682be5ec29eef8"
+      ],
+      "returncode": 0,
+      "stdout": "commit ba6a00e8dfe84155cb3ab372bd682be5ec29eef8\nAuthor:     oon arfiandwi <oon.arfiandwi@gmail.com>\nAuthorDate: Wed Apr 8 08:10:56 2026 +0700\nCommit:     oon arfiandwi <oon.arfiandwi@gmail.com>\nCommitDate: Wed Apr 8 08:10:56 2026 +0700\n\n    docs(openspec): strengthen change spec with micro-kernel architecture, module boundaries, and TDD methodology\n    \n    Update implementation-p1-core-mvp change specification to verify coverage\n    of three concerns: Medusa API/DB compatibility, micro-kernel architecture\n    separation, and test-driven development methodology.\n    \n    Changes to design.md:\n    - Update current state to reflect Phase 1-A completion (41 tests, 90.78% coverage)\n    - Add Medusa micro-kernel architecture reference with 3-layer breakdown\n      (kernel, domain modules, composition root) and key isolation principle\n    - Add 7 new divergence rows: route ownership, service layer, workflow\n      engine, cross-module links, event system, module interfaces, auth\n    - Remove 2 non-divergence rows (error code field, HTTP methods) that\n      matched Medusa — moved to constraints with implementation status\n    - Annotate error code field as not yet implemented (task 2b.12)\n    - Add Decision 8: Module-local routes vs centralized API layer, with\n      module boundary rules (no cross-module imports, shared infra only)\n    - Add Decision 9: Repository-only data access vs Medusa's service layer,\n      with P2 extraction plan (Route -> Service -> Repository)\n    - Add Decision 10: TDD methodology with red-green-refactor cycle,\n      contract verification against Medusa vendor files, >90% coverage gate\n    \n    Changes to proposal.md:\n    - Add architecture inspiration section (Medusa micro-kernel pattern)\n    - Add TDD methodology statement with coverage target\n    - Add HTTP method convention (POST for create+update), module boundary\n      rules, and contract testing methodology to What Changes\n    - Add testing capability to capabilities list\n    \n    New file specs/testing/spec.md:\n    - TDD process requirement (spec scenarios map 1:1 to test cases)\n    - >90% line coverage target (hard gate per phase)\n    - Zero warnings and clippy clean requirement\n    - Test file structure (tests/{module}_test.rs + tests/common/mod.rs)\n    - Contract tests verifying Medusa response shapes with vendor references\n    - Error contract tests for 3-field OAS Error schema\n    - Unit tests for shared infrastructure (error, config, db, seed, lib)\n    - Edge case test coverage requirements\n    \n    Changes to specs/foundation/spec.md:\n    - Add module boundary rules requirement (no cross-domain imports)\n    - Add Medusa vendor reference mapping table (routes, models, validators\n      per module with specific file paths)\n    - Add HTTP method conventions requirement (POST for create+update)\n    \n    Changes to tasks.md:\n    - Add Phase 10: Architecture & TDD Quality Gates (7 tasks, 4 already\n      done from current quality work, 3 pending)\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "ls-tree",
+        "-rz",
+        "--full-tree",
+        "ba6a00e8dfe84155cb3ab372bd682be5ec29eef8"
+      ],
+      "returncode": 0,
+      "stdout": "100644 blob c6fa745a45dc56bd42b5dae87a73eccfb1a03f5a\t.env.example\u0000100644 blob ad453d8e60b7d23fc11be558c90f9f87219e2e44\t.gitignore\u0000100644 blob 40df7b24c56e228be628a8ecbc2eff26aca7c760\t.gitmodules\u0000100644 blob f42c8b39bbbd3c77aabff564698ed6dcfc19b02f\t.rustfmt.toml\u0000100644 blob 773e5c89dbf9bf670c286d3aa332c7f79723ad3e\tCargo.lock\u0000100644 blob f8feaa9ea13f1df9961a73d3a34fe700d9f084a0\tCargo.toml\u0000100644 blob 4dbdb26b2148b318884db576e0edbe53c9733c02\tMakefile\u0000100644 blob 832b8a04bd61fc87794c7a712cc4cdea5c92ac72\tdocs/product-module.md\u0000100644 blob b8727d8a8a128d345c7b437d4936524c049670d2\tdocs/project-scaffold.md\u0000100644 blob 8afe1058620372858d9d425499bf74480b6404d2\tmigrations/001_products.sql\u0000100644 blob a659c24428185bea2f9528763ebeb36db7b1b0a6\tmigrations/002_customers.sql\u0000100644 blob a5cabd787fa5341fc6b6e3c5769a268b2a8e0520\tmigrations/003_carts.sql\u0000100644 blob b546491aa52f6b7d32f29ba5ed9e2c18cc13a676\tmigrations/004_orders.sql\u0000100644 blob aef92408e8df89397a0cdc99806f4e3e1353d737\tmigrations/005_payments.sql\u0000100644 blob b8bd64fd0cae403be859e98539d85a1fb073af97\tmigrations/006_idempotency.sql\u0000100644 blob 2fe001e67843deabf9eb132edfdc28561bc00742\topenspec/changes/implementation-p1-core-mvp/.openspec.yaml\u0000100644 blob 43fea65d364d202ce53c053f4a2b8de0babd1ed2\topenspec/changes/implementation-p1-core-mvp/README.md\u0000100644 blob 7a342a74bba5edbb14389d3d088ca8ed491cdef8\topenspec/changes/implementation-p1-core-mvp/design.md\u0000100644 blob 837ec33af22e023020ac2ffb278ab728a7dcbb7e\topenspec/changes/implementation-p1-core-mvp/proposal.md\u0000100644 blob 89fcea26578b7462ab54836276eb8d9cc25a7212\topenspec/changes/implementation-p1-core-mvp/specs/cart-module/spec.md\u0000100644 blob 6cf685eed25213a0b1aa2fb61525005b1aaa5bd6\topenspec/changes/implementation-p1-core-mvp/specs/customer-module/spec.md\u0000100644 blob ea6480bd1ad53e1a725d58b9c518a947c016cf05\topenspec/changes/implementation-p1-core-mvp/specs/database-schema/spec.md\u0000100644 blob 810e6130750cf3b8382f81189475bae2aee4d73b\topenspec/changes/implementation-p1-core-mvp/specs/error-handling/spec.md\u0000100644 blob 9f8676e2f682019a1954859d434acf76ba52583c\topenspec/changes/implementation-p1-core-mvp/specs/foundation/spec.md\u0000100644 blob 81830a522e1ea63fcb63fcdb9c7fd9f25855a401\topenspec/changes/implementation-p1-core-mvp/specs/order-module/spec.md\u0000100644 blob b6e918fb848417696f31d14dce70cb5dbab60060\topenspec/changes/implementation-p1-core-mvp/specs/product-module/spec.md\u0000100644 blob 13acd20b3a927d872eaafd52ad3a626d24621d27\topenspec/changes/implementation-p1-core-mvp/specs/testing/spec.md\u0000100644 blob 3d3a703f01974594936084fcfe32cc18458c45f6\topenspec/changes/implementation-p1-core-mvp/tasks.md\u0000100644 blob 63ace26455cbb8156ab8eae9c3a63a7f948f1913\topenspec/config.yaml\u0000100644 blob a0d01d7ec17add1f29185ff12362701b47d147ea\tspecs/admin.oas.yaml\u0000100644 blob 0d1fc625083e826127a0466c87f7f3c93e07a26e\tspecs/store.oas.yaml\u0000100644 blob d5c1a0afebf94bd70cb694625460f5e31dbf6c41\tsrc/cart/mod.rs\u0000100644 blob 468630f823dcfe05daf94231352fff198eb6675c\tsrc/cart/models.rs\u0000100644 blob b7f85cb2e6883b01fe517c85bc20d6400c0963b5\tsrc/cart/repository.rs\u0000100644 blob b9b5be7a4fbd982fedaf4b347aea12fe5ee1b673\tsrc/cart/routes.rs\u0000100644 blob d14580d1de3f7aeb0f19f2c032efdb52b6bbe8f0\tsrc/cart/types.rs\u0000100644 blob 3e5897ecba890d3ce2a45db077bf779aadf42874\tsrc/config.rs\u0000100644 blob 2bca3c609cff8a7a41e7053a1b78c0d90c8768c1\tsrc/customer/mod.rs\u0000100644 blob 54b2ea381361c0280407f9024bf54ae2e0297a6d\tsrc/db.rs\u0000100644 blob d52f375d38af842c74a10375932ba4fb74fd79c6\tsrc/error.rs\u0000100644 blob f441c60b1432f872e4db35a017deda74c9e2f044\tsrc/lib.rs\u0000100644 blob 306efc26bedcd4f6b5b9375b57ad68ada4f0cdcc\tsrc/main.rs\u0000100644 blob 2bca3c609cff8a7a41e7053a1b78c0d90c8768c1\tsrc/order/mod.rs\u0000100644 blob 2bca3c609cff8a7a41e7053a1b78c0d90c8768c1\tsrc/payment/mod.rs\u0000100644 blob d5c1a0afebf94bd70cb694625460f5e31dbf6c41\tsrc/product/mod.rs\u0000100644 blob 097d8cdc399aef9527ee0048acee931e53dfa348\tsrc/product/models.rs\u0000100644 blob f9dfd4292607efba1f213b5014b3d1b096ed5dd8\tsrc/product/repository.rs\u0000100644 blob c50c2e14f9ebf84b0e821f1b364459e8ed2da810\tsrc/product/routes.rs\u0000100644 blob 1140fdf37bcb8a36ec87f66016dc95d81d32a697\tsrc/product/types.rs\u0000100644 blob 6b1dbe80bf33ab1d7068bc764d7fbbf4886e453f\tsrc/seed.rs\u0000100644 blob 4584ea682c90a513acd4564b969368bd38f47cf0\tsrc/types.rs\u0000100644 blob ae57401c9b69de4ca3a141eb4edd47c8c5685ed4\ttests/cart_test.rs\u0000100644 blob c0876a0aae454e551605610eccf567d3093bf194\ttests/common/mod.rs\u0000100644 blob 1d9a4d4538a84a789f8fd70798313cd11dcd6e5a\ttests/health_test.rs\u0000100644 blob b79a281d93bf0507184e17b12025f2ec3374a304\ttests/product_test.rs\u0000160000 commit dbff8196af90042829a5b8fd06adb27d7b8b5df3\tvendor/medusa\u0000",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "derived",
+        "exact-tree-match",
+        "tests/order_test.rs"
+      ],
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "show",
+        "ba6a00e8dfe84155cb3ab372bd682be5ec29eef8:openspec/changes/implementation-p1-core-mvp/tasks.md"
+      ],
+      "returncode": 0,
+      "stdout": "## 1. Phase 0 — Project Scaffold (DONE)\n\n- [x] 0.1 Initialize Git workspace with Cargo.toml (edition 2021, MSRV 1.85)\n- [x] 0.2 Add Medusa source as vendor submodule (`vendor/medusa/`, `develop` branch, OAS specs verified identical to `vendor/medusa/www/utils/generated/oas-output/base/`)\n- [x] 0.3 Configure dependencies: axum 0.8, sqlx 0.8, tokio, serde, validator, ulid, slug, dotenvy, thiserror, chrono, tracing\n- [x] 0.4 Write foundation files: config.rs, db.rs, error.rs, types.rs\n- [x] 0.5 Write SQL migrations: 001_products, 002_customers, 003_carts, 004_orders, 005_payments, 006_idempotency\n- [x] 0.6 Write main.rs skeleton: tracing init, config load, DB pool, migrations, Axum router, health check\n- [x] 0.7 Create Makefile with dev, test, check, lint, fmt, seed, clean-db targets\n- [x] 0.8 Create .env and .env.example with DATABASE_URL, HOST, PORT, RUST_LOG\n- [x] 0.9 Verify `cargo test` passes (6 tests: 3 product + 3 cart)\n- [x] 0.10 Add CORS middleware (CorsLayer::permissive) to app_router\n- [x] 0.11 Add graceful shutdown (with_graceful_shutdown + SIGINT/SIGTERM handler)\n- [x] 0.12 Health check probes DB connectivity via db::ping() — returns \"degraded\"/\"disconnected\" on failure\n- [x] 0.13 FindParams defaults: offset=0 (serde default), limit=50 (serde default fn)\n- [x] 0.14 Zero compiler warnings — removed unused imports (delete, Arc), declared `cfg(coverage)` check-cfg in Cargo.toml; 6 tests passing\n\n## 2. Phase 1-A — Product Module (DONE)\n\n- [x] 2.1 Define models: Product, ProductOption, ProductOptionValue, ProductVariant, ProductWithRelations, ProductOptionWithValues, ProductVariantWithOptions, VariantOptionValue\n- [x] 2.2 Define request/response types: AdminCreateProductRequest, AdminUpdateProductRequest, ProductResponse, ProductListResponse, DeleteResponse\n- [x] 2.3 Implement repository: create (transactional with options/variants)\n- [x] 2.4 Implement routes: all 8 routes registered in router\n- [x] 2.5 Wire product routes into Axum router with AppState\n- [x] 2.6 Write integration tests for product create (2 tests: success + validation)\n- [x] 2.7 Verify route stubs respond (replaced by full implementation tests)\n- [x] 2.8 Implement `admin_list_products` route handler — paginated with offset/limit/order/with_deleted\n- [x] 2.9 Implement `admin_get_product` route handler — find_by_id with options/variants/variant_options join\n- [x] 2.10 Implement `admin_update_product` route handler — COALESCE partial update pattern\n- [x] 2.11 Implement `admin_delete_product` route handler — soft delete returning Medusa DeleteResponse\n- [x] 2.12 Implement `admin_add_variant` route handler — insert variant with option binding resolution\n- [x] 2.13 Implement `store_list_products` route handler — filters `status = 'published' AND deleted_at IS NULL`\n- [x] 2.14 Implement `store_get_product` route handler — find_published_by_id, 404 for draft/deleted\n- [x] 2.15 Fix handle generation: use `types::generate_handle()` (slug crate)\n- [x] 2.16 Use `types::generate_entity_id()` for all ID generation\n- [x] 2.17 ULID casing: lowercase (matches ulid crate default, spec updated to `[0-9a-z]{26}`)\n- [x] 2.18 Add duplicate handle detection: SQLite UNIQUE violation mapped to AppError::DuplicateError\n- [x] 2.19 Implement `find_by_id` in repository — product + options + option_values + variants + variant_options\n- [x] 2.20 Implement `list` in repository — paginated with offset, limit, order, with_deleted\n- [x] 2.21 Implement `list_published` in repository — status='published' AND deleted_at IS NULL\n- [x] 2.22 Implement `update` in repository — COALESCE pattern for partial updates\n- [x] 2.23 Implement `soft_delete` in repository — set deleted_at = CURRENT_TIMESTAMP\n- [x] 2.24 Implement `add_variant` in repository — insert variant with option binding via product_variant_options pivot\n\n## 2b. Database Refactor — PostgreSQL-Primary (blocks all subsequent phases)\n\n- [ ] 2b.1 Remove dual `SqliteProductRepository` / `PostgresProductRepository` pattern — consolidate to single `ProductRepository` using `PgPool` with `$1, $2` placeholders\n- [ ] 2b.2 Remove dual `SqliteCartRepository` / `PostgresCartRepository` pattern — consolidate to single `CartRepository`\n- [ ] 2b.3 Remove `DatabaseRepo` enum dispatch in `db.rs` — replace with simple struct holding individual repo instances\n- [ ] 2b.4 Remove all `#[cfg(not(coverage))]` / `#[cfg(coverage)]` guards from repositories\n- [ ] 2b.5 Add SQLite placeholder adapter: translate `$1, $2, $3` → `?` for in-memory test path (single function, applied at query execution)\n- [ ] 2b.6 Create `docker-compose.yml` with PostgreSQL 16 service for integration testing\n- [ ] 2b.7 Rewrite migrations to PostgreSQL-primary DDL (`timestamptz`, `jsonb`, `BOOLEAN`, quoted identifiers) aligned with Medusa's `vendor/medusa/packages/modules/*/src/migrations/`\n- [ ] 2b.8 Maintain SQLite-compatible migration files for in-memory test path (separate directory or adapter)\n- [ ] 2b.9 Update `AppState` to hold `PgPool` + individual repo structs (no enum dispatch)\n- [ ] 2b.10 Update test infrastructure (`tests/common/mod.rs`) to use SQLite in-memory with placeholder adapter\n- [x] 2b.11 Fix variant-to-option pivot: persist variant option bindings to `product_variant_options` table during create_product and add_variant\n- [ ] 2b.12 Fix error response: add `code` field to match 3-field OAS Error schema (`code`, `type`, `message`)\n- [ ] 2b.13 Verify all existing tests still pass after refactor\n- [ ] 2b.14 Add Makefile docker targets: `docker-up`, `docker-down`, `test-pg`\n\n## 3. Phase 1-D — Customer Module\n\n- [ ] 3.1 Define customer models: Customer struct with id, first_name, last_name, email, phone, has_account, metadata, timestamps\n- [ ] 3.2 Define customer request/response types: StoreCreateCustomerRequest, StoreUpdateCustomerRequest, CustomerResponse\n- [ ] 3.3 Implement customer repository (single repo, PgPool): create, find_by_id, find_by_email, update with duplicate email check\n- [ ] 3.4 Implement customer routes: POST /store/customers, GET /store/customers/me, POST /store/customers/me\n- [ ] 3.5 Implement X-Customer-Id header extraction middleware for /me endpoints\n- [ ] 3.6 Wire customer repository into AppState\n- [ ] 3.7 Wire customer routes into main router\n- [ ] 3.8 Write integration tests: register, duplicate email, get profile, update profile, missing header\n\n## 4. Phase 1-B — Cart Module\n\n- [ ] 4.1 Define cart models: Cart, CartLineItem, CartWithItems, LineItemSnapshot\n- [ ] 4.2 Define cart request/response types: StoreCreateCartRequest, StoreUpdateCartRequest, StoreAddLineItemRequest, StoreUpdateLineItemRequest, CartResponse\n- [ ] 4.3 Implement cart repository (single repo, PgPool): create, find_by_id (with items + computed totals), update, mark_completed\n- [ ] 4.4 Implement line item repository: add_line_item (with variant lookup + snapshot), update_line_item (soft delete at qty 0), remove_line_item\n- [ ] 4.5 Implement cart validation: check not completed before mutations\n- [ ] 4.6 Implement cart routes: POST /store/carts, GET /store/carts/:id, POST /store/carts/:id\n- [ ] 4.7 Implement line item routes: POST /store/carts/:id/line-items, POST /store/carts/:id/line-items/:line_id, DELETE /store/carts/:id/line-items/:line_id\n- [ ] 4.8 Wire cart repository into AppState\n- [ ] 4.9 Wire cart routes into main router\n- [ ] 4.10 Write integration tests: create cart, add item, update quantity, remove item, invalid variant, completed cart mutation, quantity validation\n\n## 5. Phase 1-C — Order Module\n\n- [ ] 5.1 Define payment model: PaymentRecord struct with id, order_id, amount, currency_code, status, provider, metadata, timestamps\n- [ ] 5.2 Implement payment repository (single repo, PgPool): create, find_by_order_id\n- [ ] 5.3 Define order models: Order, OrderLineItem, OrderWithItems\n- [ ] 5.4 Define order response types: OrderResponse, OrderListResponse, CartCompleteResponse\n- [ ] 5.5 Implement order repository: create_from_cart (atomic transaction with display_id auto-increment, item copy, payment creation, cart completion), find_by_id, list_by_customer\n- [ ] 5.6 Implement order routes: POST /store/carts/:id/complete, GET /store/orders, GET /store/orders/:id\n- [ ] 5.7 Wire order and payment repositories into AppState\n- [ ] 5.8 Wire order routes into main router\n- [ ] 5.9 Write integration tests: full flow (cart → order), empty cart completion, completed cart re-completion, display_id increment, payment record verification, order list by customer\n\n## 6. Phase 1-E — Integration Wiring\n\n- [x] 6.1 Mount all module routes in main router: /admin/products/*, /store/products/*, /store/carts/*, /store/orders/*, /store/customers/*\n- [x] 6.2 Apply middleware stack: TraceLayer + CorsLayer\n- [x] 6.3 Wire AppState with all repository handles\n- [x] 6.4 Implement health check with database connectivity test\n- [ ] 6.5 Wire customer routes into main router (when customer module ready)\n- [ ] 6.6 Wire order routes into main router (when order module ready)\n- [ ] 6.7 Verify all 20 endpoints respond correctly\n\n## 7. Phase 1-F — Seed Data\n\n- [ ] 7.1 Implement seed function with 3-5 sample products (all published, with options and variants)\n- [ ] 7.2 Add 1 sample customer to seed\n- [ ] 7.3 Make seed idempotent (check existence before inserting)\n- [ ] 7.4 Wire --seed CLI flag to seed function\n- [ ] 7.5 Smoke test full Browse → Cart → Checkout flow via curl\n\n## 8. Phase 1-G — Test Suite\n\n- [ ] 8.1 Create test infrastructure: setup_test_db (in-memory SQLite + migrations), create_test_app, helper functions\n- [ ] 8.2 Write product tests: admin CRUD, store filtering, contract validation\n- [ ] 8.3 Write cart tests: create, add/update/remove items, completed cart guard, quantity validation\n- [ ] 8.4 Write order tests: full flow, empty/completed cart errors, display_id, payment record, customer filtering\n- [ ] 8.5 Write customer tests: register, duplicate email, profile CRUD, auth header\n- [ ] 8.6 Write contract tests: verify all response JSON shapes match API contract using assert-json-diff\n- [ ] 8.7 Write error contract tests: verify all error responses include `code`, `type`, `message` fields matching specs/store.oas.yaml Error schema\n- [ ] 8.8 Verify `cargo test` passes all tests with 100% endpoint coverage\n\n## 9. Phase 1-H — Polish\n\n- [ ] 9.1 Run `cargo clippy -- -D warnings` — zero warnings\n- [ ] 9.2 Run `cargo fmt` — consistent formatting\n- [ ] 9.3 Verify all `#[tracing::instrument]` annotations on handlers\n- [ ] 9.4 Verify all 20 endpoints return correct Medusa-compatible JSON shapes\n\n## 10. Architecture & TDD Quality Gates (cross-cutting)\n\n- [x] 10.1 Verify module boundary rules: no cross-module imports (product does not import cart, etc.)\n- [x] 10.2 Verify all shared infrastructure has unit tests (error.rs, config.rs, db.rs, seed.rs, lib.rs)\n- [x] 10.3 Verify `cargo clippy -- -D warnings` passes with zero warnings\n- [x] 10.4 Verify `cargo llvm-cov --summary-only` shows >90% line coverage\n- [ ] 10.5 Verify error responses match 3-field OAS Error schema (`code`, `type`, `message`) — `code` field not yet implemented (deferred to Phase 2b.12)\n- [ ] 10.6 Verify contract tests reference Medusa vendor files for response shape validation\n- [ ] 10.7 Verify HTTP method convention: POST for create AND update (no PUT) on all mutation endpoints\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "--literal-pathspecs",
+        "log",
+        "--all",
+        "--full-history",
+        "--format=commit %H %P %cI",
+        "--name-status",
+        "--",
+        "tests/order_test.rs"
+      ],
+      "returncode": 0,
+      "stdout": "commit d54adb491a8cfb6934c301cddbd56af8da351d7d ff2d6e210f129bb8c4ad9e3033e4fc2c52f2e362 5c0a562b388d9d1fda07bea28a8d58c4d294fd32 2026-05-26T11:43:12+07:00\ncommit 5c0a562b388d9d1fda07bea28a8d58c4d294fd32 a9af8850ab8c92695f3b2a06a53670d07af03be8 2026-05-26T11:13:52+07:00\n\nM\ttests/order_test.rs\ncommit 9757b6eb3c28c7a7372b2a789b8a7504af6fd202 8bcad84d0456366bff03358561150b41c1697a3d 3d186f8c9abf86f66ff2730eb9a4b0e69bbbe1a0 2026-05-18T20:47:33+07:00\ncommit 096263728b2496d937013427d49cf63e7aa0e2bb 94b53bcb53e08867139d653549ae7648a486bac9 2026-05-18T18:30:02+07:00\n\nM\ttests/order_test.rs\ncommit eebbaf3dd5f53b0a4b0ab626340cba1df0618a0c 8f94041910dd08b8d99bd3f5713e025cd55c407e 2026-05-16T07:09:41Z\n\nM\ttests/order_test.rs\ncommit fe9f8a5fb93852947bb20f886bb402e4e95de5ac 4707a5eab5dfbf2d5febaaa06f45b5ef38218720 2026-05-02T19:45:02+07:00\n\nM\ttests/order_test.rs\ncommit 03694d2d9c6c7451dc41ad550957d08aef265abf e49678e3ee96d7804e95275861b1fccf421ae47b 2026-05-02T02:05:07+07:00\n\nM\ttests/order_test.rs\ncommit 9463fdecbc31d5356ac9e9bfd55e8d06ac322938 aec4be35474b9a30c297af13b93319c524e772cb 2026-05-01T23:56:51+07:00\n\nM\ttests/order_test.rs\ncommit 3cb8248cec630002d7b60bb42fb48f0924857dff 64acd42ba374f64fe82d919820d7eea8d6b0f57d 2026-04-27T18:33:53+07:00\n\nM\ttests/order_test.rs\ncommit 0c0587e2852c3438dabea14e3adfc412394eda3f 7387db21dddbfca1845321653d9864a0f7970a2b 2026-04-27T11:58:23+07:00\n\nM\ttests/order_test.rs\ncommit 7387db21dddbfca1845321653d9864a0f7970a2b 7d6603195aad66d559b524bcae9e5f8b68a977cc 2026-04-27T09:25:24+07:00\n\nM\ttests/order_test.rs\ncommit 9ffd7786c8058d7ba7a7497f4e4f5ad096eed12a 95b85ec301c44d43d4fc54b1adc2fd12d1567c04 2026-04-24T10:42:58+07:00\n\nM\ttests/order_test.rs\ncommit e887599232bf641ee39797e449149df94974a44d 4a1365393edbd3ff4f0d47dd5c08a8f756728149 2026-04-22T18:37:32+07:00\n\nM\ttests/order_test.rs\ncommit aaade151c49fbb76f9e0180697ac97c089bd2209 a3e673b3fb61cfe79264c76cce893f1ad8c3c505 2026-04-22T14:49:59+07:00\n\nM\ttests/order_test.rs\ncommit c101499bbb8eca0d906e2d848f5e92ea6bca6b8c 3f013aa0e5e01526781e68898d6814a5ab1564ee 2026-04-22T14:40:32+07:00\n\nM\ttests/order_test.rs\ncommit ee5a2d66b0a2e34fa71b4385290d2f8657338131 4c3ab8dd3cc7fe8cb2aba9eac4ff0046bd8dc966 2026-04-22T14:04:16+07:00\n\nM\ttests/order_test.rs\ncommit 882c2bcd4fcca2abffd3022bdfa340abc2e1ebd1 231324497378d9e701eb657690f653daa5126238 2026-04-22T11:28:53+07:00\n\nM\ttests/order_test.rs\ncommit b3436550e229b02815b55421f426e75255a69102 816f471b4ea33e0d95732c406117b6d62c801c7b 2026-04-10T11:49:57+07:00\n\nM\ttests/order_test.rs\ncommit 03e8fcb6095fb7397e4dd700e53574ed82a9bb38 c452921d1fc5fda73ce498e848d33ab538acc92a 2026-04-10T08:50:14+07:00\n\nM\ttests/order_test.rs\ncommit 4fa2bc18cc67eb37811bb8f29b0e71e258fb1df9 b216587f9d7ac2a12704b06f436866e139098731 2026-04-10T06:10:02+07:00\n\nM\ttests/order_test.rs\ncommit e0e1ced12fb1cba92cba2c87e0eab7e5f0c69abe 17d47d2927d1a603df565a75dde116bf359eb117 2026-04-09T20:18:28+07:00\n\nM\ttests/order_test.rs\ncommit 94d6427eb1c11eeabf27145cd501d7a57510e1f3 a4aec292d21abb82420166bdd9309f1d4a9adcf0 2026-04-09T05:34:29+07:00\n\nM\ttests/order_test.rs\ncommit 8f12a0c9a29868f62c147eb61cc77bf8ad603b9f 1a13a2c0fde9cba954ed73d53611ba721b9a741a 2026-04-08T18:41:14+07:00\n\nM\ttests/order_test.rs\ncommit 6ad07a2e52372782ac9c1c1dd4c7d875ff3d80e2 3fa1889617f4f53a0665156a5fa1bf6a10822294 2026-04-08T13:34:41+07:00\n\nM\ttests/order_test.rs\ncommit 3fa1889617f4f53a0665156a5fa1bf6a10822294 7df006f8bd8bab84a4e1b977e51eac02918a1038 2026-04-08T12:44:47+07:00\n\nA\ttests/order_test.rs\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "--literal-pathspecs",
+        "log",
+        "--all",
+        "--follow",
+        "--find-renames",
+        "--format=commit %H %P %cI",
+        "--name-status",
+        "--",
+        "tests/order_test.rs"
+      ],
+      "returncode": 0,
+      "stdout": "commit 5c0a562b388d9d1fda07bea28a8d58c4d294fd32 a9af8850ab8c92695f3b2a06a53670d07af03be8 2026-05-26T11:13:52+07:00\n\nM\ttests/order_test.rs\ncommit 096263728b2496d937013427d49cf63e7aa0e2bb 94b53bcb53e08867139d653549ae7648a486bac9 2026-05-18T18:30:02+07:00\n\nM\ttests/order_test.rs\ncommit eebbaf3dd5f53b0a4b0ab626340cba1df0618a0c 8f94041910dd08b8d99bd3f5713e025cd55c407e 2026-05-16T07:09:41Z\n\nM\ttests/order_test.rs\ncommit fe9f8a5fb93852947bb20f886bb402e4e95de5ac 4707a5eab5dfbf2d5febaaa06f45b5ef38218720 2026-05-02T19:45:02+07:00\n\nM\ttests/order_test.rs\ncommit 03694d2d9c6c7451dc41ad550957d08aef265abf e49678e3ee96d7804e95275861b1fccf421ae47b 2026-05-02T02:05:07+07:00\n\nM\ttests/order_test.rs\ncommit 9463fdecbc31d5356ac9e9bfd55e8d06ac322938 aec4be35474b9a30c297af13b93319c524e772cb 2026-05-01T23:56:51+07:00\n\nM\ttests/order_test.rs\ncommit 3cb8248cec630002d7b60bb42fb48f0924857dff 64acd42ba374f64fe82d919820d7eea8d6b0f57d 2026-04-27T18:33:53+07:00\n\nM\ttests/order_test.rs\ncommit 0c0587e2852c3438dabea14e3adfc412394eda3f 7387db21dddbfca1845321653d9864a0f7970a2b 2026-04-27T11:58:23+07:00\n\nM\ttests/order_test.rs\ncommit 7387db21dddbfca1845321653d9864a0f7970a2b 7d6603195aad66d559b524bcae9e5f8b68a977cc 2026-04-27T09:25:24+07:00\n\nM\ttests/order_test.rs\ncommit 9ffd7786c8058d7ba7a7497f4e4f5ad096eed12a 95b85ec301c44d43d4fc54b1adc2fd12d1567c04 2026-04-24T10:42:58+07:00\n\nM\ttests/order_test.rs\ncommit e887599232bf641ee39797e449149df94974a44d 4a1365393edbd3ff4f0d47dd5c08a8f756728149 2026-04-22T18:37:32+07:00\n\nM\ttests/order_test.rs\ncommit aaade151c49fbb76f9e0180697ac97c089bd2209 a3e673b3fb61cfe79264c76cce893f1ad8c3c505 2026-04-22T14:49:59+07:00\n\nM\ttests/order_test.rs\ncommit c101499bbb8eca0d906e2d848f5e92ea6bca6b8c 3f013aa0e5e01526781e68898d6814a5ab1564ee 2026-04-22T14:40:32+07:00\n\nM\ttests/order_test.rs\ncommit ee5a2d66b0a2e34fa71b4385290d2f8657338131 4c3ab8dd3cc7fe8cb2aba9eac4ff0046bd8dc966 2026-04-22T14:04:16+07:00\n\nM\ttests/order_test.rs\ncommit 882c2bcd4fcca2abffd3022bdfa340abc2e1ebd1 231324497378d9e701eb657690f653daa5126238 2026-04-22T11:28:53+07:00\n\nM\ttests/order_test.rs\ncommit b3436550e229b02815b55421f426e75255a69102 816f471b4ea33e0d95732c406117b6d62c801c7b 2026-04-10T11:49:57+07:00\n\nM\ttests/order_test.rs\ncommit 03e8fcb6095fb7397e4dd700e53574ed82a9bb38 c452921d1fc5fda73ce498e848d33ab538acc92a 2026-04-10T08:50:14+07:00\n\nM\ttests/order_test.rs\ncommit 4fa2bc18cc67eb37811bb8f29b0e71e258fb1df9 b216587f9d7ac2a12704b06f436866e139098731 2026-04-10T06:10:02+07:00\n\nM\ttests/order_test.rs\ncommit e0e1ced12fb1cba92cba2c87e0eab7e5f0c69abe 17d47d2927d1a603df565a75dde116bf359eb117 2026-04-09T20:18:28+07:00\n\nM\ttests/order_test.rs\ncommit 94d6427eb1c11eeabf27145cd501d7a57510e1f3 a4aec292d21abb82420166bdd9309f1d4a9adcf0 2026-04-09T05:34:29+07:00\n\nM\ttests/order_test.rs\ncommit 8f12a0c9a29868f62c147eb61cc77bf8ad603b9f 1a13a2c0fde9cba954ed73d53611ba721b9a741a 2026-04-08T18:41:14+07:00\n\nM\ttests/order_test.rs\ncommit 6ad07a2e52372782ac9c1c1dd4c7d875ff3d80e2 3fa1889617f4f53a0665156a5fa1bf6a10822294 2026-04-08T13:34:41+07:00\n\nM\ttests/order_test.rs\ncommit 3fa1889617f4f53a0665156a5fa1bf6a10822294 7df006f8bd8bab84a4e1b977e51eac02918a1038 2026-04-08T12:44:47+07:00\n\nA\ttests/order_test.rs\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "--literal-pathspecs",
+        "log",
+        "--all",
+        "--diff-filter=AD",
+        "--format=%H",
+        "--",
+        "tests/order_test.rs"
+      ],
+      "returncode": 0,
+      "stdout": "3fa1889617f4f53a0665156a5fa1bf6a10822294\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "merge-base",
+        "--is-ancestor",
+        "3fa1889617f4f53a0665156a5fa1bf6a10822294",
+        "ba6a00e8dfe84155cb3ab372bd682be5ec29eef8"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "C:\\Users\\andre\\source\\repos\\msr-2027\\m8-audit-cache\\oonid__toko-rs",
+        "merge-base",
+        "--is-ancestor",
+        "ba6a00e8dfe84155cb3ab372bd682be5ec29eef8",
+        "3fa1889617f4f53a0665156a5fa1bf6a10822294"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    }
+  ]
+}

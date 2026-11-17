@@ -1,0 +1,287 @@
+file_url_sha16,line_number,repo_name,file_path,spec_tool,requirement_text,matched_categories,review_group,selection_reason,review_inclusion_probability,inclusion_probability_status,review_selection_fraction,context_text,context_start_line,context_end_line,parent_heading,heading_path,parent_heading_line,sampled_heading,original_label,original_categories,original_comment,source_content_sha256,revised_label,revised_categories,review_justification,reviewer,line_vs_block_decision,review_date,review_codebook_version
+07c9273003decd71,37,randalvance/game-map-maker,openspec/changes/add-tilemap-painter-ui/specs/editor-shell/spec.md,openspec,"The system SHALL bind the following shortcuts, active whenever keyboard focus is not on a text input or textarea:",interaction,A,all_negatives,1.0,exact_within_round1_negatives,1.0,"34: 
+35: ### Requirement: Keyboard shortcuts
+36: 
+37: The system SHALL bind the following shortcuts, active whenever keyboard focus is not on a text input or textarea:
+38: 
+39: | Key | Action |
+40: |---|---|",34,40,### Requirement: Keyboard shortcuts,## ADDED Requirements > ### Requirement: Keyboard shortcuts,35,,0,,"power-user shortcuts, not a11y",c01600de0533936a7af4b919626b7659d433ab5556a7f212b2771b4eaf52d6b9,0,,"editor shortcuts, not a11y",Andrew,line_only,2026-11-14,1.0
+1b48cdb25e609c44,165,leonardoacosta/central-claude,openspec/specs/audit-journeys/spec.md,openspec,- **AND** accessibility findings cite exact WCAG ratios from the axe JSON,compliance;general,D,all_negatives,1.0,exact_within_round1_negatives,1.0,"162: 
+163: - **WHEN** Phase 2b dispatches `ux-journey-auditor` for a journey with artifacts present
+164: - **THEN** the analyst output JSON includes findings sourced from screenshots, axe JSONs, perf JSON, and responses.json
+165: - **AND** accessibility findings cite exact WCAG ratios from the axe JSON
+166: - **AND** perceived-performance findings cite measured FCP/TTI numbers in ms
+167: 
+168: #### Scenario: Analyst marks gaps as not_observed",162,168,#### Scenario: Analyst produces findings from artifacts,# audit-journeys Specification > ## Requirements > ### Requirement: ux-journey-auditor MUST consume artifacts read-only > #### Scenario: Analyst produces findings from artifacts,161,,0,,meta: findings report format,c00494961b905c6ed49aad6828f6a2fe78948868f85c208d7b04a1c85f632234,0,,meta: findings report format,Andrew,line_only,2026-11-14,1.0
+2ef7bccf0fe5f170,80,Trosky425/landingt-P,openspec/specs/landing-quality/spec.md,openspec,"- AND no `role=""button""` or manual `tabindex` remains on them",semantic,D,all_negatives,1.0,exact_within_round1_negatives,1.0,"77: - GIVEN the case-items section
+78: - WHEN inspected
+79: - THEN every `.case-item` is a `<button>` element
+80: - AND no `role=""button""` or manual `tabindex` remains on them
+81: - AND `data-service` attributes are unchanged
+82: 
+83: ### Requirement: Hero LCP Optimization",77,83,#### Scenario: Native button semantics,# Landing Quality Specification > ## Requirements > ### Requirement: Case Items as Real Buttons > #### Scenario: Native button semantics,75,,0,,ambiguous (removing role=button/tabindex),93209659bea77f2a5a60b420e1cfd26d3bcbddc945ef25a8144eca4330b11070,1,semantic,native button semantics (1.3.1/4.1.2),Andrew,block,2026-11-14,1.0
+30a1d08c51034fa8,44,dgtalbug/cerebro,openspec/changes/ui-polish-export-code-guide/specs/data-export/spec.md,openspec,#### Scenario: Keyboard navigation of export menu,interaction,C,all_negatives,1.0,exact_within_round1_negatives,1.0,"41: - **WHEN** user views any export-enabled view (Artifacts, Evaluation, Importance, Explanations, Data)
+42: - **THEN** an ""Export"" button with a download icon is visible in the top-right view-actions area
+43: 
+44: #### Scenario: Keyboard navigation of export menu
+45: - **WHEN** user opens the Export dropdown via keyboard (Enter/Space on focused button)
+46: - **THEN** focus moves into the dropdown and arrow keys navigate between CSV and PDF options",41,46,### Requirement: Export menu is accessible and discoverable,## ADDED Requirements > ### Requirement: Export menu is accessible and discoverable,37,#### Scenario: Keyboard navigation of export menu,0,,scenario heading,fd03e5e54e280ce2469c60e6593550a3755c9560247c2fe08d0d34bd6f381036,0,,heading; block is keyboard,Andrew,block,2026-11-14,1.0
+3915f86c5f61098f,21,dallay/corvus,openspec/changes/archive/2026-04-08-nothing-design-system/spec.md,openspec,"| web-styling | 5 (button styling, input styling, contrast ratios, focus states, reduced motion, touch targets) | 0 | 0 | 20 |",interaction;visual,A,all_negatives,1.0,exact_within_round1_negatives,1.0,"18: |--------|-------|----------|---------|-----------|
+19: | design-tokens | 5 (color catalog, typography tokens, spacing tokens, radius tokens, motion tokens) | 2 (glass morphism governance, token catalog schema) | 2 (glass morphism, elevation category) | 18 |
+20: | theming | 4 (theme switching, font loading, Tailwind v4 bridge, per-app migration) | 0 | 0 | 17 |
+21: | web-styling | 5 (button styling, input styling, contrast ratios, focus states, reduced motion, touch targets) | 0 | 0 | 20 |
+22: | **Total** | **14** | **2** | **2** | **55** |
+23: 
+24: ## Cross-References",18,24,## Requirements Summary,# Nothing Design System — Specification Index > ## Requirements Summary,15,,0,,table enumerating categories,a698e218eb0fa825bcae7538a022ab54e88403b81511cf5d971c11ab1c7f345b,0,,table enumeration,Andrew,line_only,2026-11-14,1.0
+425ce3f9b15678fb,35,lukadevv/resume-craft,openspec/specs/i18n-language-switcher/spec.md,openspec,#### Scenario: Keyboard accessibility,general;interaction,C,all_negatives,1.0,exact_within_round1_negatives,1.0,"32: - WHEN user closes and reopens the browser
+33: - THEN the site loads in German (via `localStorage` key `resume-craft-locale`)
+34: 
+35: #### Scenario: Keyboard accessibility
+36: 
+37: - GIVEN user tabs to the globe icon
+38: - WHEN user presses Enter",32,38,### Scenarios,# i18n-language-switcher Specification > ## Requirements > ### Scenarios,21,#### Scenario: Keyboard accessibility,0,,scenario heading,ca8285b5df8cfcdd9e187462334277eaf717d694d4ed6f0d5de2e08a6f3ea637,0,,heading; block is keyboard a11y,Andrew,block,2026-11-14,1.0
+582a5d2e0c72febe,74,folivi/studio-manager,openspec/specs/staff-and-instructor-management/spec.md,openspec,"The existing staff-invitation flow SHALL accept `role='student'` so admins can onboard students via the same email-token mechanism as staff. On accept, the invitation creates a `member_of_school` row with the invited role on the accepting profile.",semantic,A,all_negatives,1.0,exact_within_round1_negatives,1.0,"71: 
+72: ### Requirement: Staff invitations also support students
+73: 
+74: The existing staff-invitation flow SHALL accept `role='student'` so admins can onboard students via the same email-token mechanism as staff. On accept, the invitation creates a `member_of_school` row with the invited role on the accepting profile.
+75: 
+76: #### Scenario: Invite a student
+77: - **WHEN** an admin with `organization.invite_staff` on the org submits `POST /orgs/:orgId/invitations` with `role='student'` and a `school_id`",71,77,### Requirement: Staff invitations also support students,# staff-and-instructor-management Specification > ## Requirements > ### Requirement: Staff invitations also support students,72,,0,,FALSE POSITIVE: role='student' authorization,fcfe31beb4c1959edf0bfda4cef626eda150b1aaa76441428ab849bf5ff83b38,0,,role='student' authorization,Andrew,line_only,2026-11-14,1.0
+60ee87e718808713,94,JoshEddie/CTRLplusList,openspec/changes/archive/2026-05-27-test-segmented-control-system/specs/segmented-control-system/spec.md,openspec,"- **WHEN** `<SegmentedControl value=""a"" onChange={fn} tone=""light"" aria-label=""g"">` is rendered with a stable `onChange` reference, then rerendered with `value=""b""` (and the same `onChange`), and `Element.prototype.addEventListener` is spied across both renders",assistive_technology,B,all_negatives,1.0,exact_within_round1_negatives,1.0,"91: 
+92: #### Scenario: value change does NOT re-attach the listener
+93: 
+94: - **WHEN** `<SegmentedControl value=""a"" onChange={fn} tone=""light"" aria-label=""g"">` is rendered with a stable `onChange` reference, then rerendered with `value=""b""` (and the same `onChange`), and `Element.prototype.addEventListener` is spied across both renders
+95: - **THEN** the spy is called exactly once with `'keydown'` against the container element across the full lifecycle (the listener was attached at mount and NOT re-attached on the value change)",91,95,#### Scenario: value change does NOT re-attach the listener,## ADDED Requirements > ### Requirement: SegmentedControl keydown listener SHALL be scoped to the container element with [onChange] deps > #### Scenario: value change does NOT re-attach the listener,92,,0,,test scenario; aria-label incidental,0b36672170839026293ce37e46b24ecf0a1f6a210c3b3bfba5ac1bcccfa7428c,0,,listener test; aria incidental,Andrew,line_only,2026-11-14,1.0
+64dd52ebe6085e3c,245,KeeperCommunity/bitcoin-keeper,openspec/specs/subscription/spec.md,openspec,"Completing a subscription change (upgrade, downgrade, or billing interval change) MUST display a confirmation modal that communicates the outcome. The modal MUST use distinct visual treatment for upgrades versus downgrades and MUST describe the change in plain language.",motor_cognitive,D,all_negatives,1.0,exact_within_round1_negatives,1.0,"242: 
+243: ### Requirement: Tier Upgrade Modal
+244: 
+245: Completing a subscription change (upgrade, downgrade, or billing interval change) MUST display a confirmation modal that communicates the outcome. The modal MUST use distinct visual treatment for upgrades versus downgrades and MUST describe the change in plain language.
+246: 
+247: #### Scenario: Upgrade modal shown after successful tier upgrade
+248: ",242,248,### Requirement: Tier Upgrade Modal,# Subscription Specification > ## Requirements > ### Requirement: Tier Upgrade Modal,243,,0,,"plain language generic, not disability",bce465f6eddd9dc8a943bc78021506594e48191522c225526e7530c9e84c9110,0,,plain language generic,Andrew,line_only,2026-11-14,1.0
+699d69a62ab16bd9,198,corbaz/MDEditor,openspec/changes/archive/decompose-app-into-components/spec.md,openspec,"**When** the user clicks "".md"" inside `[role=""group""][aria-label=""View mode""]`",assistive_technology;semantic,B,all_negatives,1.0,exact_within_round1_negatives,1.0,"195: ### Scenario 6 — View-mode switching (E2E tests 4, 5, and 6)
+196: 
+197: **Given** the app is in editor mode  
+198: **When** the user clicks "".md"" inside `[role=""group""][aria-label=""View mode""]`  
+199: **Then** `[data-testid=""source-editor""]` is visible  
+200: **And** `[data-testid=""editor-wrap""]` is hidden
+201: ",195,201,"### Scenario 6 — View-mode switching (E2E tests 4, 5, and 6)","# Spec: decompose-app-into-components > ## Acceptance scenarios > ### Scenario 6 — View-mode switching (E2E tests 4, 5, and 6)",195,,0,,test scenario; role/aria incidental,9bd72a97621f984afb4645944c0d60fb748c8542904a48a45fe3a00a941f0f25,0,,test step; role/aria incidental,Andrew,line_only,2026-11-14,1.0
+6a0b2e293f99dc8a,31,BlackBeltTechnology/pi-agent-dashboard,openspec/changes/add-wizard-launch-progress-log/specs/first-run-wizard/spec.md,openspec,- **WHEN** a screen reader is attached,assistive_technology,B,all_negatives,1.0,exact_within_round1_negatives,1.0,"28: - **AND** the spinner + label SHALL still be visible above
+29: 
+30: #### Scenario: Accessibility live region
+31: - **WHEN** a screen reader is attached
+32: - **THEN** the pane SHALL be marked `role=""log"" aria-live=""polite"" aria-atomic=""false""`
+33: - **AND** new entries SHALL be announced without re-announcing existing entries
+34: ",28,34,#### Scenario: Accessibility live region,# first-run-wizard — delta > ## ADDED Requirements > ### Requirement: Bootstrap log surfaced in wizard window > #### Scenario: Accessibility live region,30,,0,,test precondition,483a9910079e8f19ebebd44926967bd247f7b6e3d2fc7e9bb8ed60345beced1d,0,,precondition; block is live region,Andrew,block,2026-11-14,1.0
+71cfb745846deff1,507,elCorbacho/2026.01-backend-test,openspec/changes/completar-fase-4-9-vista-openspec/specs/frontend/spec.md,openspec,"- GIVEN page is analyzed with accessibility tool (e.g., axe, WCAG)",compliance;general,B,all_negatives,1.0,exact_within_round1_negatives,1.0,"504: 
+505: #### Scenario: Accessibility checker validates contrast
+506: 
+507: - GIVEN page is analyzed with accessibility tool (e.g., axe, WCAG)
+508: - WHEN validator checks color contrast
+509: - THEN all text colors meet WCAG AA standards
+510: - AND dark theme also complies",504,510,#### Scenario: Accessibility checker validates contrast,# Frontend Specification: OpenSpec & Skills Agent Teams View (Phases 4-9) > ## ADDED Requirements > ### Requirement 6.7: Color Contrast (WCAG AA) > #### Scenario: Accessibility checker validates contrast,505,,0,,GIVEN precondition,cb45d44c984cc5bd5451ea48865c1f2bae4f209d4722f4277fff0fc1a2c3fe6d,0,,precondition; block is WCAG contrast,Andrew,block,2026-11-14,1.0
+767b14fd71d1e9cc,23,Sigurdmazanti/dog-app,openspec/specs/bosch-scraper/spec.md,openspec,"- **WHEN** the `""Composition""` tab link is found within `ul.tabs-label-list` and its `aria-controls` attribute is read",assistive_technology,B,all_negatives,1.0,exact_within_round1_negatives,1.0,"20: - **THEN** the result SHALL contain the ingredients description formed by reading the trimmed text content of the tabpanel whose corresponding tab link text equals `""Composition""`
+21: 
+22: #### Scenario: Composition tabpanel is located via the tab link aria-controls attribute
+23: - **WHEN** the `""Composition""` tab link is found within `ul.tabs-label-list` and its `aria-controls` attribute is read
+24: - **THEN** the scraper SHALL select the tabpanel by that ID, not by positional index
+25: 
+26: #### Scenario: Analytical constituents are extracted from the Analytical components tabpanel",20,26,#### Scenario: Composition tabpanel is located via the tab link aria-controls attribute,## Requirements > ### Requirement: Scrape Bosch product pages > #### Scenario: Composition tabpanel is located via the tab link aria-controls attribute,22,,0,,test step (aria-controls read),22436358c98984bcb083facb748ef2bcad463b2f5810e1f948f56b710158777b,0,,scraper uses aria-controls functionally,Andrew,line_only,2026-11-14,1.0
+772793fbc9ced42b,64,BqLee-AI/QuantAgent,openspec/changes/add-semiconductor-mainagent-nvda-fixture/specs/semiconductor-mainagent-fixture/spec.md,openspec,系统 SHALL 提供 NVDA 后续媒体报道 fixture，证明 MainAgent 能识别同主题一手事件已经行动和通知，在没有新增实质信息时只记录分析与评分，不生成 ActionPlan、不提交动作、不重复通知。,assistive_technology,A,all_negatives,1.0,exact_within_round1_negatives,1.0,"61: - **AND** MainAgent 不在 ActionPlan 或 IndustryAnalysis 中自行声明已经审批、真实成交或绕过风控
+62: 
+63: ### Requirement: 后续媒体报道 record_only 去重
+64: 系统 SHALL 提供 NVDA 后续媒体报道 fixture，证明 MainAgent 能识别同主题一手事件已经行动和通知，在没有新增实质信息时只记录分析与评分，不生成 ActionPlan、不提交动作、不重复通知。
+65: 
+66: #### Scenario: 二手报道不重复提交
+67: - **WHEN** fixture 输入晚于一手事件约 30 分钟的 NVDA 二手媒体报道，且 fake account context 返回同主题 recent action 和 recent notification",61,67,### Requirement: 后续媒体报道 record_only 去重,## ADDED Requirements > ### Requirement: 后续媒体报道 record_only 去重,63,,0,,FALSE POSITIVE: NVDA is a media-fixture proper noun,15216826e134e72691f21b96ad91ae45a84c57bf38b74cd01f62a4a61cb1dd67,0,,NVDA = Nvidia ticker,Andrew,line_only,2026-11-14,1.0
+79ab37216defd053,449,UndiFineD/obsidian-AI-assistant,openspec/archive/cleanup-organize-docs/.checkpoints/checkpoint-20251024-054228-step12/spec.md,openspec,"| Background | #XXXXXX | R, G, B | [Where used] | [Contrast ratio] |",visual,A,all_negatives,1.0,exact_within_round1_negatives,1.0,"446: | Error | #XXXXXX | R, G, B | [Where used] | [Contrast ratio] |
+447: | Text Primary | #XXXXXX | R, G, B | [Where used] | [Contrast ratio] |
+448: | Text Secondary | #XXXXXX | R, G, B | [Where used] | [Contrast ratio] |
+449: | Background | #XXXXXX | R, G, B | [Where used] | [Contrast ratio] |
+450: 
+451: **Accessibility Requirements**:
+452: - WCAG 2.1 Level AA compliance",446,452,### Visual Identity,# Specification: $Title > ## 5. Graphic and Ergonomic Charter > ### Visual Identity,423,,0,,table header,8cef46955258007ea705440c876dce9c5479c13e13223d116c759b800145b226,0,,table row; block has accessibility requirements,Andrew,block,2026-11-14,1.0
+8c4fdf82ea0565d1,32,Jity01/prompt-builder,openspec/changes/feedback-reason-clarity/specs/feedback-reason/spec.md,openspec,- **WHEN** assistive technology exposes the feedback controls,assistive_technology,B,all_negatives,1.0,exact_within_round1_negatives,1.0,"29: 
+30: #### Scenario: Assistive technology
+31: 
+32: - **WHEN** assistive technology exposes the feedback controls
+33: - **THEN** the good and bad options and the reason field have discernible names that reference feedback quality and explanation",29,33,#### Scenario: Assistive technology,## ADDED Requirements > ### Requirement: Accessible labeling > #### Scenario: Assistive technology,30,,0,,test precondition,41479a2c03f0dea62fb342a880a5a537e0386c04f9e9fd31505187287ebe346a,0,,precondition; block is accessible labeling,Andrew,block,2026-11-14,1.0
+a52792ebb4de1d7d,42,ezefernandezyf/nexus-talent,openspec/specs/app-shell-apex/spec.md,openspec,"The AppLayout Suspense boundary SHALL render a layout-matching skeleton (`AppLayoutSkeleton`), not a bare `aria-busy` div or inline text.",assistive_technology,D,all_negatives,1.0,exact_within_round1_negatives,1.0,"39: - AND the `variant=""app""` prop is used
+40: 
+41: ### Requirement: AppLayout Suspense Fallback
+42: The AppLayout Suspense boundary SHALL render a layout-matching skeleton (`AppLayoutSkeleton`), not a bare `aria-busy` div or inline text.
+43: 
+44: #### Scenario: Lazy-loaded route is loading
+45: - GIVEN a lazy-loaded route inside AppLayout",39,45,### Requirement: AppLayout Suspense Fallback,# App Shell (Apex) Specification > ## Requirements > ### Requirement: AppLayout Suspense Fallback,41,,0,,skeleton visual; aria-busy incidental,ce0b8fafb8459d9a235b057f74993fa049443ded5f3c89c13b6cd3991c9c5192,0,,skeleton visual; aria-busy contrastive,Andrew,line_only,2026-11-14,1.0
+a7f9d33c3d3f40c8,5,thecharge/garden-planner,openspec/specs/plain-language-docs/spec.md,openspec,"Ensures all user-facing documentation uses plain language accessible to non-technical growers, with no unexplained developer jargon and honest caveats about current limitations.",motor_cognitive,D,all_negatives,1.0,exact_within_round1_negatives,1.0,"2: 
+3: ## Purpose
+4: 
+5: Ensures all user-facing documentation uses plain language accessible to non-technical growers, with no unexplained developer jargon and honest caveats about current limitations.
+6: 
+7: ## Requirements
+8: ",2,8,## Purpose,# plain-language-docs Specification > ## Purpose,3,,0,,plain language for non-technical,476bbf3170ab9634c007e5861eaf9458722d74a5dfb47381a6ea1b57bb3057b0,0,,plain language non-technical,Andrew,line_only,2026-11-14,1.0
+b008d6b82b5a8cfe,185,chrisnowlin/Musically-Nowlin-Games,openspec/changes/archive/2025-10-23-add-rhythm-001-consolidated/specs/rhythm-001/spec.md,openspec,#### Scenario: Screen reader support,assistive_technology,C,all_negatives,1.0,exact_within_round1_negatives,1.0,"182: - **AND** focus indicators are visible
+183: - **AND** shortcuts are available
+184: 
+185: #### Scenario: Screen reader support
+186: - **WHEN** screen reader is active
+187: - **THEN** mode names are announced
+188: - **AND** mode descriptions are read",182,188,### Requirement: Accessibility,## ADDED Requirements > ### Requirement: Accessibility,174,#### Scenario: Screen reader support,0,,scenario heading,e6063abfc496a0872a04fe4a10a0ca3db18f3bae0572d53d56744f68032f6ff3,0,,heading; block is screen reader,Andrew,block,2026-11-14,1.0
+e1b3c2dae94505ce,24,tobagin/karere,openspec/changes/m24-release-prep/specs/release-tagging/spec.md,openspec,"`data/io.github.tobagin.karere.metainfo.xml.in.in` SHALL contain a `<release version=""4.0.0"" date=""YYYY-MM-DD"">` element whose description enumerates every M7-M22 user-facing feature in plain language: engine switch to CEF/Chromium 148, multi-account auto-discovery, tray, portal notifications, spell-check, downloads, find-in-page, DevTools, zoom-per-account, paste bridge, accessibility, mobile responsive UI, and the preferences dialog.",general;motor_cognitive,A,all_negatives,1.0,exact_within_round1_negatives,1.0,"21: 
+22: ### Requirement: Metainfo carries a 4.0.0 release entry covering M7-M22 features
+23: 
+24: `data/io.github.tobagin.karere.metainfo.xml.in.in` SHALL contain a `<release version=""4.0.0"" date=""YYYY-MM-DD"">` element whose description enumerates every M7-M22 user-facing feature in plain language: engine switch to CEF/Chromium 148, multi-account auto-discovery, tray, portal notifications, spell-check, downloads, find-in-page, DevTools, zoom-per-account, paste bridge, accessibility, mobile responsive UI, and the preferences dialog.
+25: 
+26: #### Scenario: Release element present
+27: ",21,27,### Requirement: Metainfo carries a 4.0.0 release entry covering M7-M22 features,## ADDED Requirements > ### Requirement: Metainfo carries a 4.0.0 release entry covering M7-M22 features,22,,0,,release notes; accessibility is a list item,3d940e12679638032d23fcd36b2b63b7d9f533c3aefcbd48f3597b729c731f7b,0,,release notes; accessibility is list item,Andrew,line_only,2026-11-14,1.0
+e736bc4760ce4101,170,emalro/wings-nails-app,openspec/changes/home-static-sections/specs/home-gallery/spec.md,openspec,"#### Scenario: aria-modal, role=dialog y focus trap activos",assistive_technology;interaction;semantic,C,all_negatives,1.0,exact_within_round1_negatives,1.0,"167: - Y el scroll del body queda desbloqueado (`document.body.style.overflow` vuelve a su valor previo)
+168: - Y el foco vuelve al `<button>` thumbnail que abrió el lightbox
+169: 
+170: #### Scenario: aria-modal, role=dialog y focus trap activos
+171: - DADO el lightbox abierto
+172: - CUANDO un lector de pantalla inspecciona el DOM Y el usuario presiona Tab varias veces
+173: - THEN el contenedor tiene `role=""dialog""` y `aria-modal=""true""` Y `aria-labelledby` apunta al heading con el `alt_text`",167,173,### REQ-HGAL-040 — Lightbox: modal accesible (MUST),# Delta Spec: `home-gallery` (NEW capability) > ## Requirements > ### REQ-HGAL-040 — Lightbox: modal accesible (MUST),159,"#### Scenario: aria-modal, role=dialog y focus trap activos",0,,scenario heading,0d9310fe0405a7954e9b55c07cc725eafdd3cb51817e39ee73fe7c77a49a33d9,0,,heading; parent is modal accesible,Andrew,block,2026-11-14,1.0
+fad3cc54687b33aa,34,iwanfrancis/iwanfrancis.com,openspec/changes/archive/2026-06-27-theme-feature-global-toggle/specs/theme-switching/spec.md,openspec,#### Scenario: Toggle is keyboard accessible,interaction,C,all_negatives,1.0,exact_within_round1_negatives,1.0,"31:   example `/thingies`) and activates the theme toggle in the header
+32: - **THEN** the site switches theme exactly as it would from the footer toggle
+33: 
+34: #### Scenario: Toggle is keyboard accessible
+35: 
+36: - **WHEN** a visitor focuses a theme toggle and activates it with the keyboard
+37: - **THEN** the theme switches, and the control carries an accessible name stating",31,37,### Requirement: Visitors can toggle the theme from anywhere on the site,## MODIFIED Requirements > ### Requirement: Visitors can toggle the theme from anywhere on the site,8,#### Scenario: Toggle is keyboard accessible,0,,scenario heading,97870215edf4cb3f5ef1a75d30feaca8f4314e0119955f55ab5546d9ff2114e2,0,,heading; block is keyboard,Andrew,block,2026-11-14,1.0
+04fcfff97c76a15d,3,b0x42/prizm,openspec/specs/accessibility-contrast/spec.md,openspec,### Requirement: Background tint colours SHALL meet WCAG non-text contrast ratio,compliance;visual,,random_fill,,not_computed_category_coverage,0.2564102564102564,"1: ## ADDED Requirements
+2: 
+3: ### Requirement: Background tint colours SHALL meet WCAG non-text contrast ratio
+4: All custom `Color.opacity()` values used as background tints on banners, borders, and interactive indicators SHALL produce a minimum 3:1 contrast ratio against the adjacent background in both light and dark mode.
+5: 
+6: #### Scenario: Sync error banner background meets contrast",1,6,## ADDED Requirements,## ADDED Requirements,1,### Requirement: Background tint colours SHALL meet WCAG non-text contrast ratio,1,compliance;visual,WCAG non-text contrast,38cf039c9a4288f09e3e0bef418da06b55a720b1d9223acd92172467786815b2,1,compliance;visual,WCAG non-text contrast,Andrew,line_only,2026-11-14,1.0
+08262f8a6c515ac5,31,artiefy/artiefy,openspec/changes/landing-page-v2/spec.md,openspec,"| NFR-4 | **Accessibility**                 | The page **MUST** meet WCAG 2.1 Level AA guidelines. All interactive elements (search bar, buttons) **MUST** be keyboard-navigable and have appropriate ARIA labels.                                        |",assistive_technology;compliance;general,,random_fill,,not_computed_category_coverage,0.2564102564102564,"28: | NFR-1 | **Visual Elegance & Polish**      | The UI **MUST** adhere to high-quality design principles (spacing, typography, visual hierarchy). The final result **SHOULD** feel modern, trustworthy, and professional, avoiding generic ""AI"" aesthetics. |
+29: | NFR-2 | **Performance (Core Web Vitals)** | The page **MUST** aim for a ""Good"" score on Core Web Vitals. Largest Contentful Paint (LCP) **SHOULD** be under 2.5s. The page **MUST NOT** have a blocking First Input Delay (FID).                        |
+30: | NFR-3 | **SEO Friendliness**              | The page **MUST** include appropriate meta tags (`title`, `description`), a single `<h1>` tag in the hero, and semantic HTML structure (e.g., `<section>`, `<header>`) to facilitate indexing.              |
+31: | NFR-4 | **Accessibility**                 | The page **MUST** meet WCAG 2.1 Level AA guidelines. All interactive elements (search bar, buttons) **MUST** be keyboard-navigable and have appropriate ARIA labels.                                        |
+32: 
+33: ## 3. Scenarios
+34: ",28,34,### 2.2. Non-Functional Requirements,# Spec: landing-page-v2 > ## 2. Requirements > ### 2.2. Non-Functional Requirements,24,,1,assistive_technology;compliance;general;interaction,NFR-4 accessibility,194de5d78a463996dd421c555889ba072f0e8afa265374b3a6dfbb0e02fd4463,1,assistive_technology;compliance;general;interaction,NFR-4 accessibility,Andrew,line_only,2026-11-14,1.0
+0b45f1b2a70a21bd,137,vezzadev/codjiflo,openspec/specs/ui-primitives/spec.md,openspec,"The system SHALL include automated accessibility checks for the primitive layer: every primitive's unit tests MUST assert its core ARIA contract (role, accessible name, state attributes), AND keyboard-only end-to-end tests MUST cover modal focus trapping, tree navigation, and toggle button activation.",assistive_technology;general;interaction,,random_fill,,not_computed_category_coverage,0.2564102564102564,"134: - **THEN** the rendered element exposes the corresponding `data-*` attribute, and the project's CSS targets that attribute exclusively to render the state (no `:hover`/`:active`/`:focus-visible`-only rules remain on these primitives)
+135: 
+136: ### Requirement: Accessibility Test Coverage
+137: The system SHALL include automated accessibility checks for the primitive layer: every primitive's unit tests MUST assert its core ARIA contract (role, accessible name, state attributes), AND keyboard-only end-to-end tests MUST cover modal focus trapping, tree navigation, and toggle button activation.
+138: 
+139: #### Scenario: Primitive unit test asserts ARIA contract
+140: - **WHEN** the `Button` primitive's test suite runs",134,140,### Requirement: Accessibility Test Coverage,# ui-primitives Specification > ## Requirements > ### Requirement: Accessibility Test Coverage,136,,1,assistive_technology;general;interaction,ARIA contract test,c43dfdf3cc5b7de443beaefc0f0271aec19754adfb38751ec045799f64762102,1,assistive_technology;general;interaction,accessibility test coverage,Andrew,line_only,2026-11-14,1.0
+19c38304625e3213,116,MyEducationalRepos/clase03-agent,openspec/changes/archive/2026-07-01-insurex-adk-claims-agent/specs/student-ui/spec.md,openspec,"The UI SHALL meet WCAG 2.1 AA contrast for text and controls, support keyboard navigation (Tab through nav, Enter to send, Shift+Enter for newline), and use `aria-live=""polite""` on the chat message region.",assistive_technology;compliance;interaction,,random_fill,,not_computed_category_coverage,0.2564102564102564,"113: 
+114: ### Requirement: Accessibility
+115: 
+116: The UI SHALL meet WCAG 2.1 AA contrast for text and controls, support keyboard navigation (Tab through nav, Enter to send, Shift+Enter for newline), and use `aria-live=""polite""` on the chat message region.
+117: 
+118: #### Scenario: Keyboard send
+119: ",113,119,### Requirement: Accessibility,## ADDED Requirements > ### Requirement: Accessibility,114,,1,assistive_technology;compliance;interaction;visual,WCAG contrast keyboard aria-live,1c878ebecc52251b2fc0f485d7ec6a6154ede4d0078db14e48064d8acb155976,1,assistive_technology;compliance;interaction;visual,WCAG contrast keyboard aria-live,Andrew,line_only,2026-11-14,1.0
+298fe6418e5cfb1c,62,charly-vibes/rizomas,openspec/changes/add-plateau-visualizations/specs/plateaus/spec.md,openspec,- **Reduced motion**: Toggle transitions SHALL be instant without slide/fade animation.,interaction,,random_fill,,not_computed_category_coverage,0.2564102564102564,"59:     2.  A toggle allowing the user to switch between the base model response and an instruction-tuned response to the same prompt. The stark difference SHALL be visually highlighted.
+60:     3.  A simplified interactive where the user plays the role of an RLHF rater, picking between two responses and seeing how their choices would theoretically shift the model's personality (e.g., along a helpful↔harmless axis).
+61: - **Accessibility**: All text content SHALL be in the DOM. Toggle and rater controls SHALL have appropriate ARIA labels. Personality shift feedback SHALL be announced via `aria-live`.
+62: - **Reduced motion**: Toggle transitions SHALL be instant without slide/fade animation.
+63: - **Rhizome Connections**: → The Weight of Words, → What Is Quality?, → The Field Guide, → Learning Machines Learning Humans, → The Black Box Oracle, → The Automation of Cognition, → The Algorithm as Muse, → Near-Zero Cost Impact
+64: 
+65: #### Scenario: Scrolly steps advance on scroll",59,65,### Requirement: Scrolly Plateau — The Shaping,## MODIFIED Requirements > ### Requirement: Scrolly Plateau — The Shaping,54,,1,interaction,reduced motion,1cba751ab6792604a0d0f1787c98494c43b668070963faa435bf12ad45b72b22,1,interaction,reduced motion,Andrew,line_only,2026-11-14,1.0
+2b32210c11a0f3d2,134,ccradle/findABed,openspec/specs/coordinator-referral-banner/spec.md,openspec,"The banner SHALL use role=""alert"", color tokens for dark mode, and meet WCAG 2.1 AA contrast and touch target requirements.",compliance;semantic,,random_fill,,not_computed_category_coverage,0.2564102564102564,"131: - **THEN** the banner SHALL update to ""2 referrals waiting""
+132: 
+133: ### Requirement: banner-wcag
+134: The banner SHALL use role=""alert"", color tokens for dark mode, and meet WCAG 2.1 AA contrast and touch target requirements.
+135: 
+136: #### Scenario: Screen reader announces banner
+137: - **WHEN** the banner appears",131,137,### Requirement: banner-wcag,## ADDED Requirements > ### Requirement: banner-wcag,133,,1,compliance;semantic;visual,role=alert contrast touch,7112be1e464460c38a91388d8d104894406ada0df3e3cd224f59a278249e13d2,1,compliance;semantic;visual,role=alert WCAG,Andrew,line_only,2026-11-14,1.0
+2c46fca721556cbb,93,SeanChenR/sdd-login-page,openspec/specs/auth-ui/spec.md,openspec,"All interactive elements SHALL have appropriate ARIA attributes, keyboard navigation support, and sufficient color contrast ratios (WCAG AA minimum).",assistive_technology;compliance;interaction;visual,,category_coverage:compliance,,not_computed_category_coverage,0.2564102564102564,"90: 
+91: ### Requirement: Auth UI is accessible
+92: 
+93: All interactive elements SHALL have appropriate ARIA attributes, keyboard navigation support, and sufficient color contrast ratios (WCAG AA minimum).
+94: 
+95: #### Scenario: Form is operable by keyboard
+96: ",90,96,### Requirement: Auth UI is accessible,## ADDED Requirements > ### Requirement: Auth UI is accessible,91,,1,assistive_technology;compliance;interaction;visual,ARIA keyboard contrast,5df537912d2eac70f262c36256c2aca701673f00c13b5ebb7363466849d7271d,1,assistive_technology;compliance;interaction;visual,ARIA keyboard contrast,Andrew,line_only,2026-11-14,1.0
+3741c66aaa0fd62e,24,outfabric/hubrityp,openspec/changes/archive/2026-06-08-fix-session-room-ui/specs/telepsicologia-in-call-chat/spec.md,openspec,"The chat drawer SHALL follow `docs/design-system/rules.md` so it is visually consistent with the rest of the platform and with its sibling `prontuario-call-drawer`. The drawer header, scrollable message list, and message input SHALL share a single consistent horizontal inset (no region flush against the drawer edge and no mismatched left edges between header, messages, and input). The message input region SHALL use the platform drawer-footer convention — a plain `surface` background separated by a top border (`border-t border-border`) — rather than a one-off `surface-muted` band. Typography SHALL use the design-system scale tokens (`caption` for sender name/timestamp, `body-sm` for message text) rather than arbitrary pixel values. Spacing SHALL use multiples of 4. The calm, left-aligned ""sender-name eyebrow + message text"" layout SHALL be preserved (no chat bubbles, no per-sender alignment). Accessibility SHALL be maintained: the message list keeps `role=""log""` + `aria-live=""polite""`, standalone icon controls keep PT-BR `aria-label`s, interactive elements keep a visible focus ring, and color contrast meets WCAG 2.1 AA.",assistive_technology;compliance;general;semantic,,random_fill,,not_computed_category_coverage,0.2564102564102564,"21: 
+22: ### Requirement: Chat drawer UI conforms to the Sálvia design system
+23: 
+24: The chat drawer SHALL follow `docs/design-system/rules.md` so it is visually consistent with the rest of the platform and with its sibling `prontuario-call-drawer`. The drawer header, scrollable message list, and message input SHALL share a single consistent horizontal inset (no region flush against the drawer edge and no mismatched left edges between header, messages, and input). The message input region SHALL use the platform drawer-footer convention — a plain `surface` background separated by a top border (`border-t border-border`) — rather than a one-off `surface-muted` band. Typography SHALL use the design-system scale tokens (`caption` for sender name/timestamp, `body-sm` for message text) rather than arbitrary pixel values. Spacing SHALL use multiples of 4. The calm, left-aligned ""sender-name eyebrow + message text"" layout SHALL be preserved (no chat bubbles, no per-sender alignment). Accessibility SHALL be maintained: the message list keeps `role=""log""` + `aria-live=""polite""`, standalone icon controls keep PT-BR `aria-label`s, interactive elements keep a visible focus ring, and color contrast meets WCAG 2.1 AA.
+25: 
+26: #### Scenario: Header, messages, and input share one horizontal inset
+27: ",21,27,### Requirement: Chat drawer UI conforms to the Sálvia design system,## ADDED Requirements > ### Requirement: Chat drawer UI conforms to the Sálvia design system,22,,1,assistive_technology;compliance;general;semantic;visual,role=log aria-live focus contrast,b53094b4bc23b229064bc3793975e4d757e068c66a6412a9e1e67b1c88842638,1,assistive_technology;compliance;general;semantic;visual,accessibility maintained,Andrew,line_only,2026-11-14,1.0
+4e4b2ee1ce074f60,4,chunkai1312/formoatlas,openspec/changes/archive/2026-04-27-add-home-page-and-market-overview-route/specs/topbar-navigation/spec.md,openspec,應用程式 TopBar SHALL 顯示 `FormoAtlas` 產品名稱，LOGO accessibility text SHALL 使用 FormoAtlas identity，且 logo 與產品名稱 SHALL 作為回首頁 `/` 的連結。TopBar SHALL 顯示「大盤總覽」、「資金流向」與「熱門個股」三個功能導覽連結，以填色 pill 樣式呈現 active 狀態。,general,,random_fill,,not_computed_category_coverage,0.2564102564102564,"1: ## MODIFIED Requirements
+2: 
+3: ### Requirement: TopBar navigation links
+4: 應用程式 TopBar SHALL 顯示 `FormoAtlas` 產品名稱，LOGO accessibility text SHALL 使用 FormoAtlas identity，且 logo 與產品名稱 SHALL 作為回首頁 `/` 的連結。TopBar SHALL 顯示「大盤總覽」、「資金流向」與「熱門個股」三個功能導覽連結，以填色 pill 樣式呈現 active 狀態。
+5: 
+6: - 產品名稱顯示為 `FormoAtlas`
+7: - LOGO alt text 使用 `FormoAtlas logo`",1,7,### Requirement: TopBar navigation links,## MODIFIED Requirements > ### Requirement: TopBar navigation links,3,,1,general,logo accessibility text,5579686d74a0d7c164e9f032eda794bcc53f777dd6b4e03f784e396a1f6353dd,1,general,logo accessibility text (alt text),Andrew,line_only,2026-11-14,1.0
+4ee1bee137e36383,163,commercetools/nimbus,openspec/specs/nimbus-search-input-field/spec.md,openspec,"- **AND** input SHALL have aria-required=""true""",assistive_technology,,random_fill,,not_computed_category_coverage,0.2564102564102564,"160: - **THEN** SHALL pass isRequired to FormField.Root
+161: - **AND** FormField SHALL display required indicator in label
+162: - **AND** SearchInput SHALL receive isRequired via props cloning
+163: - **AND** input SHALL have aria-required=""true""
+164: 
+165: #### Scenario: Disabled state
+166: - **WHEN** isDisabled prop is set",160,166,#### Scenario: Required state,# Specification: SearchInputField Component > ## Requirements > ### Requirement: Validation State Management > #### Scenario: Required state,158,,1,assistive_technology;semantic,aria-required communicates required state to AT,ab706c552f59a9d45b545d301d3c8b31a8e922d27293ac5611be337cb09a605b,1,assistive_technology;semantic,aria-required in required state,Andrew,block,2026-11-14,1.0
+53674625a48d2fb8,69,thecharge/garden-planner,openspec/specs/accessibility/spec.md,openspec,"Every interactive element rendered from `@garden/ui` MUST carry an `accessibilityLabel` (or equivalent) that describes its purpose in plain language. Decorative images MUST carry `accessibilityRole=""image""` with `accessibilityLabel=""""` or `importantForAccessibility=""no""`.",motor_cognitive;semantic,,random_fill,,not_computed_category_coverage,0.2564102564102564,"66: 
+67: ### Requirement: Screen-reader labels on every interactive element
+68: 
+69: Every interactive element rendered from `@garden/ui` MUST carry an `accessibilityLabel` (or equivalent) that describes its purpose in plain language. Decorative images MUST carry `accessibilityRole=""image""` with `accessibilityLabel=""""` or `importantForAccessibility=""no""`.
+70: 
+71: #### Scenario: TalkBack announces the capture button
+72: ",66,72,### Requirement: Screen-reader labels on every interactive element,# accessibility Specification > ## Requirements > ### Requirement: Screen-reader labels on every interactive element,67,,1,motor_cognitive;semantic,same,a53150abba366f427aa903e7597f327fc6cd41231d356329e613d6e0fef4b58f,1,motor_cognitive;semantic,accessibilityLabel/Role,Andrew,line_only,2026-11-14,1.0
+53674625a48d2fb8,110,thecharge/garden-planner,openspec/specs/accessibility/spec.md,openspec,"The system SHALL render a transparent, accessible React `View` over every spatial object that must be focusable by a screen reader (detected boundary corner, sector polygon vertex, compliance overlay region). Each invisible `View` MUST carry an `accessibilityLabel`, `accessibilityRole`, and `accessibilityHint` that together describe the object's purpose in plain language. The invisible `View` MUST track the object's projected screen rectangle as the camera pose changes (throttled per the spatial-topography performance requirement).",assistive_technology;motor_cognitive,,category_coverage:motor_cognitive,,not_computed_category_coverage,0.2564102564102564,"107: 
+108: ### Requirement: Invisible-UI overlay pattern for spatial focus
+109: 
+110: The system SHALL render a transparent, accessible React `View` over every spatial object that must be focusable by a screen reader (detected boundary corner, sector polygon vertex, compliance overlay region). Each invisible `View` MUST carry an `accessibilityLabel`, `accessibilityRole`, and `accessibilityHint` that together describe the object's purpose in plain language. The invisible `View` MUST track the object's projected screen rectangle as the camera pose changes (throttled per the spatial-topography performance requirement).
+111: 
+112: #### Scenario: TalkBack focuses a detected boundary corner
+113: ",107,113,### Requirement: Invisible-UI overlay pattern for spatial focus,# accessibility Specification > ## Requirements > ### Requirement: Invisible-UI overlay pattern for spatial focus,108,,1,assistive_technology;motor_cognitive,same,a53150abba366f427aa903e7597f327fc6cd41231d356329e613d6e0fef4b58f,1,assistive_technology;motor_cognitive,accessibilityLabel/Role/Hint,Andrew,line_only,2026-11-14,1.0
+54f96c4329fd3a2d,16,ke22/world-cup-2026,openspec/specs/accessible-chart-edition/spec.md,openspec,"- **THEN** all body text elements SHALL have a contrast ratio ≥ 7:1 against the page background, verifiable via Chrome DevTools Accessibility panel or axe-core audit",general;visual,,random_fill,,not_computed_category_coverage,0.2564102564102564,"13: #### Scenario: Body text contrast verified
+14: 
+15: - **WHEN** the page is rendered with default OS settings
+16: - **THEN** all body text elements SHALL have a contrast ratio ≥ 7:1 against the page background, verifiable via Chrome DevTools Accessibility panel or axe-core audit
+17: 
+18: #### Scenario: Interactive element contrast verified
+19: ",13,19,#### Scenario: Body text contrast verified,# accessible-chart-edition Specification > ## Requirements > ### Requirement: High-contrast color tokens meeting WCAG 2.1 AA > #### Scenario: Body text contrast verified,13,,1,general;visual,contrast >=7:1,8aacfaf3e27a82dc340a8edd54f0199cf8f1345b881174ad5bf220d472fe784d,1,general;visual,contrast >=7:1,Andrew,line_only,2026-11-14,1.0
+5d6923bbcf9ca87e,330,pablo-albaladejo/kaiord,openspec/changes/archive/2026-05-01-calendar-coaching-redesign/specs/spa-calendar/spec.md,openspec,"The trigger and menu SHALL be fully keyboard-accessible: Tab focuses the trigger, Enter/Space opens the menu, arrow keys navigate items, Escape closes the menu. The menu SHALL implement the WAI-ARIA Menu pattern per ""Tooltip and popover keyboard accessibility"" — `role=""menu""` on the popover, `role=""menuitem""` on each option, focus trapped while open.",assistive_technology;general;interaction;semantic,,random_fill,,not_computed_category_coverage,0.2564102564102564,"327: 
+328: On viewports where `@media (hover: none)` matches (touch devices), the trigger SHALL render permanently in its expanded ""+ Add"" form (not the faint baseline) since there is no hover state to reveal richer affordances. The menu opens on tap.
+329: 
+330: The trigger and menu SHALL be fully keyboard-accessible: Tab focuses the trigger, Enter/Space opens the menu, arrow keys navigate items, Escape closes the menu. The menu SHALL implement the WAI-ARIA Menu pattern per ""Tooltip and popover keyboard accessibility"" — `role=""menu""` on the popover, `role=""menuitem""` on each option, focus trapped while open.
+331: 
+332: To avoid tab-order noise across the 7-day grid, each `DayColumn` SHALL act as a single tab stop (`role=""group""` with a roving tabindex pattern). Tab moves between columns; arrow keys (Left/Right between columns, Up/Down within a column) move focus among the column's interactive items including the empty-day trigger. The first interactive item in each column receives focus when the column is reached via Tab; subsequent arrow-key presses traverse the cards and the empty-day trigger in their visual order.
+333: ",327,333,### Requirement: Empty-day affordance is always visible and reveals a menu,## ADDED Requirements > ### Requirement: Empty-day affordance is always visible and reveals a menu,324,,1,assistive_technology;general;interaction;semantic,WAI-ARIA menu keyboard,089c36470615c05d3edeff5cbaa0e2a00c3e25ba593143178017b3b052d13cfd,1,assistive_technology;general;interaction;semantic,WAI-ARIA menu keyboard,Andrew,line_only,2026-11-14,1.0
+74f6675f66b31d77,49,miguelaleiva/protectora-mascotas-frontend,openspec/changes/premium-aesthetic-redesign/specs/form-ux-improvement/spec.md,openspec,"Login and Register forms SHALL maintain WCAG 2.1 AA compliance with proper labels, error announcements, and keyboard navigation.",compliance;interaction,,random_fill,,not_computed_category_coverage,0.2564102564102564,"46: - **AND** the button has appropriate padding and border-radius
+47: 
+48: ### Requirement: Forms SHALL maintain accessibility standards
+49: Login and Register forms SHALL maintain WCAG 2.1 AA compliance with proper labels, error announcements, and keyboard navigation.
+50: 
+51: #### Scenario: Form accessibility
+52: - **WHEN** a user navigates the form with keyboard",46,52,### Requirement: Forms SHALL maintain accessibility standards,## ADDED Requirements > ### Requirement: Forms SHALL maintain accessibility standards,48,,1,compliance;interaction,WCAG labels errors keyboard,9cf3a2a84a37756acbacbe1e3b5e01e64efd542fd9b59f67e1d28ff16631b598,1,compliance;interaction,WCAG labels errors keyboard,Andrew,line_only,2026-11-14,1.0
+ad2ac024abe66210,257,SeanChenR/vellum,openspec/specs/a11y/spec.md,openspec,"The system SHALL ensure that every `<button>` element whose only visible content is an SVG icon or an image (i.e., the button has no rendered text node) declares an `aria-label` (or `aria-labelledby`) attribute whose value comes from the i18n namespace. The system SHALL provide a static lint-style test (`apps/web/src/a11y/icon-button-audit.test.ts`) that scans every TSX source file under `apps/web/src/` (excluding test files) and fails when it finds an icon-only button without an accessible label.",assistive_technology;general,,random_fill,,not_computed_category_coverage,0.2564102564102564,"254: ---
+255: ### Requirement: Icon-only buttons must declare an accessible label
+256: 
+257: The system SHALL ensure that every `<button>` element whose only visible content is an SVG icon or an image (i.e., the button has no rendered text node) declares an `aria-label` (or `aria-labelledby`) attribute whose value comes from the i18n namespace. The system SHALL provide a static lint-style test (`apps/web/src/a11y/icon-button-audit.test.ts`) that scans every TSX source file under `apps/web/src/` (excluding test files) and fails when it finds an icon-only button without an accessible label.
+258: 
+259: #### Scenario: Audit fails on icon-only button without aria-label
+260: ",254,260,### Requirement: Icon-only buttons must declare an accessible label,# a11y Specification > ## Requirements > ### Requirement: Icon-only buttons must declare an accessible label,255,,1,assistive_technology;general,icon button aria-label,2ff54d2291d6f270a404ebde54b10bc2bd33e94e33df891fac9672aeb9f89ec8,1,assistive_technology;general,icon-only aria-label,Andrew,line_only,2026-11-14,1.0
+de37ad1bf5735c12,144,oinsio/clear-progress,openspec/specs/upload-error-messages/spec.md,openspec,"When files are rejected during a multi-file drop, the error message SHALL list the filenames of rejected files. The message SHALL be localized and use `role=""alert""` for screen reader announcement. Implements FR7, UX3, UX4 of attachment-drag-and-drop.",assistive_technology;semantic,,random_fill,,not_computed_category_coverage,0.2564102564102564,"141: 
+142: ### Requirement: Rejected files error message for multi-file drop
+143: 
+144: When files are rejected during a multi-file drop, the error message SHALL list the filenames of rejected files. The message SHALL be localized and use `role=""alert""` for screen reader announcement. Implements FR7, UX3, UX4 of attachment-drag-and-drop.
+145: 
+146: #### Scenario: Error lists rejected filenames
+147: ",141,147,### Requirement: Rejected files error message for multi-file drop,# Capability: Upload Error Messages > ## Requirements > ### Requirement: Rejected files error message for multi-file drop,142,,1,assistive_technology;semantic,role=alert screen reader,b129c8bf7f270335e09049b82fbc1d9665a6e9596e9c98571abff674ef726b41,1,assistive_technology;semantic,role=alert screen reader,Andrew,line_only,2026-11-14,1.0
+dedc93ea55547bde,48,royvillasana/VortSpec,openspec/changes/archive/2026-07-04-implement-design-inspector/specs/inspector-components/spec.md,openspec,"Below the preview, a CHECKS row SHALL display computed checks: variant render coverage (e.g., ""Renders 9/9""), text contrast ratio against WCAG AA, hit target size (>= 44px), and focus state presence. Failed checks SHALL link to their corresponding issue.",compliance;interaction;visual,,random_fill,,not_computed_category_coverage,0.2564102564102564,"45: - **AND** the edit SHALL be offered as an IRPatch (""Apply as change"") rather than mutating silently
+46: 
+47: ### Requirement: Checks row
+48: Below the preview, a CHECKS row SHALL display computed checks: variant render coverage (e.g., ""Renders 9/9""), text contrast ratio against WCAG AA, hit target size (>= 44px), and focus state presence. Failed checks SHALL link to their corresponding issue.
+49: 
+50: #### Scenario: Checks row displays pass/fail
+51: - **WHEN** the Button component passes all variant renders but fails focus state check",45,51,### Requirement: Checks row,## ADDED Requirements > ### Requirement: Checks row,47,,1,compliance;interaction;visual,same,5a4ae581bafd44a62afa1f60cec61982c67877e14a830cccf54c062436bc353a,1,compliance;interaction;visual,checks contrast target focus,Andrew,line_only,2026-11-14,1.0
+dfbb7074c925b63d,187,silviot/nc_kyutai_live_transcriptions_go,openspec/changes/implement-go-transcription/specs/transcription/spec.md,openspec,The transcription service SHALL deliver transcripts to Nextcloud Talk as closed captions via HPB.,media,,category_coverage:media,,not_computed_category_coverage,0.2564102564102564,"184: ---
+185: 
+186: ### Requirement: Transcript Delivery
+187: The transcription service SHALL deliver transcripts to Nextcloud Talk as closed captions via HPB.
+188: 
+189: #### Scenario: Transcript Routing
+190: - **WHEN** Modal provides transcript token",184,190,### Requirement: Transcript Delivery,# Specification: Live Transcription Service (Go) > ## ADDED Requirements > ### Requirement: Transcript Delivery,186,,1,media,closed captions,bb05f0bb126b5cc7bb5653452b64585bcf2a1673ae26983cacd31c6f77706c6f,1,media,closed captions,Andrew,line_only,2026-11-14,1.0
+ebe647d6fd3dbb24,267,Ezequiel-Alarcon/Food-Store-Gestion,openspec/changes/archive/2026-05-14-checkout-frontend/specs/checkout-card-payment/spec.md,openspec,"- **NFR-CP05 — Accessibility:** El formulario del Brick debe ser navegable por teclado. Los mensajes de error y éxito deben ser anunciados por lectores de pantalla (`role=""alert""`, `aria-live=""polite""`). El contraste de color debe cumplir WCAG AA.",assistive_technology;compliance;general;semantic,,category_coverage:semantic,,not_computed_category_coverage,0.2564102564102564,"264: - **NFR-CP02 — Polling Limit:** El polling de estado de pago no debe exceder 30 requests (90 segundos máximo). Al alcanzar el límite, se informa al usuario y se detiene el polling.
+265: - **NFR-CP03 — Responsive Design:** La página de checkout debe ser responsive (mobile-first). En desktop, el resumen del pedido se muestra en una columna lateral derecha; en mobile, el resumen colapsa arriba del formulario de pago.
+266: - **NFR-CP04 — Toast Notifications:** Toda acción del usuario debe tener feedback visual vía toast: pago creado (info), pago aprobado (success), pago rechazado (error), error de red (error), dirección agregada (success), pedido creado (info).
+267: - **NFR-CP05 — Accessibility:** El formulario del Brick debe ser navegable por teclado. Los mensajes de error y éxito deben ser anunciados por lectores de pantalla (`role=""alert""`, `aria-live=""polite""`). El contraste de color debe cumplir WCAG AA.
+268: - **NFR-CP06 — No Card Data Logging:** El frontend no debe loguear ni almacenar en localStorage/sessionStorage ningún dato de tarjeta ni el token de pago. El token solo debe estar en memoria durante el request al backend.",264,268,### Non-functional Requirements,## ADDED Requirements > ### Non-functional Requirements,261,,1,assistive_technology;compliance;general;semantic;visual,NFR-CP05 accessibility,00a28d9aa7e5f3e0924ec8e10a67cc2092f0e9ec5f522aa705f2327926bfd05e,1,assistive_technology;compliance;general;semantic;visual,NFR-CP05 accessibility,Andrew,line_only,2026-11-14,1.0

@@ -1,12 +1,70 @@
 # Passos de reprodução: registro da pesquisa
 
+## Piloto M8: revisão técnica e fechamento delimitado — 15/11/2026
+
+Raiz de todos os caminhos relativos desta seção: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`. Registro canônico: `docs/m8_audit_pilot_review.md`; protocolo: `docs/m8_audit_pilot.md` (revisão operacional 1.2 congelada). Parecer v2 e manifestações/retificações em `docs/m8_pilot_parecer_tecnico_v2.md` e `docs/m8_pilot_adjudicacao.md`. Piloto encerrado como desenvolvimento do instrumento; sem nova auditoria humana nesta entrega.
+
+1. Preservar os formulários entregues em `data/m8_audit_pilot_v2/{Andrew,Leticia}/respostas_{Andrew,Leticia}.csv`, os snapshots e as saídas históricas. Não regenerar pacotes distribuídos.
+2. Executar o verificador abaixo. Ele decodifica os blocos JSON iniciais, pareia comandos por ocorrência, compara retorno/timeout/stdout/stderr, confere formulários/IDs/tempos e calcula hashes. Não lê manifestos com etiquetas e não cria rótulos humanos. Todos os resultados compartilhados coincidiram; a coleta inicial inclui um clone adicional por caso. A fonte efetivamente consultada por Andrew não foi inferida da numeração.
+3. Preservar a retificação confirmada de preenchimento de Letícia em 15/11/2026, não 16/11, sem alterar timestamps originais ou inventar UTC. Primeira versão/numeração confirmada para ambos; ausência de conhecimento prévio específico, acesso às etiquetas, consulta recíproca e IA no preenchimento original declarada por ambos, conforme transmissão pelo responsável pelo estudo.
+4. Consultar as manifestações recebidas sobre o parecer v2, com data declarada de 15/11/2026: P06/P07 adjudicados como `deleted_before_anchor`. As transcrições originais e as confirmações posteriores ficam separadas, inclusive a assistência apenas posterior para gramática, formatação e coerência textual. Não solicitar nova confirmação dos mesmos itens.
+5. Usar a revisão operacional 1.2 para documentar as regras desenvolvidas: renomeação de entrada não prevalece sobre exclusão posterior explicativa sem conflito; remoção na âncora integra a definição inclusiva. P03 continua não determinável. Não calcular precisão/kappa/IC do piloto, nem aplicar essas regras retroativamente às saídas automáticas.
+6. Seguir o escopo aprovado: RQ1 central e RQ2 descritiva das categorias atribuídas pelo procedimento, sem nova auditoria humana ou sorteio de 80 casos. Continuar redação e bibliografia, sem M9 ou mudança de RQs. Eventual validação em casos novos é trabalho futuro com plano próprio.
+
+Executar na raiz absoluta acima:
+
+```powershell
+python -B check_m8_pilot_review.py
+python -B -m unittest test_m8_pilot_review test_m8_audit_pilot test_research_questions -v
+python -B check_research_questions.py
+git diff --check
+```
+
+O diagnóstico preservado é `data/m8_audit_pilot_review_20261115.json`, da etapa técnica anterior às manifestações. Para reproduzir sem gravar, comparar o JSON impresso com esse arquivo (inclui hashes). Para uma cópia nova usar `--output` com caminho absoluto novo; sobrescrita é recusada. A execução é offline, sem clone/classificação e sem alteração de formulários. Testes verificam reconciliação e preservação, não correção dos julgamentos. A adjudicação concluída está no documento separado, não no diagnóstico JSON.
+
+<!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
+**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
+
+**RQ1 — principal, censo por referência**
+
+Com que frequência as referências a código associadas a tarefas OpenSpec concluídas estão ausentes no commit-âncora, e como essa frequência varia entre mudanças ativas e arquivadas?
+
+**RQ2 — secundária, descritiva/preliminar**
+
+Como as referências ausentes da amostra M8, com caminhos relativos e extensão, são classificadas pelo procedimento de análise histórica, e como essa composição varia entre faixas de popularidade dos repositórios?
+
+**Canonical English wording**
+
+**RQ1:** How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
+
+**RQ2:** How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
+
+Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.
+<!-- END FROZEN RESEARCH QUESTIONS -->
+
 > Companion: `reasoning.md` explains the line of reasoning: the *why* behind each milestone (M0–M8), with the charts and the decisions. Each **M#** section below is the *how* (the recipe) of the same-numbered milestone in `reasoning.md`.
 
 This document is written like a recipe: first the ingredients (the data sources, tools, and access I needed, and why each one was necessary), then the method (the concrete steps I performed, in order). Each step is told in prose and is followed by a bullet list of the data source, the commands, and the output, so that another person can reproduce the analysis and regenerate every result. The installation and configuration commands live in the README; the scripts live in this repository.
 
-The MSR 2027 challenge offers two datasets: **GitSkills** (agent skills) and **SpecMine** (spec-driven development). I explored both, then scoped the study to SpecMine: its traceability question (does a spec task marked *done* actually ship as code?) was both the most novel and the most data-supported. GitSkills is out of scope here and appears only as the scoped-out alternative; every ingredient and step below concerns SpecMine.
+The project explored **GitSkills** (agent skills) and **SpecMine** (spec-driven development), then scoped traceability to SpecMine/OpenSpec because the available fields support measuring reference presence at the anchor for tasks marked complete. This does not measure whether functionality was implemented or establish novelty. GitSkills is out of scope here; the historical milestones below concern SpecMine.
+
+## Estado vigente e leitura dos registros
+
+Em 15/11/2026, o short usa RQ1 censitária por referência e RQ2 histórica descritiva/preliminar, com duas figuras, sem nova auditoria humana. Piloto encerrado como desenvolvimento do instrumento. Acessibilidade/M9 é frente separada, não resultado do short. As seções Method e resultados M8 abaixo são registros históricos de execução: linguagem antiga de arquivos reais, implementação comprovada ou maturidade não é conclusão vigente. Consultar o rascunho de resultados e o contrato de RQs para unidades e limites. Não recalcular rótulos ou classificação histórica silenciosamente.
+
+### Verificação atual sem modificar resultados
+
+Na raiz absoluta acima, executar `python -B check_research_questions.py`, `python -B check_charts.py` e `python -B -m unittest test_chart_paper_gap test_m8_sample_coverage test_m8_pilot_review test_m8_audit_pilot test_research_questions -v`. Esses comandos não requerem clonagem/classificação. A tabela de cobertura é derivada dos CSVs preservados, não de nova coleta.
+
+**Consolidação executada em 15/11/2026:** aberturas de reasoning/README, contrato de escopo, cronograma bibliográfico e separação de M9 sincronizados; `C:\Users\andre\Downloads\MSR 2027\Historinha.md` e `C:\Users\andre\Downloads\MSR 2027\Arco.md` atualizados. Originais externos e hashes de nove entradas preservados em `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\data\document_alignment_20261115`. Os externos não aparecem no git diff do repositório. Duas figuras regeneradas apenas editorialmente e inspecionadas; tabela de cobertura gerada e testada. Passaram 14 testes, 189 checagens de gráficos e verificação das RQs; hashes das fontes e 30 insumos do diagnóstico técnico conferidos. Sem clonagem, reclassificação, nova avaliação humana ou commit/push. Leitura integral dos artigos, regras oficiais de submissão e legibilidade no tamanho diagramado permanecem pendentes; a revisão local não comprova novidade.
+
+### Regeneração editorial a partir de fontes preservadas
+
+Executar apenas `python -B chart_paper_gap.py`, `python -B chart_by_bucket.py` e `python -B m8_sample_coverage.py` quando for necessário atualizar os derivados. Os dois primeiros escrevem imagens (o primeiro também escreve a tabela do censo); o terceiro escreve a tabela de cobertura CSV/Markdown. Conferir hashes das fontes antes/depois. Não usar `make charts` para esta finalidade: ele também executa extração e classificação mutável.
 
 ## Reproduce the milestones (command checklist)
+
+**Reexecução histórica completa, não checklist obrigatório do short.** As etapas M6/M9 são exploração separada; `make charts` e `clone_classify.py` podem acessar rede e substituir classificações. Para a entrega atual, usar os comandos focados acima.
 
 Each milestone is a standalone script that prints its number and, where relevant, the chart it uses. Run them in order; the expected result is the comment on each line:
 
@@ -16,7 +74,7 @@ py m1_sample_full.py    # 6.1% specs / 89% PRs
 py m2_pivot.py          # 5,992 merged / 0 rejected
 py m3_census.py         # 34,227 = 10.3%; 17.7% change_proposal vs 9.0% archived
 py m4_discovery.py      # 0 / 1 / 2 / NULL
-py m5_taxonomy.py       # 91% real
+py m5_taxonomy.py       # 91% relative/bare forms with extensions
 py m6_accessibility.py  # 27.1%
 py m7_calibration.py    # 15.2% vs 94.8%
 py m8_bridge.py  # 54.5% never / inversion / a11y
@@ -140,6 +198,8 @@ To estimate how many of the "done but missing" references are truly never implem
 
 ## M8: Results (clone-classify outcomes)
 
+**Registro histórico, interpretações substituídas.** Expressões abaixo como “genuinely absent”, “never written”, “maturity” ou estimativa populacional não são conclusões vigentes. RQ2 descreve etiquetas automáticas não ponderadas; definições e números atuais estão em `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\short_paper_results.md`. O piloto automático inicial de três repositórios não é o piloto humano de sete casos.
+
 **R1: Overall distribution.** Of the 1,298 classified "done but missing" references (137 repositories cloned successfully), the outcomes are: never 54.5% (the task was checked off but the referenced code file was never committed on any branch), deleted_before_anchor 29.5% (the file was written and then removed before the anchor commit), created_later 9.2% (the file appeared in a commit after the anchor), renamed 4.1%, other 2.7% (anchor missing due to force-push), and alternative_path 0%. The central result: 84% of "done but missing" references are genuinely absent at the anchor commit: either never written (54.5%) or written then removed (29.5%). Implementation lag (created_later) accounts for only 9.2%.
 
 **R2: Robustness to nesting.** References are nested in repositories, so a few dense repositories could skew the aggregate. The median per-repository never rate is 66.7% (mean 55.7%), above the raw 54.5%, and never appears in 102 of 137 repositories (74%). Both metrics are reported as complementary: 54.5% estimates the reference population, 66.7% describes the typical repository and confirms the result is not driven by dense outliers.
@@ -244,16 +304,107 @@ Próxima etapa: recuperar contexto do mesmo JSONL e conferir texto/chave; criar 
 
 O commit preparado é posterior à rotulagem: documenta a rodada e a decisão de revisão, não constitui pré-registro retroativo. A análise do 9.4 continua bloqueada, a revocação não é global, e não há conclusão de que a ponte seja conservadora. Nenhum rótulo foi adjudicado nesta atualização documental.
 
+### Pacote bilateral de revisão contextual: execução e reprodução
+
+Esta seção é a receita da preparação bilateral descrita na análise M9 de `reasoning.md`. Não repete a tabela dos 22 casos, mantida em `docs/m9_round1_review.md`.
+
+**Entradas:** `data/m9_vocab_sample.csv` e seu manifesto; a tabela A–D em `docs/m9_round1_review.md`; o JSONL configurado por `extract_accessibility.SPECS_JSONL`, respeitando `SPECMINE_SPECS_JSONL`. O padrão local termina em `specs.jsonl\specs.jsonl`. Os CSVs da rodada 1 não são modificados.
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge'
+python -B -m unittest test_m9_validation test_m9_review_context -v
+python -B m9_review_context.py
+```
+
+**Procedimento:** validar os julgamentos e campos congelados usando `read_labeled()`; exigir igualdade entre chaves negativas e grupos A–D; ordenar positivos por chave; selecionar aleatoriamente para cobertura das categorias disponíveis na ordem fixada e completar até 20, com semente 42. Uma linha multicategoria pode cobrir várias categorias. Os negativos entram todos. Não há seleção subjetiva de limítrofes nem estimador de duas fases. Para positivos, a probabilidade individual fica vazia; `review_selection_fraction` registra apenas a fração 20/78. Para negativos, a inclusão é um dentro dos negativos da rodada 1, não na população do corpus.
+
+**Contexto:** ler o JSONL completo em streaming para calcular SHA-256 e rejeitar specs selecionadas duplicadas ou ausentes. Conferir repositório, caminho, ferramenta, número da linha e texto. Extrair ±3 linhas, incluindo linhas vazias e respeitando limites do documento. O parser de headings usa uma pilha de ancestrais ATX/Setext, ignora blocos cercados de código e separa heading amostrado do pai. Não é parser CommonMark completo: headings em listas, blockquotes e código indentado não são interpretados como seções. A extração não delimita automaticamente um bloco de requisito; registrar eventual ampliação manual em `review_justification`.
+
+**Saídas:** `data/m9_review_context.csv`, `.md` e `.json`. O CSV contém chaves/localização, texto, categorias detectadas, contexto numerado e limites, heading pai/caminho, heading da linha, julgamento/categorias/comentário originais, grupo, motivo de seleção, fração e status da probabilidade. Permanecem vazios `revised_label`, `revised_categories`, `review_justification`, `reviewer`, `line_vs_block_decision`, `review_date` e `review_codebook_version`. O Markdown em português é cópia de leitura; registrar a revisão no CSV. O manifesto guarda seleção, semente, hashes dos insumos, conteúdo consultado por item no CSV e hashes das saídas CSV/Markdown. Seus hashes de saída descrevem o pacote inicial; edições humanas posteriores devem ser arquivadas separadamente. Arquivos existentes são protegidos contra sobrescrita. Usar `--output-prefix` diferente para reproduzir; `--positive-size`, `--window`, `--source`, `--jsonl` e `--groups` permitem entradas explícitas.
+
+**Execução verificada:** 22 negativos e 20 positivos, em 41 specs. Cobertura detectada nos positivos (categorias sobrepostas, não somáveis): compliance 9/20, visual 4/20, assistive_technology 11/20, general 8/20, interaction 7/20, semantic 6/20, motor_cognitive 2/20 e media 1/20. Os 19 testes sintéticos passaram. A consistência das linhas e a proteção de sobrescrita foram testadas; a repetição em diretório temporário produziu CSV e Markdown idênticos por SHA-256. Os hashes dos dois CSVs rotulados originais permanecem iguais aos da proveniência; os campos de revisão estão vazios. O manifesto foi atualizado com o hash final do documento de grupos, após conferir a reprodução idêntica das saídas, sem alterar campos humanos. Esses números descrevem seleção, não precisão ou mudança de julgamento. Nenhum gráfico foi necessário.
+
+**Uso humano:** revisar linha sob o codebook v1 separadamente da interpretação do contexto/bloco. Grupos e rótulos originais são visíveis, portanto não se trata de julgamento cego. Não recalcular precisão substituindo apenas os 42 itens; revisar os 100 ou especificar probabilidades e estimador adequados. A avaliação da revocação continua separada e condicional. Não há novos rótulos ou autorização para o 9.4.
+
+### Aplicação do rascunho de revisão e auditoria de proveniência
+
+Foi executado Python inline, sem criar script auxiliar persistente. A leitura usou strings e células vazias preservadas. As 42 chaves foram conferidas antes da gravação; apenas as sete colunas de revisão foram preenchidas, inicialmente com `reviewer=ai-draft`. O pesquisador depois trocou a identificação para `Andrew`. `review_codebook_version=1.0` e `review_date=2026-11-14` registra a data local de aplicação, sem afirmar que essa foi a data original de avaliação. Há um único revisor identificado, não independente; não há segunda avaliação pelo agente nem kappa intercodificador aplicável.
+
+Antes da gravação, o pacote inicial CSV/Markdown/JSON foi copiado para `data/m9_review_before_draft`. O manifesto inicial permanece congelado: seu hash CSV deve ser comparado ao CSV arquivado, não ao CSV agora preenchido. `data/m9_review_draft_provenance.json` registra hashes antes/depois, origem e resumo. O Markdown continua cópia inicial de leitura, sem rótulos revisados; o CSV é o artefato preenchido. Não houve exclusão de indicação de IA nem alteração dos CSVs rotulados da rodada 1.
+
+A contagem dos campos fornecidos é: um flip `0→1`, zero `1→0`, 11 itens `block` no total; destes, dez são negativos originais e um positivo original. Nove é exclusivamente o número de negativos mantidos em `0` com `block`. Os totais foram conferidos, não ajustados para coincidir com o resumo solicitado. A interpretação e os limites estão na análise M9 de `reasoning.md`.
+
+A inspeção de autoria encontrou campos de revisão inicialmente vazios e nenhuma marca explícita de IA nos comentários de `m9_vocab_sample.csv` e `m9_recall_sample.csv`. Essa inspeção textual não é detector de autoria e não prova ausência de assistência por IA. A proveniência original declara julgamentos fornecidos pelo pesquisador, sem segunda avaliação. A identificação `Andrew` da revisão contextual é explícita, e a origem inicial `ai-draft` permanece no histórico. A reconciliação posterior atualizou `after_csv_sha256` para o CSV atual, preservou o hash anterior no campo `history` e registrou `review_design=single reviewer, not independent`, um revisor e kappa não aplicável. Nenhum julgamento ou CSV da rodada 1 foi alterado por essa reconciliação.
+
+### Definição v2: estado draft e gates de congelamento
+
+Foi criado `docs/m9_v2_definition.md`, em inglês, versão **2.0-draft, não congelada**. Ele é a fonte das regras propostas de fronteira de blocos e desambiguação; a motivação e as ressalvas analíticas ficam na análise M9 de `reasoning.md`. Não há nova amostra, segmentador implementado, alteração de regexes ou medição de desempenho v2 nesta etapa.
+
+O documento separa bloco de codificação/amostragem e referência atribuída a tarefa, e exige resolver a gramática estrutural e a atribuição às tarefas antes de aprovar a definição. Depois será necessário implementar/testar no material de desenvolvimento, congelar parser/detector e registrar um plano amostral separado antes de sortear/rotular novos blocos. As 300 linhas e contextos usados no desenvolvimento não serão reutilizados como validação independente. O registro é posterior aos resultados v1, sem pré-registro retroativo.
+
+Validação desta entrega: conferir o hash atual do CSV contextual contra a proveniência corrigida e a presença do hash anterior no histórico; conferir os hashes dos dois CSVs rotulados originais; verificar a identidade dos campos de máquina entre o pacote inicial e o preenchido; executar `python -B -m unittest test_m9_validation test_m9_review_context -v` e `git diff --check`. Não há comando de sorteio v2 nesta etapa porque o desenho amostral ainda não existe. Não foi necessário gráfico. Nenhum commit ou push é criado automaticamente por essa documentação.
+
+### Segmentação v2 implementada em desenvolvimento (2.0-draft.1)
+
+Esta etapa sucede o registro acima, que descrevia o estado anterior à implementação. Foram criados `m9_block_segmentation.py` e `test_m9_block_segmentation.py`; a gramática executável e suas limitações estão em `docs/m9_v2_definition.md`. Não foi alterado o extrator v1 nem implementado um classificador de acessibilidade em blocos.
+
+No PowerShell, a partir da raiz absoluta do repositório:
+
+```powershell
+Set-Location -LiteralPath 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge'
+python -B -m unittest test_m9_block_segmentation test_m9_validation test_m9_review_context -q
+python -B 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\m9_block_segmentation.py' --validate
+git diff --check
+```
+
+O comando usa o `SPECS_JSONL` configurado no extrator existente e `data/m9_review_context.csv` apenas para selecionar as 41 specs de desenvolvimento e verificar metadados, conteúdo e linhas. A fonte é percorrida integralmente para hash e detecção de specs selecionadas duplicadas; não há sorteio. `--source`, `--selection` e `--output-prefix` aceitam caminhos explícitos. A escrita recusa sobrescrever qualquer componente: para repetir, indicar outro prefixo absoluto, sem apagar o pacote anterior. Falhas de integridade retornam código não zero; diagnósticos de estruturas não suportadas são preservados no JSONL, sem serem tratados como cobertura semântica aprovada.
+
+Artefatos efetivamente gerados: `data/m9_blocks_development.jsonl` (partições, corpos exatos, contexto e diagnósticos) e `data/m9_blocks_development.json` (hashes, versão do parser/script, contagens e mapeamento dos 42 itens). A execução final verificou 8.657 linhas/41 specs, 2.766 registros primários e 88 diagnósticos; os 37 testes passaram. A primeira tentativa não gravou artefatos e identificou a tabela de obsidian com cabeçalho separado por linha vazia; a extensão genérica foi adicionada com teste e diagnóstico antes da execução final. Esse histórico é desenvolvimento, não validação independente.
+
+Foi adicionada a tabela de inspeção `docs/m9_blocks_development.md`: L449 é `[449,449]`, com cabeçalho como contexto, sem L451/L452. Não há gráfico de precisão/recall; uma tabela de fronteiras é suficiente para o revisor nesta fase. V2 permanece **draft, não congelada**, sem nova amostra, reestimativa ou autorização do 9.4. Restam revisão da gramática/limitações, atribuição às tarefas, classificador contextual e plano amostral prospectivo. Não houve commit/push.
+
 ## Key findings
 
-The full SpecMine v1.0 dataset reframes the earlier sample numbers. 435,401 OpenSpec task-to-code references span 7,076 repositories and 61,295 tasks.md files; 34,227 references (10.3% of the 332,168 with a resolvable anchor) are marked done but have no code at the anchor commit, and 91% of those are genuine file references (17,799 clean relative paths and 13,326 bare filenames) rather than non-file noise (3,102). The accessibility census over all 470,795 specs found 97,883 requirement lines across 10,717 repositories, of which 27.1% (26,529) carry a verifiable criterion; formal spec tools (openspec 37.0%, speckit 35.6%) state verifiable accessibility requirements far more often than informal specs (docs_embedded 8.9%, root_bare 12.9%). The gap concentrates in active changes: the missing rate is 17.7% among change_proposal references versus 9.0% among archived ones (and tasks.md exists only under openspec/changes/, so living specs contribute none).
+The OpenSpec census has 34,227 absent references among 332,168 completed references with an anchor (10.3%, including 119 ambiguous states in the denominator); another 8,746 completed references have no anchor. Active and archived rates are 17.7% and 9.0%. The path taxonomy places 31,125 absent references (approximately 91%) in relative-path-with-extension or bare-filename-with-extension categories; this is syntax, not verified existence or resolver validity. The short-paper draft in `docs/short_paper_results.md` distinguishes this census from the preliminary history sample and multi-tool lexical counts.
 
-Of "done but missing" references, 54.5% are genuinely never implemented (code never committed on any branch; median per-repository rate 66.7%), 29.5% were written then deleted before the anchor, and only 9.2% are late implementations. The never/deleted composition inverts with repository maturity: churn dominates in 0-star repositories, while non-implementation dominates in serious repositories. Repositories whose specs carry accessibility requirements leave more of their missing references genuinely never implemented (60.4% vs 41.5%), and the gap persists within every star bucket.
+The history procedure assigned 707/1,298 references to `never`, 383 to `deleted_before_anchor`, 120 to `created_later`, 53 to `renamed`, and 35 to `other`. These unweighted counts cover relative paths in 137 sampled repositories, not all missing references. They are not proof of implementation status; star bands describe popularity. Accessibility comparisons are exploratory and do not answer the task-level hypothesis.
 
 ## Open questions
 
 It is still unclear whether accessibility requirements are concentrated in UI frameworks or spread across domains.
 
-- **Resolved:** whether the messy code paths hide a different ratio: **no.** `never` dominates even after removing non-file references: 84% are genuinely absent at the anchor (54.5% never + 29.5% deleted), and only 9.2% are late implementations.
-- **New:** why the composition inverts with maturity: why do 0-star repositories show write-then-delete (churn) while serious repositories show genuine non-implementation?
-- **New:** whether the spec_role effect survives within maturity buckets: is the change_proposal gap (17.7% vs 9.0% archived) a lifecycle effect, or does it confound with the star-bucket inversion from R3?
+- Validate the task-level accessibility exposure and reference bridge before the M9 comparison.
+- Audit history classification, Git failures, date-versus-ancestry rules and nonresponse; extend resolution to bare filenames.
+- Reconstruct star-band/language inclusion probabilities before population estimation. Study lifecycle and popularity jointly without assuming causality.
+
+## Short paper e protocolo M9 — execução registrada em 2026-11-15
+
+### Seleção atualizada: duas figuras
+
+A verificação desta atualização passou 39 testes unitários, 189 checagens de gráficos e o teste headless do dashboard (10 abas, 14 tabelas, 15 alt texts), com apenas o aviso esperado do Streamlit. A inspeção visual identificou e corrigiu a legenda herdada “never committed” para “no addition detected” nesta figura e encurtou o eixo vertical. Sem alteração de dados/classificações ou commit/push.
+
+O short usa `data/chart_paper_gap.png` (Figura 1, censo) e `data/chart_by_bucket.png` (Figura 2, amostra descritiva/preliminar). A segunda foi reutilizada, sem nova figura, classificação ou amostragem. Regenerar somente essa imagem com `python -B chart_by_bucket.py`; conferir com `python -B check_charts.py`, `python -B test_app.py` e `git diff --check`. O insumo permanece `data/classification_results.csv`. Título, subtítulo, nota, docstring e alt text foram ajustados para categorias do procedimento e popularidade; o limiar correto de rótulos é ≥8%. A nota anterior de “censo” em 100+ foi retirada: seleção integral do frame não elimina não resposta. Os trechos históricos de maturidade/não implementação não representam a interpretação vigente.
+
+Os documentos `docs/m9_analysis_plan.md` e `docs/short_paper_results.md` separam as decisões task-level futuras dos resultados históricos por referência. A figura compacta usa somente `openspec_code_refs.parquet`, no diretório resolvido por `db.SPECMINE_DATA`; não requer clonagem nem nova extração lexical.
+
+Executar na raiz do projeto (`C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`):
+
+```powershell
+python -B chart_paper_gap.py
+python -B -m unittest test_chart_paper_gap test_m9_block_segmentation test_m9_validation test_m9_review_context -q
+python -B check_charts.py
+python -B test_app.py
+git diff --check
+```
+
+Saídas: `data/chart_paper_gap.png` e `data/chart_paper_gap.csv` (auditoria por papel, total, ausentes, ambíguas e taxa). Os números são calculados do Parquet; o denominador inclui estados ambíguos, o total inclui o residual e a figura exclui refs sem âncora. Texto alternativo em `data/chart_alttext.json`, dependência em `chart_utils.py`, geração em `Makefile`; a galeria Discovery exibe a figura sem adicionar nova tabela às 14 existentes. O CSV separado é o suporte numérico da figura do paper.
+
+A auditoria local reproduziu 34.227/332.168; 9.062/51.174; 25.159/280.869; residual 6/125; 119 ambíguas e 8.746 sem âncora. Reproduziu também os resultados M8 e a comparação histórica p=0,169212, sem executar a associação M9. Não executar `make charts` apenas para esta entrega: esse alvo também inclui extração e clonagem. Nenhum artefato original da validação foi substituído.
+
+Verificação em 2026-11-15: figura e CSV gerados; 39 testes unitários passaram; `check_charts.py` passou 189 verificações, com 15 PNGs/scripts/entradas de alt text; `test_app.py` passou (10 abas, 14 figuras com tabelas e a figura adicional na galeria, 15 textos alternativos). Houve apenas o aviso esperado de contexto Streamlit em execução headless. `git diff --check` passou. A inspeção visual confirmou rótulos/contagens legíveis e a nota com ambiguidades, residual e exclusões. Os dois documentos foram relidos; sem associação M9, alteração de rótulos ou commit/push.
+
+## Auditoria transversal: regeneração somente das imagens
+
+Verificação final em 15/11/2026: nove imagens regeneradas diretamente (M0, M1, taxonomia, acessibilidade, M7, composição global, composição por faixa e as duas pontes), sem extração ou clonagem. 39 testes unitários, 189 checagens de gráficos e dashboard headless passaram; AST dos scripts e os 15 textos alternativos incorporados conferidos. Resumo M9 executado com 15 figuras presentes. Imagens afetadas inspecionadas visualmente; `git diff --check` passou. Nenhuma diferença em extrator v1, classificação M8, frame/amostra ou CSVs de rótulos originais. Registros históricos preservados e marcados, não usados como conclusões vigentes. Sem commit/push ou associação M9.
+
+As correções editoriais não exigem extração ou clonagem. Executar os scripts chart diretamente com os CSVs/Parquet fixados; não usar make charts para essa finalidade. Foram revisados todos os scripts de geração e documentos em docs; os gráficos de taxonomia, indicador lexical, calibração de caminhos, categorias históricas e pontes exploratórias tiveram interpretações corrigidas. Rótulos never também mudaram no estilo compartilhado. O histórico de julgamentos permanece intacto, e registros antigos explicitamente marcados não são conclusões vigentes.

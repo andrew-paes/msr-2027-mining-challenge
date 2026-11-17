@@ -1,4 +1,4 @@
-"""Generate the M7 chart: which path shapes carry a real rename signal.
+"""Generate the M7 chart: written versus resolved path strings by shape.
 
 Usage:
     python chart_m7.py
@@ -77,10 +77,10 @@ def main():
 
     cs.title(
         ax,
-        "Only the relative-path rate is a real rename signal",
+        "Written and resolved paths can differ",
         "share of resolved references whose resolved path differs from the path as "
-        "written, by path shape; orange = the real signal, blue = the same signal over "
-        "fewer references, grey = not comparable (the resolver rewrites the string)",
+        "written, by path shape; string differences do not establish renames "
+        "and resolver transformations differ across shapes",
         width=82,
     )
 
@@ -88,8 +88,8 @@ def main():
         fig,
         "For a bare filename or an absolute path the resolver rewrites the string by "
         "construction, so their rate measures the resolver rather than the repository. "
-        f"The {pcts['relative_ext']:.1f}% of the relative paths is the burden the "
-        "classification layer (M8) has to recover.",
+        f"The relative-path difference rate is {pcts['relative_ext']:.1f}% among present "
+        "resolved references; do not extrapolate it to absent references.",
     )
 
     fig.tight_layout()

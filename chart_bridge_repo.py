@@ -63,8 +63,8 @@ def main():
     ax.grid(False, axis="x")
     ax.set_xticks([0, 1])
     ax.set_xticklabels([
-        f"without accessibility requirements\n(n = {len(without)} repositories)",
-        f"with accessibility requirements\n(n = {len(with_a11y)} repositories)",
+        f"without accessibility detection\n(n = {len(without)} repositories)",
+        f"with accessibility detection\n(n = {len(with_a11y)} repositories)",
     ])
     ax.set_ylabel("never rate of the repository's missing references")
 
@@ -76,7 +76,7 @@ def main():
     cs.title(
         ax,
         "The repository is the unit of the comparison",
-        f"per-repository never rate, with and without accessibility requirements "
+        f"exploratory per-repository never rate by lexical detection "
         f"(Mann-Whitney U, two-sided, p = {p_value:.3f} — {verdict})",
         width=76,
     )
@@ -84,8 +84,8 @@ def main():
     cs.source_note(
         fig,
         "Each dot is one repository and the thick horizontal line is the group median; "
-        "the two groups overlap heavily, which is why the difference is reported as "
-        "descriptive rather than as an effect.",
+        "the historical test has no sampling-design correction. Exposure requires "
+        "revision. Never means no addition detected; this is not the task-level hypothesis.",
     )
 
     fig.tight_layout()

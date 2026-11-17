@@ -1,0 +1,13 @@
+{
+  "training_only": true,
+  "cases": 7,
+  "collection_statuses": {
+    "P01": "collected_not_human_verified",
+    "P02": "collected_not_human_verified",
+    "P03": "blocked_anchor_unavailable",
+    "P04": "collected_not_human_verified",
+    "P05": "collected_not_human_verified",
+    "P06": "collected_not_human_verified",
+    "P07": "collected_not_human_verified"
+  }
+}
