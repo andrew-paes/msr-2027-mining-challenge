@@ -1,5 +1,16 @@
 # Linha de raciocínio
 
+## Escopo do repositório e limites científicos — 2026-11-21
+
+O artigo e seus arquivos de edição e compilação não integram este repositório nem são necessários para reproduzir as análises.
+
+- RQ1 tem unidade por referência, não por tarefa; ausência de referência não comprova ausência de implementação nem incorreção funcional. As ambiguidades permanecem no denominador histórico.
+- RQ2 descreve categorias atribuídas pelo procedimento, com contagens e percentuais observados não ponderados. A execução automática inicial em três repositórios precedeu a classificação ampliada; o piloto humano posterior de sete casos desenvolveu o instrumento, sem validação independente ou reclassificação retroativa.
+- `other` não equivale exclusivamente a âncora inacessível. Falhas Git não se confundem com evidência de busca vazia; timestamps não demonstram ancestralidade. Renomeações não constituem um limite inferior validado.
+- As perdas de repositórios por faixa de popularidade foram 6/50, 4/45 e 5/57; falha de clone não comprova exclusão ou privatização. A ponte task-level de acessibilidade é desenvolvimento futuro deste estudo, não resultado atribuído aos autores de SpecMine.
+
+Resultados e etiquetas históricas permanecem preservados, sem recálculo.
+
 <!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
 **RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
 

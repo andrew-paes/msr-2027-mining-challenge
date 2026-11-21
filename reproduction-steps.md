@@ -1,5 +1,9 @@
 # Passos de reprodução: registro da pesquisa
 
+## Escopo da reprodução
+
+O artigo e seus arquivos de edição e compilação não integram este repositório nem são necessários para reproduzir as análises. As instruções abaixo se restringem aos dados, scripts, resultados e registros metodológicos do repositório.
+
 ## Piloto M8: revisão técnica e fechamento delimitado — 15/11/2026
 
 Raiz de todos os caminhos relativos desta seção: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`. Registro canônico: `docs/m8_audit_pilot_review.md`; protocolo: `docs/m8_audit_pilot.md` (revisão operacional 1.2 congelada). Parecer v2 e manifestações/retificações em `docs/m8_pilot_parecer_tecnico_v2.md` e `docs/m8_pilot_adjudicacao.md`. Piloto encerrado como desenvolvimento do instrumento; sem nova auditoria humana nesta entrega.
