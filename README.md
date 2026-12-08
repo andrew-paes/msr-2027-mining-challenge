@@ -1,23 +1,17 @@
 # MSR 2027 Mining Challenge — SpecMine discovery walkthrough
 
 <!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
-**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
+**Frozen RQs — version 1.0 (2026-11-15). Source: `docs/research_questions.json`.**
 
-**RQ1 — principal, censo por referência**
+**RQ1 — primary, reference-level census**
 
-Com que frequência as referências a código associadas a tarefas OpenSpec concluídas estão ausentes no commit-âncora, e como essa frequência varia entre mudanças ativas e arquivadas?
+How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
 
-**RQ2 — secundária, descritiva/preliminar**
+**RQ2 — secondary, descriptive/preliminary**
 
-Como as referências ausentes da amostra M8, com caminhos relativos e extensão, são classificadas pelo procedimento de análise histórica, e como essa composição varia entre faixas de popularidade dos repositórios?
+How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
 
-**Canonical English wording**
-
-**RQ1:** How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
-
-**RQ2:** How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
-
-Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.
+Accessibility/M9 is outside the short paper's RQs. Historical categories do not establish implementation failure; popularity is not maturity.
 <!-- END FROZEN RESEARCH QUESTIONS -->
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)

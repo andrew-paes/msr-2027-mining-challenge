@@ -1,53 +1,47 @@
-# Plano de análise M9 — protocolo prospectivo
+# M9 analysis plan — prospective protocol
 
 <!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
-**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
+**Frozen RQs — version 1.0 (2026-11-15). Source: `docs/research_questions.json`.**
 
-**RQ1 — principal, censo por referência**
+**RQ1 — primary, reference-level census**
 
-Com que frequência as referências a código associadas a tarefas OpenSpec concluídas estão ausentes no commit-âncora, e como essa frequência varia entre mudanças ativas e arquivadas?
+How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
 
-**RQ2 — secundária, descritiva/preliminar**
+**RQ2 — secondary, descriptive/preliminary**
 
-Como as referências ausentes da amostra M8, com caminhos relativos e extensão, são classificadas pelo procedimento de análise histórica, e como essa composição varia entre faixas de popularidade dos repositórios?
+How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
 
-**Canonical English wording**
-
-**RQ1:** How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
-
-**RQ2:** How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
-
-Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.
+Accessibility/M9 is outside the short paper's RQs. Historical categories do not establish implementation failure; popularity is not maturity.
 <!-- END FROZEN RESEARCH QUESTIONS -->
 
-**Registro:** 2026-11-15. **Status:** decisões abaixo fixadas; associação M9 não executada.
+**Recorded:** 2026-11-15. **Status:** the decisions below are fixed; the M9 association has not been executed.
 
-Este documento registra decisões para a pergunta de acessibilidade × rastreabilidade no nível da tarefa. Não é um pré-registro anterior aos resultados históricos M3/M8 ou à validação lexical já observados. O protocolo ainda precisa dos detalhes e critérios abaixo antes da análise; registrar este arquivo não autoriza o 9.4.
+This document records decisions for the task-level accessibility × traceability question. It is not a preregistration preceding the already observed historical M3/M8 results or lexical validation. The protocol still needs the details and criteria below before analysis; recording this file does not authorize 9.4.
 
-## Decisões fixadas
+## Fixed decisions
 
-- **Unidade primária:** tarefa, não referência. A análise por referência será secundária.
-- **Exposição A=1:** tarefa classificada como relacionada à acessibilidade por procedimento ainda a implementar e validar. A=0 exige classificação negativa, não mera ausência de vínculo.
-- **Y=1:** existe pelo menos uma referência elegível confirmadamente ausente na âncora (`exists_at_anchor=0`). Não usar `never` como substituto.
-- **Y=0:** todas as referências elegíveis estão presentes e não há pendência que impeça determinar o desfecho.
-- **Observação parcial:** uma ausência confirmada determina Y=1 mesmo que outra referência tenha estado desconhecido; sem ausência confirmada e com pendência, Y permanece desconhecido, nunca zero.
-- **Exposição desconhecida:** excluída da comparação primária, contabilizada separadamente e considerada em sensibilidade. Ausência de vínculo não é não acessibilidade.
-- **Universo primário:** tarefas concluídas com referência elegível, âncora utilizável, desfecho determinável e exposição conhecida. Tarefas sem referências não são casos de presença.
+- **Primary unit:** task, not reference. Reference-level analysis will be secondary.
+- **Exposure A=1:** a task classified as accessibility-related by a procedure still to be implemented and validated. A=0 requires a negative classification, not merely the absence of a link.
+- **Y=1:** at least one eligible reference is confirmed absent at the anchor (`exists_at_anchor=0`). Do not use `never` as a substitute.
+- **Y=0:** all eligible references are present and no unresolved issue prevents determining the outcome.
+- **Partial observation:** one confirmed absence determines Y=1 even if another reference has an unknown state; without confirmed absence and with an unresolved issue, Y remains unknown, never zero.
+- **Unknown exposure:** excluded from the primary comparison, counted separately and considered in sensitivity analysis. Absence of a link does not mean absence of accessibility.
+- **Primary universe:** completed tasks with an eligible reference, usable anchor, determinable outcome and known exposure. Tasks without references are not presence cases.
 
-Com p1=P(Y=1|A=1) e p0=P(Y=1|A=0), H0: p1=p0; H1: p1≠p0. O contraste é associativo, não causal; ausência de referência não prova falha de implementação.
+With p1=P(Y=1|A=1) and p0=P(Y=1|A=0), H0: p1=p0; H1: p1≠p0. The contrast is associational, not causal; reference absence does not prove implementation failure.
 
-## Pendências obrigatórias antes do 9.4
+## Required outstanding work before 9.4
 
-1. Definir identidade estável da tarefa, subtarefas, deduplicação, revisões e múltiplas âncoras.
-2. Definir elegibilidade de referências, normalização e estados não resolvidos; auditar a resolução na âncora.
-3. Implementar e auditar a ponte spec → bloco → tarefa → referência, com cobertura, ambiguidades e desconhecidos explícitos. O join por change não demonstra atribuição ao item de tarefa.
-4. Revisar segmentador e codebook v2 draft, implementar o classificador contextual e congelar a versão candidata antes da nova amostra. Os casos de desenvolvimento não são validação independente.
-5. Fixar amostragem, pesos, tamanho, critérios de aprovação e tratamento de discordâncias antes de rotular. Validar a exposição final em tarefas, inclusive negativos e regiões sem detecção. Não extrapolar revocação condicional para global. Um único revisor não fornece concordância interavaliadores.
-6. Completar e fixar o plano estatístico antes de inspecionar a associação: população-alvo, exclusões, magnitude principal, medidas complementares, dependência por repositório, sensibilidades e eventual confundimento. Distinguir descrição do corpus de inferência para população/processo mais amplo; não introduzir p-valores em análises puramente censitárias.
-7. Fixar apresentação de denominadores, fluxo de inclusão, desconhecidos e sensibilidades (unidade tarefa/referência, número de referências, erros de exposição e casos parcialmente observáveis).
+1. Define stable task identity, subtasks, deduplication, revisions and multiple anchors.
+2. Define reference eligibility, normalization and unresolved states; audit resolution at the anchor.
+3. Implement and audit the spec → block → task → reference bridge, with explicit coverage, ambiguities and unknowns. A change-level join does not establish attribution to a task item.
+4. Review the segmenter and v2 draft codebook, implement the contextual classifier and freeze the candidate version before the new sample. Development cases are not independent validation.
+5. Fix sampling, weights, size, approval criteria and disagreement handling before labeling. Validate final exposure in tasks, including negatives and regions without detection. Do not extrapolate conditional recall to global recall. A single reviewer does not provide inter-rater agreement.
+6. Complete and fix the statistical plan before inspecting the association: target population, exclusions, primary effect measure, complementary measures, repository dependence, sensitivities and possible confounding. Distinguish corpus description from inference to a broader population/process; do not introduce p-values into purely census analyses.
+7. Fix the presentation of denominators, inclusion flow, unknowns and sensitivities (task/reference unit, number of references, exposure errors and partially observable cases).
 
-Não há exigência de GEE, nem introdução de `statsmodels` (proibido no projeto). A escolha do método de inferência permanece pendente, não autoriza tratar tarefas do mesmo repositório como independentes.
+There is no GEE requirement or introduction of `statsmodels` (prohibited in the project). The choice of inferential method remains pending; this does not authorize treating tasks from the same repository as independent.
 
-## Separação do short paper
+## Separation from the short paper
 
-O short usa o censo por referência (RQ1) e categorias históricas M8 descritivas/preliminares (RQ2), sem nova auditoria humana. Acessibilidade/M9 fica fora dos resultados do short, como frente histórica/futura separada. A precisão ponderada de 54% da rodada 1 em linhas OpenSpec resultou em **repensar**; não valida exposição por tarefa ou repositório. Os resultados históricos não respondem a H0/H1 acima. Implementação/validação task-level ficam para trabalho posterior. Fixar e commitar o plano completo antes do 9.4; nenhum commit/push é realizado nesta entrega.
+The short paper uses the reference-level census (RQ1) and descriptive/preliminary M8 historical categories (RQ2), with no new human audit. Accessibility/M9 is outside the short paper's results, as a separate historical/future line of work. The weighted precision of 54% from round 1 on OpenSpec lines led to **rethink**; it does not validate task- or repository-level exposure. Historical results do not answer H0/H1 above. Task-level implementation/validation is deferred to later work. Fix and commit the complete plan before 9.4; no commit/push is performed in this delivery.

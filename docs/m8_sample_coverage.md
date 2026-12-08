@@ -1,18 +1,18 @@
-# Cobertura da amostra histórica M8
+# Historical M8 sample coverage
 
-Tabela de suporte derivada da seleção e dos resultados preservados; não é nova auditoria humana.
+Supporting table derived from the preserved selection and results; this is not a new human audit.
 
-| Faixa de estrelas | Repositórios selecionados | Com resultados | Sem resultados | Referências classificadas |
+| Star band | Selected repositories | With results | Without results | Classified references |
 |---|---:|---:|---:|---:|
 | 0-9 | 50 | 44 | 6 | 247 |
 | 10-99 | 45 | 41 | 4 | 486 |
 | 100+ | 57 | 52 | 5 | 565 |
 | Total | 152 | 137 | 15 | 1298 |
 
-Fontes: `data/classification_sample.csv` e `data/classification_results.csv`, sob a raiz `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`.
+Sources: `data/classification_sample.csv` and `data/classification_results.csv`, under the root `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`.
 
-Reprodução: `python -B m8_sample_coverage.py` na raiz acima. Saída numérica: `data/m8_sample_coverage.csv`. Sem clone ou reclassificação.
+Reproduction: `python -B m8_sample_coverage.py` at the root above. Numerical output: `data/m8_sample_coverage.csv`. No cloning or reclassification.
 
-“Sem resultados” significa ausência no CSV de classificações; não demonstra exclusão, privacidade ou outra causa específica. Mesmo na faixa 100+, a seleção integral do frame não produziu cobertura observada integral. Referências não são arquivos ou tarefas distintos.
+“Without results” means absent from the classifications CSV; it does not establish deletion, privacy or any other specific cause. Even in the 100+ band, selecting the entire frame did not yield complete observed coverage. References are not distinct files or tasks.
 
-Uso editorial: tabela de suporte; inclusão no corpo depende do espaço. As duas figuras e a tabela global de categorias permanecem a seleção principal. Proporções M8 são observadas e não ponderadas, não estimativas de toda a população.
+Editorial use: supporting table; inclusion in the body depends on space. The two figures and the global category table remain the main selection. M8 proportions are observed and unweighted, not estimates for the entire population.

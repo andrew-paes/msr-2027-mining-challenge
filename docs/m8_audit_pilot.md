@@ -1,141 +1,135 @@
-# Auditoria M8 — protocolo do piloto
+# M8 audit — pilot protocol
 
 <!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
-**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
+**Frozen RQs — version 1.0 (2026-11-15). Source: `docs/research_questions.json`.**
 
-**RQ1 — principal, censo por referência**
+**RQ1 — primary, reference-level census**
 
-Com que frequência as referências a código associadas a tarefas OpenSpec concluídas estão ausentes no commit-âncora, e como essa frequência varia entre mudanças ativas e arquivadas?
+How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
 
-**RQ2 — secundária, descritiva/preliminar**
+**RQ2 — secondary, descriptive/preliminary**
 
-Como as referências ausentes da amostra M8, com caminhos relativos e extensão, são classificadas pelo procedimento de análise histórica, e como essa composição varia entre faixas de popularidade dos repositórios?
+How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
 
-**Canonical English wording**
-
-**RQ1:** How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
-
-**RQ2:** How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
-
-Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.
+Accessibility/M9 is outside the short paper's RQs. Historical categories do not establish implementation failure; popularity is not maturity.
 <!-- END FROZEN RESEARCH QUESTIONS -->
 
-**Versão:** revisão operacional 1.2, congelada em 2026-11-15 após as manifestações sobre P06/P07. **Não é validação independente do classificador.** Esta revisão documenta o instrumento desenvolvido; não modifica o script nem as classificações históricas.
+**Version:** operational revision 1.2, frozen on 2026-11-15 after the P06/P07 statements. **This is not independent classifier validation.** This revision documents the instrument developed; it does not modify the script or historical classifications.
 
-**Estado atual:** piloto encerrado como desenvolvimento do instrumento; P06/P07 adjudicados e P03 não determinável. Manifestações e retificações em `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\m8_pilot_adjudicacao.md`. Não haverá nova auditoria humana nesta entrega: RQ2 descreve saídas do procedimento com limitações explícitas. As instruções de coleta abaixo documentam a rodada original; as regras 1.2 são posteriores à coleta. Não sobrescrever respostas nem atribuir a versão revisada às avaliações originais.
+**Current status:** pilot closed as instrument development; P06/P07 adjudicated and P03 indeterminable. Statements and corrections in `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\m8_pilot_adjudicacao.md`. There will be no new human audit in this delivery: RQ2 describes procedure outputs with explicit limitations. The collection instructions below document the original round; rules 1.2 postdate collection. Do not overwrite responses or attribute the revised version to the original evaluations.
 
-## Objetivo e escopo
+## Objective and scope
 
-Treinar Andrew e Letícia, testar evidências e tornar o codebook compreensível. São sete referências reais de sete repositórios, escolhidas por diversidade das categorias históricas com ordenação SHA-256 determinística. A seleção é intencional, não probabilística. IDs P01–P07 não revelam categoria. A intenção inicial de preparar uma avaliação principal não é requisito do short; nova auditoria foi retirada do escopo.
+Train Andrew and Letícia, test evidence and make the codebook understandable. There are seven real references from seven repositories, selected for diversity of historical categories with deterministic SHA-256 ordering. Selection is purposive, not probabilistic. IDs P01–P07 do not reveal categories. The initial intention to prepare a main evaluation is not a short-paper requirement; a new audit was removed from scope.
 
-Não calcular precisão, kappa ou intervalos de validação a partir deste treinamento. A revisão operacional está congelada; eventual avaliação futura requer novo plano e exclusão das identidades usadas no desenvolvimento. Não há população/amostragem humana principal a definir nesta entrega.
+Do not calculate precision, kappa or validation intervals from this training. The operational revision is frozen; any future evaluation requires a new plan and exclusion of the identities used in development. There is no main human population/sampling design to define in this delivery.
 
-**Unidade:** uma linha M8 identificada por repositório, caminho referido, artefato e âncora. Não é julgamento de implementação da tarefa. Não avaliar acessibilidade/M9.
+**Unit:** one M8 row identified by repository, referenced path, artifact and anchor. This is not a judgment of task implementation. Do not evaluate accessibility/M9.
 
-## Arquivos e separação
+## Files and separation
 
-Raiz dos pacotes a distribuir: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\data\m8_audit_pilot_v2`.
+Root of the packages to distribute: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\data\m8_audit_pilot_v2`.
 
-O diretório `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\data\m8_audit_pilot` é um snapshot técnico inicial com apresentação menos legível; não distribuí-lo. A versão v2 exibe as saídas em texto e preserva dados brutos separadamente. Nenhuma resposta humana havia sido preenchida na preparação. Na coleta, seis casos têm evidências recuperadas e P03 tem âncora indisponível; este último treina o tratamento de desconhecidos, sem imputação.
+The directory `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\data\m8_audit_pilot` is an initial technical snapshot with less readable presentation; do not distribute it. Version v2 displays text outputs and preserves raw data separately. No human response had been filled in during preparation. In collection, six cases have recovered evidence and P03 has an unavailable anchor; the latter trains handling of unknowns, without imputation.
 
-- Andrew recebe somente a subpasta `Andrew` e este protocolo.
-- Letícia recebe somente a subpasta `Leticia` e este protocolo.
-- `COORDENACAO_NAO_COMPARTILHAR` contém identidade e etiqueta histórica: não abrir antes de entregar os julgamentos independentes.
-- `collection_status.json` registra disponibilidade da coleta, sem categorias.
+- Andrew receives only the `Andrew` subfolder and this protocol.
+- Letícia receives only the `Leticia` subfolder and this protocol.
+- `COORDENACAO_NAO_COMPARTILHAR` contains identity and historical labels: do not open it before submitting independent judgments.
+- `collection_status.json` records collection availability, without categories.
 
-Separação por pastas é uma convenção, não controle de acesso. O responsável pela distribuição deve enviar cópias separadas. Andrew pode já conhecer dados históricos; registrar conhecimento prévio em `blockers`. A cegueira não pode ser garantida retrospectivamente.
+Folder separation is a convention, not access control. The distributor must send separate copies. Andrew may already know historical data; record prior knowledge in `blockers`. Blinding cannot be guaranteed retrospectively.
 
-Cada pasta tem sete dossiês Markdown, um `respostas.csv` individual em UTF-8 com BOM e instruções breves. Os formulários começam sem julgamentos. Não editar dossiês nem preencher o arquivo do outro avaliador. Usar planilha que preserve UTF-8 ou editor de texto; não alterar IDs nem nomes de colunas.
+Each folder has seven Markdown dossiers, an individual UTF-8-with-BOM `respostas.csv` and brief instructions. Forms start without judgments. Do not edit dossiers or fill in the other reviewer's file. Use a spreadsheet that preserves UTF-8 or a text editor; do not change IDs or column names.
 
-## Como avaliar cada caso
+## How to evaluate each case
 
-1. Anotar `started_utc` e iniciar cronômetro. Ler referência, artefato e âncora.
-2. Conferir disponibilidade e códigos de retorno. Falha/timeout não é evidência de ausência.
-3. Ler o artefato na âncora, se recuperado. A extração não identifica necessariamente a linha exata ou prova que a referência é semanticamente um arquivo. Se houver múltiplas ocorrências ou contexto insuficiente, registrar a ambiguidade.
-4. Julgar a interpretação do caminho. O caminho operacional mostrado reproduz uma regra do resolvedor, não impõe sua interpretação. Registrar alternativa plausível e evidência se necessário.
-5. Conferir a entrada exata na árvore da âncora. Uma correspondência por basename em outro diretório não é presença do caminho exato; pode motivar dúvida sobre resolução.
-6. Examinar adições, remoções e renomeações. Datas isoladas não demonstram ancestralidade. `merge-base --is-ancestor A B`: retorno 0 confirma A ancestral de B; 1 nega; outro retorno é erro. Não inferir relação antes/depois quando commits estão em branches divergentes.
-7. Preencher todos os campos de julgamento com IDs E001 etc. e justificativa. Uma lista vazia de adições só sustenta a categoria limitada ao histórico pesquisado se o comando foi bem-sucedido e o escopo é adequado.
-8. Registrar tempo e `finished_utc`. Se não conseguir resolver, marcar não determinável e explicar. Não passar horas em um caso: após cerca de 15 minutos, registrar a dúvida e pedir complementação.
+1. Record `started_utc` and start a timer. Read the reference, artifact and anchor.
+2. Check availability and return codes. Failure/timeout is not evidence of absence.
+3. Read the artifact at the anchor, if recovered. Extraction does not necessarily identify the exact line or prove that the reference is semantically a file. If there are multiple occurrences or insufficient context, record the ambiguity.
+4. Judge path interpretation. The operational path shown reproduces a resolver rule, not an imposed interpretation. Record a plausible alternative and evidence if necessary.
+5. Check the exact entry in the anchor tree. A basename match in another directory is not presence of the exact path; it may motivate doubt about resolution.
+6. Examine additions, removals and renames. Dates alone do not establish ancestry. `merge-base --is-ancestor A B`: return 0 confirms A is an ancestor of B; 1 denies it; any other return is an error. Do not infer a before/after relation when commits are on divergent branches.
+7. Fill in all judgment fields with IDs E001 etc. and justification. An empty list of additions only supports the category limited to the searched history if the command succeeded and the scope is adequate.
+8. Record time and `finished_utc`. If unable to resolve the case, mark it indeterminable and explain. Do not spend hours on a case: after about 15 minutes, record the doubt and request additional material.
 
-Não é necessário saber executar Git para ler o dossiê. Caso as saídas sejam insuficientes ou pouco compreensíveis, essa é uma descoberta do piloto: registrar e pedir material adicional. Não adivinhar a resposta.
+Git execution knowledge is not required to read the dossier. If outputs are insufficient or hard to understand, that is a pilot finding: record it and request additional material. Do not guess the answer.
 
-## Campos e valores permitidos
+## Fields and allowed values
 
-| Campo | Valores / preenchimento |
+| Field | Values / instructions |
 |---|---|
-| `case_id`, `reviewer` | Preenchidos; não alterar |
-| `started_utc`, `finished_utc` | ISO 8601, ex.: `2026-11-16T13:00:00Z`; não inventar horário retroativamente |
-| `minutes` | Tempo aproximado gasto no caso |
+| `case_id`, `reviewer` | Prefilled; do not change |
+| `started_utc`, `finished_utc` | ISO 8601, e.g.: `2026-11-16T13:00:00Z`; do not invent times retrospectively |
+| `minutes` | Approximate time spent on the case |
 | `evidence_sufficient` | `sim`, `parcial`, `nao` |
 | `path_interpretation` | `claro`, `ambiguo`, `nao_determinavel` |
 | `anchor_state` | `presente`, `ausente`, `ambiguo`, `nao_verificavel` |
-| `history_category` | Uma categoria abaixo ou `nao_determinavel` |
-| `evidence_ids` | IDs E### relevantes, separados por ponto e vírgula |
-| `justification` | Explicar caminho, árvore e trajetória; citar commits se necessário |
-| `blockers` | Falhas, contexto insuficiente, limites de histórico, conhecimento prévio; `nenhum` se não houver |
+| `history_category` | One category below or `nao_determinavel` |
+| `evidence_ids` | Relevant E### IDs, separated by semicolons |
+| `justification` | Explain path, tree and trajectory; cite commits if necessary |
+| `blockers` | Failures, insufficient context, history limits, prior knowledge; `nenhum` if none |
 
-## Codebook histórico operacional — revisão 1.2
+## Operational historical codebook — revision 1.2
 
-As regras abaixo incorporam os esclarecimentos aprovados após a rodada original. São mais explícitas que o script histórico; não demonstram que ele as executa. Divergências podem decorrer da regra ou da execução; não são automaticamente erro de código. Nenhum resultado original é reescrito.
+The rules below incorporate clarifications approved after the original round. They are more explicit than the historical script; they do not demonstrate that it executes them. Differences may arise from the rule or its execution; they are not automatically code errors. No original result is rewritten.
 
-| Categoria | Evidência necessária |
+| Category | Required evidence |
 |---|---|
-| `renamed` | Renomeação detectada envolvendo o caminho e uma trajetória plausível que explica sua ausência na âncora; distinguir entrada e saída e registrar origem/destino e relação temporal/ancestral. Renomeação de entrada não determina por si só esta categoria: se exclusão posterior explica a ausência sem recriação ou conflito relevante não resolvido, usar `deleted_before_anchor`. Uma renomeação em qualquer branch não basta por si só. Similaridade Git não comprova equivalência funcional. |
-| `created_later` | Ausente na âncora e adição em descendente da âncora, sem evidência recuperada de existência anterior relevante. Registrar limites se houver múltiplas branches ou adições. Data posterior isolada não basta. |
-| `deleted_before_anchor` | Evidência de existência e remoção em ancestral da âncora **ou no próprio commit-âncora**, compatível com ausência nela: **removido até a âncora, inclusive**. Distinguir os dois limites na justificativa e registrar eventual recriação ou movimento. Igualdade não comprova anterioridade estrita; data anterior isolada não basta. Não há prioridade automática da exclusão sobre trajetórias conflitantes não resolvidas. |
-| `never` | Nenhuma adição detectada para o caminho interpretado, com comandos bem-sucedidos e histórico recuperado documentado. Não significa nunca implementado nem ausência em branches apagadas. Se o escopo for insuficiente, usar não determinável. |
-| `other` | Evidência suficiente para caracterizar um caso que não se enquadra nas categorias anteriores, com explicação. Não é recipiente para falha de coleta. |
-| `nao_determinavel` | Evidência insuficiente, conflito não resolvido, âncora ausente, caminho sem interpretação segura ou múltiplas trajetórias sem decisão sustentada. |
+| `renamed` | A detected rename involving the path and a plausible trajectory explaining its absence at the anchor; distinguish incoming and outgoing renames and record source/destination and temporal/ancestral relation. An incoming rename does not alone determine this category: if subsequent deletion explains absence without recreation or a relevant unresolved conflict, use `deleted_before_anchor`. A rename on any branch is not sufficient by itself. Git similarity does not prove functional equivalence. |
+| `created_later` | Absent at the anchor and added in a descendant of the anchor, without recovered evidence of relevant prior existence. Record limits if there are multiple branches or additions. A later date alone is insufficient. |
+| `deleted_before_anchor` | Evidence of existence and removal in an ancestor of the anchor **or at the anchor commit itself**, consistent with absence there: **removed by the anchor, inclusive**. Distinguish the two boundaries in the justification and record any recreation or movement. Equality does not prove strict precedence; an earlier date alone is insufficient. Deletion has no automatic priority over unresolved conflicting trajectories. |
+| `never` | No addition detected for the interpreted path, with successful commands and documented recovered history. This does not mean never implemented or absent from deleted branches. If scope is insufficient, use indeterminable. |
+| `other` | Sufficient evidence to characterize a case outside the categories above, with explanation. Not a container for collection failures. |
+| `nao_determinavel` | Insufficient evidence, unresolved conflict, missing anchor, path without a reliable interpretation or multiple trajectories without a supported decision. |
 
-Se mais de uma categoria parecer defensável, não forçar prioridade: registrar `nao_determinavel`, alternativas e evidências. Se a referência estiver presente, registrar `presente`; não forçar trajetória de ausência e explicar a inconsistência. Não usar `alternative_path` como categoria ativa: registrar a alternativa na justificativa e a dúvida de caminho.
+If more than one category seems defensible, do not force priority: record `nao_determinavel`, alternatives and evidence. If the reference is present, record `presente`; do not force an absence trajectory, and explain the inconsistency. Do not use `alternative_path` as an active category: record the alternative in the justification and the path uncertainty.
 
-## Limites dos dossiês
+## Dossier limitations
 
-- Snapshot atual dos clones, não reprodução garantida do histórico de julho.
-- Todas as refs recuperadas pelo clone são registradas; não são todos os históricos possíveis do projeto.
-- Árvore completa com separadores NUL exibidos como quebras de linha: pode ser extensa; pesquisar o caminho e usar a comparação exata derivada, sem tratá-la como julgamento humano. A saída bruta é preservada separadamente na coordenação.
-- Clones sem checkout podem mostrar muitas entradas `D` em `status --porcelain`. Isso não evidencia remoções históricas: o estado relevante é a árvore do commit-âncora, não o diretório de trabalho.
-- Até 60 eventos de adição/remoção têm testes de ancestralidade; o dossiê informa cobertura. Exigir complementação se faltar evento relevante.
-- Não há classificação histórica sugerida nem resultado da reexecução no pacote cego. O controle completo de deriva ficará separado para coordenação antes da comparação final com o classificador.
-- O gerador não preenche julgamentos. A assistência efetivamente usada pelos participantes deve ser declarada; não é possível afirmar sua ausência apenas inspecionando os CSVs. Comandos e saídas não são padrão-ouro.
+- Current clone snapshot, not a guaranteed reproduction of July history.
+- All refs retrieved by the clone are recorded; these are not every possible project history.
+- Complete tree with NUL separators displayed as line breaks: it may be extensive; search the path and use the derived exact comparison without treating it as a human judgment. Raw output is preserved separately in coordination.
+- Clones without checkout may show many `D` entries in `status --porcelain`. This is not evidence of historical removals: the relevant state is the anchor-commit tree, not the working directory.
+- Up to 60 addition/removal events have ancestry tests; the dossier reports coverage. Request supplementary evidence if a relevant event is missing.
+- The blinded package has no suggested historical classification or rerun result. Full drift control will remain separate for coordination before the final comparison with the classifier.
+- The generator does not fill in judgments. Assistance actually used by participants must be declared; its absence cannot be asserted merely by inspecting CSVs. Commands and outputs are not a gold standard.
 
-## Pedido de complementação e adjudicação
+## Requests for additional evidence and adjudication
 
-Enviar apenas case_id e dúvida factual ao coordenador, não a hipótese de categoria ao outro avaliador. Evidência adicional deve ser entregue de forma idêntica aos dois e identificada como E-extra, com data. Não atualizar silenciosamente o snapshot.
+Send only case_id and the factual question to the coordinator, not the hypothesized category to the other reviewer. Additional evidence must be delivered identically to both and identified as E-extra, with a date. Do not silently update the snapshot.
 
-Depois de ambos entregarem cópias datadas, preservar respostas originais. Só então comparar respostas, discutir divergências e registrar: caso, campos divergentes, evidência, decisão (ou desconhecido) e mudança proposta no codebook. A etiqueta automática pode ser revelada após a primeira discussão humana, como comparação, não como gabarito. A concordância do piloto serve para depurar regras, não validar desempenho.
+After both submit dated copies, preserve original responses. Only then compare responses, discuss disagreements and record: case, differing fields, evidence, decision (or unknown) and proposed codebook change. The automated label may be revealed after the first human discussion, as a comparison, not an answer key. Pilot agreement serves to debug rules, not validate performance.
 
-## Instruções individuais
+## Individual instructions
 
-**Pós-entrega — concluído:** manifestações P06/P07 e confirmações de proveniência registradas separadamente. Ambos confirmam primeira versão/numeração e ausência de conhecimento prévio específico, acesso às etiquetas, consulta recíproca e IA durante o preenchimento original. IA declarada apenas na revisão posterior para gramática, formatação e coerência textual. São declarações transmitidas pelo responsável pelo estudo, não verificação independente pelo agente. Não redistribuir os sete casos nem iniciar outra rodada: nova auditoria está fora desta entrega; 80 referências não é compromisso.
+**Post-submission — completed:** P06/P07 statements and provenance confirmations recorded separately. Both confirm the first version/numbering and absence of specific prior knowledge, label access, mutual consultation and AI during original completion. AI declared only for the later review of grammar, formatting and textual coherence. These are declarations transmitted by the study lead, not independently verified by the agent. Do not redistribute the seven cases or start another round: a new audit is outside this delivery; 80 references is not a commitment.
 
-**Referências de evidência:** registrar versão do pacote junto com E###. O ID isolado é local ao snapshot e mudou entre as duas coletas. Para futuras distribuições, congelar pacote e hashes; reutilizar a mesma identificação somente para conteúdo idêntico, documentando qualquer adição/substituição. A correspondência inicial/v2 está no relatório; não renumerar dossiês já distribuídos.
+**Evidence references:** record the package version alongside E###. The ID alone is snapshot-local and changed between the two collections. For future distributions, freeze the package and hashes; reuse an identifier only for identical content, documenting any addition/replacement. The initial/v2 correspondence is in the report; do not renumber already distributed dossiers.
 
 ### Andrew
 
-1. Abra somente a pasta `Andrew` e este protocolo; não abra a coordenação nem `classification_results.csv` para procurar respostas.
-2. Preencha seus sete casos sem consultar Letícia. Declare qualquer caso previamente conhecido.
-3. Não envie sua planilha, categorias ou impressões a ela durante essa rodada.
-4. Ao terminar, entregue uma cópia datada de `respostas.csv`; mantenha o original.
-5. Combine a discussão apenas quando a entrega da Letícia também estiver preservada. Se você distribuir evidência extra, não acrescente sua interpretação.
+1. Open only the `Andrew` folder and this protocol; do not open coordination or `classification_results.csv` to look for answers.
+2. Complete your seven cases without consulting Letícia. Declare any previously known case.
+3. Do not send her your spreadsheet, categories or impressions during this round.
+4. When finished, submit a dated copy of `respostas.csv`; retain the original.
+5. Arrange discussion only once Letícia's submission is also preserved. If you distribute extra evidence, do not add your interpretation.
 
 ### Letícia
 
-1. Receba somente a pasta `Leticia` e este protocolo; não precisa acessar o projeto inteiro.
-2. Leia os sete casos e preencha seu `respostas.csv` de forma independente.
-3. Não consulte respostas de Andrew ou etiquetas automáticas. Registre dúvidas, inclusive dificuldades para ler as saídas Git.
-4. Entregue uma cópia datada antes de discutir categorias. Casos bloqueados ou ambíguos podem ficar não determináveis.
-5. Na reunião conjunta, explique suas evidências e ajude a melhorar as regras; não é preciso chegar a consenso artificial.
+1. Receive only the `Leticia` folder and this protocol; access to the entire project is unnecessary.
+2. Read the seven cases and complete your `respostas.csv` independently.
+3. Do not consult Andrew's responses or automated labels. Record doubts, including difficulty reading Git outputs.
+4. Submit a dated copy before discussing categories. Blocked or ambiguous cases may remain indeterminable.
+5. In the joint meeting, explain your evidence and help improve the rules; artificial consensus is unnecessary.
 
-## Reprodução técnica
+## Technical reproduction
 
-Gerador: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\m8_audit_pilot.py`.
+Generator: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\m8_audit_pilot.py`.
 
-O gerador recusa saída já existente para não sobrescrever respostas. Não executar `clone_classify.py` para preparar o piloto. Não recriar pacotes após distribuir sem versionar e avisar ambos.
+The generator refuses existing output to avoid overwriting responses. Do not run `clone_classify.py` to prepare the pilot. Do not recreate packages after distribution without versioning and notifying both reviewers.
 
 ```powershell
 python -B 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\m8_audit_pilot.py' --output 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\data\m8_audit_pilot_v2' --cache 'C:\Users\andre\source\repos\msr-2027\m8-audit-cache' --clone
 ```
 
-Os clones ficam fora do repositório de pesquisa. Saídas originais M8 e extrator não são modificados. Excluir as sete identidades SHA-256 do manifesto da futura amostra principal, documentando a população restante. Não aplicar ao piloto os pesos/tamanhos planejados para a amostra principal.
+Clones remain outside the research repository. Original M8 outputs and the extractor are not modified. Exclude the manifest's seven SHA-256 identities from the future main sample, documenting the remaining population. Do not apply the planned main-sample weights/sizes to the pilot.

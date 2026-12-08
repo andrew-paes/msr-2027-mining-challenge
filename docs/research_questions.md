@@ -1,47 +1,41 @@
-# Perguntas de pesquisa congeladas — contrato de escopo
+# Frozen research questions — scope contract
 
 <!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
-**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
+**Frozen RQs — version 1.0 (2026-11-15). Source: `docs/research_questions.json`.**
 
-**RQ1 — principal, censo por referência**
+**RQ1 — primary, reference-level census**
 
-Com que frequência as referências a código associadas a tarefas OpenSpec concluídas estão ausentes no commit-âncora, e como essa frequência varia entre mudanças ativas e arquivadas?
+How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
 
-**RQ2 — secundária, descritiva/preliminar**
+**RQ2 — secondary, descriptive/preliminary**
 
-Como as referências ausentes da amostra M8, com caminhos relativos e extensão, são classificadas pelo procedimento de análise histórica, e como essa composição varia entre faixas de popularidade dos repositórios?
+How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
 
-**Canonical English wording**
-
-**RQ1:** How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
-
-**RQ2:** How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
-
-Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.
+Accessibility/M9 is outside the short paper's RQs. Historical categories do not establish implementation failure; popularity is not maturity.
 <!-- END FROZEN RESEARCH QUESTIONS -->
 
-**Versão 1.0, fixada em 2026-11-15.** Este é o contrato de escopo do short *Done but Missing: Measuring the Reference-to-Code Gap in OpenSpec*. A fonte textual única é `docs/research_questions.json`; `check_research_questions.py` confere as cópias nos documentos. As versões PT/EN são redações canônicas correspondentes, não perguntas diferentes.
+**Version 1.0, frozen on 2026-11-15.** This is the scope contract for the short paper *Done but Missing: Measuring the Reference-to-Code Gap in OpenSpec*. The single textual source is `docs/research_questions.json`; `check_research_questions.py` checks the copies in the documents. The PT/EN versions are corresponding canonical wordings, not different questions. The documentation displays the canonical English wording; the original Portuguese wording remains in the JSON source.
 
-## Interpretação fixa
+## Fixed interpretation
 
-- RQ1: unidade referência associada a tarefa concluída, âncora não nula; presença/ausência conforme o dataset. Manter ambiguidades e exclusões explícitas. Mudanças ativas/arquivadas são papéis operacionais do caminho do artefato, não estados inferidos de maturidade.
-- RQ2: universo observado M8 com `relative_ext`; composição atribuída pelo procedimento e comparação descritiva entre faixas 0–9, 10–99 e 100+ estrelas. Não são estimativas populacionais automaticamente ponderadas. Não é investigação direta de implementação semântica, intenção ou localização em PRs.
-- **Escopo de entrega confirmado em 15/11/2026:** sem nova auditoria humana. Piloto encerrado como desenvolvimento do instrumento; RQ2 descreve categorias atribuídas pelo procedimento, não desempenho validado. Eventual auditoria, distribuição por repositório e sensibilidades futuras não criam RQs novas. Inferência não é exigência desta formulação.
-- Acessibilidade é histórica/exploratória e M9 é trabalho condicional futuro, não RQ3 do short. Tamanho de spec é extensão opcional, não requisito.
-- Resultados, força da evidência e discussão podem mudar com a auditoria sem mudar a pergunta. Não preservar conclusões erradas para manter o plano.
+- RQ1: the unit is a reference associated with a completed task, with a non-null anchor; presence/absence follows the dataset. Keep ambiguities and exclusions explicit. Active/archived changes are operational artifact-path roles, not inferred maturity states.
+- RQ2: the observed M8 universe with `relative_ext`; procedure-assigned composition and descriptive comparison across 0–9, 10–99 and 100+ star bands. These are not automatically weighted population estimates. This is not a direct investigation of semantic implementation, intent or location in PRs.
+- **Delivery scope confirmed on 15/11/2026:** no new human audit. The pilot was closed as instrument development; RQ2 describes procedure-assigned categories, not validated performance. A possible future audit, repository-level distribution and sensitivity analyses do not create new RQs. Inference is not required by this formulation.
+- Accessibility is historical/exploratory and M9 is conditional future work, not RQ3 of the short paper. Spec size is an optional extension, not a requirement.
+- Results, strength of evidence and discussion may change with an audit without changing the question. Do not preserve incorrect conclusions just to keep the plan.
 
-## Regra de mudança excepcional
+## Exceptional change rule
 
-Não alterar por preferência estilística, conveniência de análise, resultado não significativo ou inclusão de outra técnica. Só propor alteração se um problema demonstrado de construto, dados, elegibilidade ou viabilidade comprometer materialmente a validade ou contribuição do paper.
+Do not change the questions for stylistic preference, analytical convenience, a nonsignificant result or the inclusion of another technique. Propose a change only if a demonstrated construct, data, eligibility or feasibility problem materially compromises the paper's validity or contribution.
 
-Antes de qualquer mudança: registrar problema e evidência, impacto sobre resultados, alternativas que preservam as RQs e justificativa da insuficiência dessas alternativas; obter aprovação explícita de Andrew e revisão com a orientadora quando disponível. Versionar a nova decisão, preservar a redação anterior no histórico e atualizar fonte única, cópias, testes e manuscrito juntos. Não editar somente um documento ou reinterpretar retrospectivamente a decisão.
+Before any change: record the problem and evidence, impact on results, alternatives that preserve the RQs and why those alternatives are insufficient; obtain Andrew's explicit approval and review with the advisor when available. Version the new decision, preserve the previous wording in the history and update the single source, copies, tests and manuscript together. Do not edit only one document or retrospectively reinterpret the decision.
 
-Trechos históricos preservados devem estar rotulados como históricos/substituídos. Perguntas locais de milestones não substituem as RQs. Documentos externos em Downloads são fontes históricas, não o contrato vigente; qualquer exportação futura deve usar a redação canônica.
+Preserved historical passages must be labeled historical/superseded. Local milestone questions do not replace the RQs. External documents in Downloads are historical sources, not the current contract; any future export must use the canonical wording.
 
-## Verificação
+## Verification
 
-Na raiz do projeto, executar `python -B check_research_questions.py`. A checagem detecta divergências entre cópias; não impede uma edição deliberada simultânea da fonte e dos documentos. A regra de aprovação acima permanece necessária.
+At the project root, run `python -B check_research_questions.py`. The check detects differences between copies; it does not prevent deliberate simultaneous editing of the source and documents. The approval rule above remains necessary.
 
-## Histórico
+## History
 
-- 2026-11-15, v1.0: consolidada RQ1 ativa/arquivada e RQ2 categorias históricas mais composição por popularidade. Corrigida omissão desta segunda parte no rascunho de resultados. Hipótese histórica de acessibilidade não foi promovida a RQ do short. Sem alteração dos dados ou rótulos M8.
+- 2026-11-15, v1.0: consolidated active/archived RQ1 and historical-category RQ2 plus composition by popularity. Corrected the omission of this second part from the results draft. The historical accessibility hypothesis was not promoted to a short-paper RQ. No changes to M8 data or labels.

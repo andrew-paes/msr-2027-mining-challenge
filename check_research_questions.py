@@ -13,12 +13,10 @@ DOCUMENTS = ['README.md', 'reasoning.md', 'reproduction-steps.md',
 
 def block(data):
     return '\n'.join([START,
-        '**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**',
-        '', '**RQ1 — principal, censo por referência**', '', data['rq1_pt'], '',
-        '**RQ2 — secundária, descritiva/preliminar**', '', data['rq2_pt'], '',
-        '**Canonical English wording**', '',
-        '**RQ1:** ' + data['rq1_en'], '', '**RQ2:** ' + data['rq2_en'], '',
-        'Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.',
+        '**Frozen RQs — version 1.0 (2026-11-15). Source: `docs/research_questions.json`.**',
+        '', '**RQ1 — primary, reference-level census**', '', data['rq1_en'], '',
+        '**RQ2 — secondary, descriptive/preliminary**', '', data['rq2_en'], '',
+        'Accessibility/M9 is outside the short paper\'s RQs. Historical categories do not establish implementation failure; popularity is not maturity.',
         END])
 
 
@@ -29,13 +27,13 @@ def check(root=HERE):
     for name in DOCUMENTS:
         text = (root/name).read_text(encoding='utf-8-sig')
         if text.count(START) != 1 or text.count(END) != 1:
-            errors.append(name + ': bloco ausente ou duplicado')
+            errors.append(name + ': missing or duplicate block')
         elif text[text.index(START):text.index(END)+len(END)] != expected:
-            errors.append(name + ': redação divergente')
+            errors.append(name + ': wording differs')
     draft = (root/'docs/short_paper_results.md').read_text(encoding='utf-8')
     for key in ['rq1_en', 'rq2_en']:
         if draft.count(data[key]) != 2:
-            errors.append('docs/short_paper_results.md: pergunta da seção diverge de ' + key)
+            errors.append('docs/short_paper_results.md: section question differs from ' + key)
     return errors
 
 
@@ -43,4 +41,4 @@ if __name__ == '__main__':
     problems = check()
     if problems:
         raise SystemExit('\n'.join(problems))
-    print('OK: RQs v1.0 idênticas nos 8 documentos e nas seções de resultados.')
+    print('OK: RQs v1.0 are identical in all 8 documents and the results sections.')

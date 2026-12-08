@@ -37,24 +37,24 @@ def summarize(sample, results):
 def render(table):
     """Render portable Markdown without an optional tabulate dependency."""
     lines = [
-        '# Cobertura da amostra histórica M8', '',
-        'Tabela de suporte derivada da seleção e dos resultados preservados; não é nova auditoria humana.', '',
-        '| Faixa de estrelas | Repositórios selecionados | Com resultados | Sem resultados | Referências classificadas |',
+        '# Historical M8 sample coverage', '',
+        'Supporting table derived from the preserved selection and results; this is not a new human audit.', '',
+        '| Star band | Selected repositories | With results | Without results | Classified references |',
         '|---|---:|---:|---:|---:|',
     ]
     for row in table.itertuples(index=False, name=None):
         lines.append('| ' + ' | '.join(str(value) for value in row) + ' |')
     lines += ['',
-        'Fontes: `data/classification_sample.csv` e `data/classification_results.csv`, sob a raiz '
+        'Sources: `data/classification_sample.csv` and `data/classification_results.csv`, under the root '
         '`C:\\Users\\andre\\source\\repos\\msr-2027\\msr-2027-mining-challenge`.', '',
-        'Reprodução: `python -B m8_sample_coverage.py` na raiz acima. '
-        'Saída numérica: `data/m8_sample_coverage.csv`. Sem clone ou reclassificação.', '',
-        '“Sem resultados” significa ausência no CSV de classificações; não demonstra exclusão, '
-        'privacidade ou outra causa específica. Mesmo na faixa 100+, a seleção integral do frame '
-        'não produziu cobertura observada integral. Referências não são arquivos ou tarefas distintos.', '',
-        'Uso editorial: tabela de suporte; inclusão no corpo depende do espaço. '
-        'As duas figuras e a tabela global de categorias permanecem a seleção principal. '
-        'Proporções M8 são observadas e não ponderadas, não estimativas de toda a população.', '',
+        'Reproduction: `python -B m8_sample_coverage.py` at the root above. '
+        'Numerical output: `data/m8_sample_coverage.csv`. No cloning or reclassification.', '',
+        '“Without results” means absent from the classifications CSV; it does not establish deletion, '
+        'privacy or any other specific cause. Even in the 100+ band, selecting the entire frame '
+        'did not yield complete observed coverage. References are not distinct files or tasks.', '',
+        'Editorial use: supporting table; inclusion in the body depends on space. '
+        'The two figures and the global category table remain the main selection. '
+        'M8 proportions are observed and unweighted, not estimates for the entire population.', '',
     ]
     return '\n'.join(lines)
 

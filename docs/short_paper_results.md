@@ -1,34 +1,28 @@
 # Done but Missing: Measuring the Reference-to-Code Gap in OpenSpec
 
 <!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
-**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
+**Frozen RQs — version 1.0 (2026-11-15). Source: `docs/research_questions.json`.**
 
-**RQ1 — principal, censo por referência**
+**RQ1 — primary, reference-level census**
 
-Com que frequência as referências a código associadas a tarefas OpenSpec concluídas estão ausentes no commit-âncora, e como essa frequência varia entre mudanças ativas e arquivadas?
+How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
 
-**RQ2 — secundária, descritiva/preliminar**
+**RQ2 — secondary, descriptive/preliminary**
 
-Como as referências ausentes da amostra M8, com caminhos relativos e extensão, são classificadas pelo procedimento de análise histórica, e como essa composição varia entre faixas de popularidade dos repositórios?
+How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
 
-**Canonical English wording**
-
-**RQ1:** How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
-
-**RQ2:** How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
-
-Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.
+Accessibility/M9 is outside the short paper's RQs. Historical categories do not establish implementation failure; popularity is not maturity.
 <!-- END FROZEN RESEARCH QUESTIONS -->
 
 **Draft — 2026-11-15.** RQ1 is a reference-level census; RQ2 is secondary, descriptive and preliminary. Neither establishes implementation failure or causality. The task-level accessibility association has not been executed.
 
-## Contribuição e escopo aprovados — 15/11/2026
+## Approved contribution and scope — 15/11/2026
 
-A contribuição central é uma caracterização empírica da ausência de caminhos de código associados a tarefas OpenSpec concluídas (RQ1), complementada pela descrição da composição das categorias atribuídas pelo procedimento de análise histórica no recorte M8 e por faixas de popularidade (RQ2). O artefato de reprodução sustenta as análises; reprodutibilidade não equivale a validade de todas as decisões. A novidade frente à literatura ainda depende das leituras pendentes.
+The central contribution is an empirical characterization of the absence of code paths associated with completed OpenSpec tasks (RQ1), complemented by a description of the composition of categories assigned by the history-analysis procedure in the M8 subset and across popularity bands (RQ2). The reproduction artifact supports the analyses; reproducibility does not imply that every decision is valid. Novelty relative to the literature still depends on the pending reading.
 
-**Sem nova auditoria humana nesta entrega.** As categorias M8 são saídas do procedimento, não fatos históricos confirmados por humanos, causas reais das ausências ou evidência de funcionalidade não implementada. Não estimar precisão do classificador a partir do piloto nem generalizar proporções não ponderadas para todas as referências ausentes.
+**No new human audit in this delivery.** M8 categories are procedure outputs, not human-confirmed historical facts, actual causes of absence or evidence of unimplemented functionality. Do not estimate classifier precision from the pilot or generalize unweighted proportions to all missing references.
 
-O piloto intencional de sete casos examinou a apresentação das evidências e esclareceu renomeações de entrada seguidas de exclusão e exclusões na própria âncora. Foi desenvolvimento do instrumento, não avaliação de desempenho. P06/P07 foram adjudicados; P03 permaneceu desconhecido. A revisão humana 1.2 não modifica o procedimento que produziu os resultados abaixo. Registro: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\m8_pilot_adjudicacao.md`.
+The purposive seven-case pilot examined evidence presentation and clarified incoming renames followed by deletion and deletions at the anchor itself. This was instrument development, not performance evaluation. P06/P07 were adjudicated; P03 remained unknown. Human revision 1.2 does not modify the procedure that produced the results below. Record: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\m8_pilot_adjudicacao.md`.
 
 ## RQ1 — The reference-to-code gap (primary, census)
 
@@ -49,7 +43,7 @@ The active-change rate is nearly twice the archived-change rate. Archived change
 
 **Figure 1.** `../data/chart_paper_gap.png` shows total, active and archived absence rates with numerators and denominators. The total includes the residual group and ambiguous states. No sampling intervals or p-values are attached to these census proportions.
 
-**Legenda proposta:** proporção de referências registradas como ausentes entre referências associadas a tarefas concluídas com âncora não nula, no total e por papel do caminho do artefato. Cada grupo tem seu próprio denominador. O total inclui 119 ambiguidades e o residual de 6 ausentes/125 referências; 8.746 referências sem âncora são excluídas. Não são contagens de tarefas ou arquivos distintos nem comprovação de funcionalidade ausente.
+**Proposed caption:** proportion of references recorded as absent among references associated with completed tasks with a non-null anchor, overall and by artifact-path role. Each group has its own denominator. The total includes 119 ambiguities and the residual of 6 absent/125 references; 8.746 references without an anchor are excluded. These are not counts of distinct tasks or files or proof of missing functionality.
 
 ## RQ2 — Repository-history categories (secondary, descriptive and preliminary)
 
@@ -72,9 +66,9 @@ Composition differs across repository **popularity** bands: in 0–9 stars, `del
 
 **Figure 2.** `../data/chart_by_bucket.png` shows procedure-assigned composition by star band (247, 486 and 565 classified references, respectively). The observed `never` share increases and `deleted_before_anchor` decreases across these bands. These are unweighted proportions of observed references, not population estimates or proof of non-implementation. Clone failures limit coverage even in the 100+ band, where all frame repositories were selected but not all yielded results.
 
-**Legenda proposta:** composição não ponderada das categorias atribuídas pelo procedimento histórico às referências ausentes com caminhos relativos e extensão, por popularidade. `never` significa nenhuma adição detectada no histórico recuperado, não funcionalidade nunca implementada. Os nomes das categorias são os da execução automática histórica, não confirmação de que o script implementa o codebook humano 1.2. Há resultados de 44/50, 41/45 e 52/57 repositórios selecionados por faixa; cobertura incompleta não tem causa específica demonstrada pelo CSV. Sem validação de desempenho por nova auditoria humana.
+**Proposed caption:** unweighted composition of categories assigned by the historical procedure to missing references with relative paths and extensions, by popularity. `never` means no addition detected in the recovered history, not functionality that was never implemented. Category names are those of the historical automated run, not confirmation that the script implements human codebook 1.2. Results cover 44/50, 41/45 and 52/57 selected repositories per band; no specific cause of incomplete coverage is established by the CSV. No performance validation through a new human audit.
 
-**Tabela de suporte:** cobertura M8 em `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\m8_sample_coverage.md`, gerada por `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\m8_sample_coverage.py`. Inclusão no corpo depende do espaço; não requer terceira figura. Os PNGs foram simplificados para apresentação, mas a legibilidade final ainda deve ser conferida no tamanho efetivo do manuscrito; não há garantia de leitura em uma coluna apenas por passarem no verificador técnico.
+**Supporting table:** M8 coverage in `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\m8_sample_coverage.md`, generated by `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\m8_sample_coverage.py`. Inclusion in the body depends on space; it does not require a third figure. The PNGs were simplified for presentation, but final legibility must still be checked at the manuscript's actual size; passing the technical checker alone does not guarantee readability in one column.
 
 **Short-paper figure selection.** Use only Figures 1 and 2. Report global M8 proportions in the table above. Accessibility/M9 is outside this short; its historical results remain in the dedicated project records. `chart_outcomes.png`, `chart_bridge.png`, `chart_bridge_repo.png` and the older `chart_census.png` remain project artifacts but are not figures in this short.
 

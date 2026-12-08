@@ -17,6 +17,14 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(table.iloc[1].tolist(), ['10-99', 0, 0, 0, 0])
         self.assertIn('| Total | 2 | 1 | 1 | 2 |', render(table))
 
+    def test_english_render_preserves_methodological_limits(self):
+        text = render(summarize(self.sample, self.results))
+        self.assertIn('| Star band | Selected repositories |', text)
+        self.assertIn('not a new human audit', text)
+        self.assertIn('References are not distinct files or tasks', text)
+        self.assertIn('observed and unweighted', text)
+        self.assertNotIn('Cobertura', text)
+
     def test_invalid_keys_rejected(self):
         with self.assertRaises(ValueError):
             summarize(pd.concat([self.sample, self.sample]), self.results)

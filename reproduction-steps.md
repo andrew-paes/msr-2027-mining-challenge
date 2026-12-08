@@ -1,21 +1,21 @@
-# Passos de reprodução: registro da pesquisa
+# Reproduction steps: research record
 
-## Escopo da reprodução
+## Reproduction scope
 
-O artigo e seus arquivos de edição e compilação não integram este repositório nem são necessários para reproduzir as análises. As instruções abaixo se restringem aos dados, scripts, resultados e registros metodológicos do repositório.
+The paper and its editing and compilation files are not part of this repository and are not required to reproduce the analyses. The instructions below are restricted to the repository's data, scripts, results and methodological records.
 
-## Piloto M8: revisão técnica e fechamento delimitado — 15/11/2026
+## M8 pilot: technical review and bounded closure — 15/11/2026
 
-Raiz de todos os caminhos relativos desta seção: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`. Registro canônico: `docs/m8_audit_pilot_review.md`; protocolo: `docs/m8_audit_pilot.md` (revisão operacional 1.2 congelada). Parecer v2 e manifestações/retificações em `docs/m8_pilot_parecer_tecnico_v2.md` e `docs/m8_pilot_adjudicacao.md`. Piloto encerrado como desenvolvimento do instrumento; sem nova auditoria humana nesta entrega.
+Root for all relative paths in this section: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`. Canonical record: `docs/m8_audit_pilot_review.md`; protocol: `docs/m8_audit_pilot.md` (operational revision 1.2 frozen). Technical opinion v2 and statements/corrections in `docs/m8_pilot_parecer_tecnico_v2.md` and `docs/m8_pilot_adjudicacao.md`. Pilot closed as instrument development; no new human audit in this delivery.
 
-1. Preservar os formulários entregues em `data/m8_audit_pilot_v2/{Andrew,Leticia}/respostas_{Andrew,Leticia}.csv`, os snapshots e as saídas históricas. Não regenerar pacotes distribuídos.
-2. Executar o verificador abaixo. Ele decodifica os blocos JSON iniciais, pareia comandos por ocorrência, compara retorno/timeout/stdout/stderr, confere formulários/IDs/tempos e calcula hashes. Não lê manifestos com etiquetas e não cria rótulos humanos. Todos os resultados compartilhados coincidiram; a coleta inicial inclui um clone adicional por caso. A fonte efetivamente consultada por Andrew não foi inferida da numeração.
-3. Preservar a retificação confirmada de preenchimento de Letícia em 15/11/2026, não 16/11, sem alterar timestamps originais ou inventar UTC. Primeira versão/numeração confirmada para ambos; ausência de conhecimento prévio específico, acesso às etiquetas, consulta recíproca e IA no preenchimento original declarada por ambos, conforme transmissão pelo responsável pelo estudo.
-4. Consultar as manifestações recebidas sobre o parecer v2, com data declarada de 15/11/2026: P06/P07 adjudicados como `deleted_before_anchor`. As transcrições originais e as confirmações posteriores ficam separadas, inclusive a assistência apenas posterior para gramática, formatação e coerência textual. Não solicitar nova confirmação dos mesmos itens.
-5. Usar a revisão operacional 1.2 para documentar as regras desenvolvidas: renomeação de entrada não prevalece sobre exclusão posterior explicativa sem conflito; remoção na âncora integra a definição inclusiva. P03 continua não determinável. Não calcular precisão/kappa/IC do piloto, nem aplicar essas regras retroativamente às saídas automáticas.
-6. Seguir o escopo aprovado: RQ1 central e RQ2 descritiva das categorias atribuídas pelo procedimento, sem nova auditoria humana ou sorteio de 80 casos. Continuar redação e bibliografia, sem M9 ou mudança de RQs. Eventual validação em casos novos é trabalho futuro com plano próprio.
+1. Preserve submitted forms in `data/m8_audit_pilot_v2/{Andrew,Leticia}/respostas_{Andrew,Leticia}.csv`, snapshots and historical outputs. Do not regenerate distributed packages.
+2. Run the checker below. It decodes initial JSON blocks, pairs commands by occurrence, compares return/timeout/stdout/stderr, checks forms/IDs/times and calculates hashes. It does not read labeled manifests or create human labels. All shared results matched; initial collection includes an additional clone per case. The source actually consulted by Andrew was not inferred from numbering.
+3. Preserve the confirmed correction that Letícia completed the form on 15/11/2026, not 16/11, without changing original timestamps or inventing UTC. First version/numbering confirmed for both; both declared absence of specific prior knowledge, access to labels, mutual consultation and AI during original completion, as transmitted by the study lead.
+4. Consult the statements received on technical opinion v2, with declared date 15/11/2026: P06/P07 adjudicated as `deleted_before_anchor`. Original transcriptions and later confirmations remain separate, including assistance only afterward for grammar, formatting and textual coherence. Do not request confirmation of the same items again.
+5. Use operational revision 1.2 to document the developed rules: incoming rename does not override subsequent explanatory deletion without conflict; removal at the anchor is part of the inclusive definition. P03 remains indeterminable. Do not calculate pilot precision/kappa/CIs or apply these rules retrospectively to automated outputs.
+6. Follow the approved scope: RQ1 central and RQ2 descriptive of procedure-assigned categories, with no new human audit or draw of 80 cases. Continue writing and bibliography, without M9 or RQ changes. Any validation on new cases is future work with its own plan.
 
-Executar na raiz absoluta acima:
+Run at the absolute root above:
 
 ```powershell
 python -B check_m8_pilot_review.py
@@ -24,26 +24,20 @@ python -B check_research_questions.py
 git diff --check
 ```
 
-O diagnóstico preservado é `data/m8_audit_pilot_review_20261115.json`, da etapa técnica anterior às manifestações. Para reproduzir sem gravar, comparar o JSON impresso com esse arquivo (inclui hashes). Para uma cópia nova usar `--output` com caminho absoluto novo; sobrescrita é recusada. A execução é offline, sem clone/classificação e sem alteração de formulários. Testes verificam reconciliação e preservação, não correção dos julgamentos. A adjudicação concluída está no documento separado, não no diagnóstico JSON.
+The preserved diagnostic is `data/m8_audit_pilot_review_20261115.json`, from the technical stage before the statements. To reproduce without writing, compare the printed JSON with that file (includes hashes). For a new copy use `--output` with a new absolute path; overwriting is refused. Execution is offline, without cloning/classification or form changes. Tests verify reconciliation and preservation, not judgment correctness. Completed adjudication is in the separate document, not the diagnostic JSON.
 
 <!-- BEGIN FROZEN RESEARCH QUESTIONS v1.0 -->
-**RQs congeladas — versão 1.0 (2026-11-15). Fonte: `docs/research_questions.json`.**
+**Frozen RQs — version 1.0 (2026-11-15). Source: `docs/research_questions.json`.**
 
-**RQ1 — principal, censo por referência**
+**RQ1 — primary, reference-level census**
 
-Com que frequência as referências a código associadas a tarefas OpenSpec concluídas estão ausentes no commit-âncora, e como essa frequência varia entre mudanças ativas e arquivadas?
+How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
 
-**RQ2 — secundária, descritiva/preliminar**
+**RQ2 — secondary, descriptive/preliminary**
 
-Como as referências ausentes da amostra M8, com caminhos relativos e extensão, são classificadas pelo procedimento de análise histórica, e como essa composição varia entre faixas de popularidade dos repositórios?
+How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
 
-**Canonical English wording**
-
-**RQ1:** How frequently are code references attached to completed OpenSpec tasks absent at the anchor commit, and how does this frequency vary between active and archived changes?
-
-**RQ2:** How are sampled missing references with relative paths and extensions in M8 classified by the repository-history procedure, and how does this composition vary across repository popularity bands?
-
-Acessibilidade/M9 não integra as RQs do short. Categorias históricas não comprovam falha de implementação; popularidade não é maturidade.
+Accessibility/M9 is outside the short paper's RQs. Historical categories do not establish implementation failure; popularity is not maturity.
 <!-- END FROZEN RESEARCH QUESTIONS -->
 
 > Companion: `reasoning.md` explains the line of reasoning: the *why* behind each milestone (M0–M8), with the charts and the decisions. Each **M#** section below is the *how* (the recipe) of the same-numbered milestone in `reasoning.md`.
@@ -52,23 +46,23 @@ This document is written like a recipe: first the ingredients (the data sources,
 
 The project explored **GitSkills** (agent skills) and **SpecMine** (spec-driven development), then scoped traceability to SpecMine/OpenSpec because the available fields support measuring reference presence at the anchor for tasks marked complete. This does not measure whether functionality was implemented or establish novelty. GitSkills is out of scope here; the historical milestones below concern SpecMine.
 
-## Estado vigente e leitura dos registros
+## Current status and how to read the records
 
-Em 15/11/2026, o short usa RQ1 censitária por referência e RQ2 histórica descritiva/preliminar, com duas figuras, sem nova auditoria humana. Piloto encerrado como desenvolvimento do instrumento. Acessibilidade/M9 é frente separada, não resultado do short. As seções Method e resultados M8 abaixo são registros históricos de execução: linguagem antiga de arquivos reais, implementação comprovada ou maturidade não é conclusão vigente. Consultar o rascunho de resultados e o contrato de RQs para unidades e limites. Não recalcular rótulos ou classificação histórica silenciosamente.
+As of 15/11/2026, the short paper uses reference-level census RQ1 and descriptive/preliminary historical RQ2, with two figures and no new human audit. Pilot closed as instrument development. Accessibility/M9 is a separate line of work, not a short-paper result. The Method sections and M8 results below are historical execution records: older language about real files, proven implementation or maturity is not a current conclusion. Consult the results draft and RQ contract for units and limitations. Do not silently recalculate labels or historical classification.
 
-### Verificação atual sem modificar resultados
+### Current verification without modifying results
 
-Na raiz absoluta acima, executar `python -B check_research_questions.py`, `python -B check_charts.py` e `python -B -m unittest test_chart_paper_gap test_m8_sample_coverage test_m8_pilot_review test_m8_audit_pilot test_research_questions -v`. Esses comandos não requerem clonagem/classificação. A tabela de cobertura é derivada dos CSVs preservados, não de nova coleta.
+At the absolute root above, run `python -B check_research_questions.py`, `python -B check_charts.py` and `python -B -m unittest test_chart_paper_gap test_m8_sample_coverage test_m8_pilot_review test_m8_audit_pilot test_research_questions -v`. These commands do not require cloning/classification. The coverage table is derived from preserved CSVs, not new collection.
 
-**Consolidação executada em 15/11/2026:** aberturas de reasoning/README, contrato de escopo, cronograma bibliográfico e separação de M9 sincronizados; `C:\Users\andre\Downloads\MSR 2027\Historinha.md` e `C:\Users\andre\Downloads\MSR 2027\Arco.md` atualizados. Originais externos e hashes de nove entradas preservados em `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\data\document_alignment_20261115`. Os externos não aparecem no git diff do repositório. Duas figuras regeneradas apenas editorialmente e inspecionadas; tabela de cobertura gerada e testada. Passaram 14 testes, 189 checagens de gráficos e verificação das RQs; hashes das fontes e 30 insumos do diagnóstico técnico conferidos. Sem clonagem, reclassificação, nova avaliação humana ou commit/push. Leitura integral dos artigos, regras oficiais de submissão e legibilidade no tamanho diagramado permanecem pendentes; a revisão local não comprova novidade.
+**Consolidation performed on 15/11/2026:** reasoning/README openings, scope contract, bibliography schedule and M9 separation synchronized; `C:\Users\andre\Downloads\MSR 2027\Historinha.md` and `C:\Users\andre\Downloads\MSR 2027\Arco.md` updated. External originals and hashes of nine inputs preserved in `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\data\document_alignment_20261115`. External files do not appear in the repository's git diff. Two figures regenerated with editorial changes only and inspected; coverage table generated and tested. Passed 14 tests, 189 chart checks and RQ verification; source hashes and 30 technical-diagnostic inputs checked. No cloning, reclassification, new human evaluation or commit/push. Full-text reading, official submission rules and legibility at typeset size remain pending; local review does not establish novelty.
 
-### Regeneração editorial a partir de fontes preservadas
+### Editorial regeneration from preserved sources
 
-Executar apenas `python -B chart_paper_gap.py`, `python -B chart_by_bucket.py` e `python -B m8_sample_coverage.py` quando for necessário atualizar os derivados. Os dois primeiros escrevem imagens (o primeiro também escreve a tabela do censo); o terceiro escreve a tabela de cobertura CSV/Markdown. Conferir hashes das fontes antes/depois. Não usar `make charts` para esta finalidade: ele também executa extração e classificação mutável.
+Run only `python -B chart_paper_gap.py`, `python -B chart_by_bucket.py` and `python -B m8_sample_coverage.py` when derived outputs need updating. The first two write images (the first also writes the census table); the third writes the CSV/Markdown coverage table. Check source hashes before/after. Do not use `make charts` for this purpose: it also performs extraction and mutable classification.
 
 ## Reproduce the milestones (command checklist)
 
-**Reexecução histórica completa, não checklist obrigatório do short.** As etapas M6/M9 são exploração separada; `make charts` e `clone_classify.py` podem acessar rede e substituir classificações. Para a entrega atual, usar os comandos focados acima.
+**Full historical rerun, not a mandatory short-paper checklist.** M6/M9 are separate exploration; `make charts` and `clone_classify.py` may access the network and replace classifications. For the current delivery, use the focused commands above.
 
 Each milestone is a standalone script that prints its number and, where relevant, the chart it uses. Run them in order; the expected result is the comment on each line:
 
@@ -202,7 +196,7 @@ To estimate how many of the "done but missing" references are truly never implem
 
 ## M8: Results (clone-classify outcomes)
 
-**Registro histórico, interpretações substituídas.** Expressões abaixo como “genuinely absent”, “never written”, “maturity” ou estimativa populacional não são conclusões vigentes. RQ2 descreve etiquetas automáticas não ponderadas; definições e números atuais estão em `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\short_paper_results.md`. O piloto automático inicial de três repositórios não é o piloto humano de sete casos.
+**Historical record, superseded interpretations.** Expressions below such as “genuinely absent,” “never written,” “maturity” or population estimation are not current conclusions. RQ2 describes unweighted automated labels; current definitions and numbers are in `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\docs\short_paper_results.md`. The initial three-repository automated pilot is not the seven-case human pilot.
 
 **R1: Overall distribution.** Of the 1,298 classified "done but missing" references (137 repositories cloned successfully), the outcomes are: never 54.5% (the task was checked off but the referenced code file was never committed on any branch), deleted_before_anchor 29.5% (the file was written and then removed before the anchor commit), created_later 9.2% (the file appeared in a commit after the anchor), renamed 4.1%, other 2.7% (anchor missing due to force-push), and alternative_path 0%. The central result: 84% of "done but missing" references are genuinely absent at the anchor commit: either never written (54.5%) or written then removed (29.5%). Implementation lag (created_later) accounts for only 9.2%.
 
@@ -232,87 +226,87 @@ To ask whether repositories with accessibility requirements tend to leave more o
 - `py m8_bridge.py`: prints the classification, the maturity inversion, and the bridge.
 - Read-only aggregation (no new file); charts `data/chart_by_bucket.png`, `data/chart_bridge.png`, and `data/chart_bridge_repo.png`.
 
-## M9: validação prospectiva do vocabulário, antes da análise de rastreabilidade
+## M9: prospective vocabulary validation, before traceability analysis
 
-Esta seção corresponde à seção M9 de validação em `reasoning.md`. O desenho e a regra de decisão foram escritos antes da rotulagem humana. O livro de códigos em inglês está em `docs/accessibility_codebook.md`; ele ancora as oito categorias nos quatro princípios do WCAG 2.2 e registra as fontes primárias, incluindo Bi et al. (TOSEM 2022), a referência que substituiu o PDF duplicado. Os artigos contextualizam o construto, mas não validam empiricamente as regexes existentes.
+This section corresponds to the M9 validation section in `reasoning.md`. The design and decision rule were written before human labeling. The English codebook is in `docs/accessibility_codebook.md`; it anchors the eight categories in the four WCAG 2.2 principles and records primary sources, including Bi et al. (TOSEM 2022), the reference that replaced the duplicate PDF. The papers contextualize the construct but do not empirically validate the existing regexes.
 
-### Dados, escopo e comandos
+### Data, scope and commands
 
-Diretório de trabalho: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`.
+Working directory: `C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`.
 
-Entradas: o CSV existente `data/accessibility_requirements.csv` e o conteúdo bruto `specs.jsonl`, no caminho configurado por `SPECMINE_SPECS_JSONL` ou no padrão de `extract_accessibility.py`. Não é necessário regenerar o CSV nem alterar o extrator. Não há dependências novas.
+Inputs: the existing `data/accessibility_requirements.csv` and raw `specs.jsonl` content, at the path configured by `SPECMINE_SPECS_JSONL` or the default in `extract_accessibility.py`. There is no need to regenerate the CSV or change the extractor. No new dependencies.
 
 ```powershell
 Set-Location -LiteralPath 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge'
 python -B -m unittest test_m9_validation -v
 python -B m9_vocab_sample.py
 python -B m9_recall_sample.py
-# Somente depois da rotulagem humana completa:
+# Only after complete human labeling:
 python -B m9_analysis.py
 ```
 
-O padrão é `--tool openspec`. Para calibração complementar de todas as ferramentas, usar `--tool all` **nos dois sorteadores** e caminhos de saída diferentes com `--output`; executar o analisador com `--positive` e `--negative` correspondentes. Esse complemento não amplia o escopo OpenSpec da pergunta de rastreabilidade. A amostra negativa é estratificada por ferramenta quando há mais de uma; em OpenSpec ferramenta é constante. `--size` controla o alvo (100 e 200 por padrão), e mínimos de cobertura podem aumentar o tamanho efetivo.
+The default is `--tool openspec`. For supplementary all-tool calibration, use `--tool all` **in both samplers** and different output paths with `--output`; run the analyzer with corresponding `--positive` and `--negative`. This supplement does not expand the traceability question's OpenSpec scope. The negative sample is stratified by tool when there is more than one; in OpenSpec the tool is constant. `--size` controls the target (100 and 200 by default), and coverage minimums may increase actual size.
 
-Saídas: `data/m9_vocab_sample.csv`, `data/m9_recall_sample.csv` e manifestos `.json` homônimos com semente 42, tamanhos, estratos, hashes dos insumos e digest dos campos não humanos. Os arquivos existentes são protegidos contra sobrescrita, mesmo sem rótulos; para um novo experimento usar novos caminhos, sem apagar a rodada anterior. O JSONL é lido em streaming; a amostra negativa usa reservoir sampling, retendo no máximo o alvo por ferramenta antes da subamostragem final. Linhas de detecção e texto bruto devem concordar; discrepâncias ou specs repetidas bloqueiam a geração.
+Outputs: `data/m9_vocab_sample.csv`, `data/m9_recall_sample.csv` and same-named `.json` manifests with seed 42, sizes, strata, input hashes and a digest of nonhuman fields. Existing files are protected against overwriting, even without labels; for a new experiment use new paths without deleting the previous round. JSONL is streamed; the negative sample uses reservoir sampling, retaining at most the target per tool before final subsampling. Detection lines and raw text must agree; discrepancies or repeated specs block generation.
 
-### Rotulagem humana
+### Human labeling
 
-1. Ler o codebook antes de abrir as amostras para rotular.
-2. Preencher `label` com `0` ou `1` e `comment` quando necessário. Para todo `1`, preencher `human_categories` com uma ou mais das oito categorias, separadas por `;`; para `0`, deixar categorias humanas vazias. Não alterar texto, identificadores, categorias detectadas, pesos ou outros campos de máquina.
-3. Opcionalmente, um segundo avaliador independente preenche `label_2` e `comment_2`. Medir concordância e kappa antes da adjudicação; critério do projeto κ≥0,7. Arquivar os julgamentos iniciais. Se houver adjudicação, guardar outra cópia; o kappa após substituir os rótulos iniciais não é a confiabilidade original.
-4. Executar `m9_analysis.py` apenas depois de concluir a rodada. Campos `label` ausentes/inválidos, categorias humanas inconsistentes e alterações nos campos congelados bloqueiam a análise. A ausência completa do segundo avaliador é permitida, mas não autoriza afirmar confiabilidade interavaliadores. Uma segunda coluna parcialmente rotulada bloqueia a análise.
+1. Read the codebook before opening samples for labeling.
+2. Fill in `label` with `0` or `1` and `comment` when necessary. For every `1`, fill in `human_categories` with one or more of the eight categories, separated by `;`; for `0`, leave human categories empty. Do not change text, identifiers, detected categories, weights or other machine fields.
+3. Optionally, a second independent reviewer fills in `label_2` and `comment_2`. Measure agreement and kappa before adjudication; project criterion κ≥0,7. Archive initial judgments. If adjudicating, retain another copy; kappa after replacing initial labels is not original reliability.
+4. Run `m9_analysis.py` only after completing the round. Missing/invalid `label` fields, inconsistent human categories and changes to frozen fields block analysis. Complete absence of a second reviewer is allowed but does not authorize claims of inter-rater reliability. A partially labeled second column blocks analysis.
 
-Não filtrar por `verifiable`: a regra `shall`/`must` ou limiar é exclusiva do M6. Detecção reproduz o pré-filtro e as oito categorias existentes, preservando as exclusões de `accessible` isolado, Ada/ADA ambíguos e `caption`/`transcript` soltos. O rótulo humano depende do significado do requisito, não da presença de modal ou de termo da regex.
+Do not filter by `verifiable`: the `shall`/`must` or threshold rule is exclusive to M6. Detection reproduces the existing prefilter and eight categories, preserving exclusions of standalone `accessible`, ambiguous Ada/ADA and standalone `caption`/`transcript`. The human label depends on the requirement's meaning, not the presence of a modal or regex term.
 
-### Denominadores, intervalos e decisão
+### Denominators, intervals and decision
 
-A precisão geral pondera cada estrato pela quantidade de linhas detectadas na população. Os estratos de precisão são conjuntos completos de categorias por ferramenta, portanto disjuntos, com ao menos três exemplos por categoria quando disponíveis. A deduplicação é por spec/linha, não por texto. As proporções por categoria se sobrepõem.
+Overall precision weights each stratum by its number of detected population lines. Precision strata are complete category sets by tool, hence disjoint, with at least three examples per category when available. Deduplication is by spec/line, not text. Category proportions overlap.
 
-Na amostra negativa, o denominador é a quantidade de linhas não vazias não detectadas nas specs elegíveis, incluindo títulos, prosa, tabelas e código. A proporção de `1` nessa amostra estima falsos negativos entre negativos, não revocação. O analisador estima `TP = Σ N_positivo,h × precisão_h` e `FN = Σ N_negativo,j × proporção_positiva_humana_j`, e calcula `TP/(TP+FN)`. A revocação por categoria usa as categorias humanas, inclusive termos não detectados.
+In the negative sample, the denominator is the number of nonempty undetected lines in eligible specs, including headings, prose, tables and code. The proportion of `1` in this sample estimates false negatives among negatives, not recall. The analyzer estimates `TP = Σ N_positivo,h × precisão_h` and `FN = Σ N_negativo,j × proporção_positiva_humana_j`, and calculates `TP/(TP+FN)`. Category recall uses human categories, including undetected terms.
 
-As proporções binomiais por estrato recebem Wilson 95%. Para agregados ponderados e revocação, os limites são propagados monotonicamente a partir de Wilson com ajuste Bonferroni entre estratos. Não se aplica Wilson a contagens estimadas. Os envelopes aproximados de 95% são específicos de cada relatório, não simultâneos entre todas as categorias, sem ajuste por dependência em spec/repositório ou correção de população finita (estratos inteiramente enumerados são exatos). A precisão bruta da amostra e seu Wilson por categoria aparecem apenas como diagnósticos não ponderados, sem substituir a estimativa populacional. Zero falsos negativos observados não prova revocação perfeita.
+Stratum-level binomial proportions receive Wilson 95% intervals. For weighted aggregates and recall, bounds are propagated monotonically from Wilson with Bonferroni adjustment across strata. Wilson is not applied to estimated counts. Approximate 95% envelopes are report-specific, not simultaneous across all categories, without adjustment for spec/repository dependence or finite-population correction (fully enumerated strata are exact). Raw sample precision and its category-level Wilson intervals appear only as unweighted diagnostics, not substitutes for population estimates. Zero observed false negatives does not prove perfect recall.
 
-Regra fixada no código antes da rotulagem, aplicada à precisão ponderada sem arredondamento: **≥80% seguir; ≥60% e <80% apertar categorias piores e re-sortear; <60% repensar**. O denominador é o total de linhas detectadas do universo auditado. O script imprime a recomendação, sem modificar o vocabulário. Não há limiar de aprovação de revocação previamente definido. O resultado por precisão não autoriza ainda o M9 em tarefas. Esta validação envolve amostragem humana e não introduz p-valores nas análises censitárias.
+Rule fixed in code before labeling, applied to unrounded weighted precision: **≥80% proceed; ≥60% and <80% tighten weaker categories and resample; <60% rethink**. The denominator is the total number of detected lines in the audited universe. The script prints the recommendation without changing vocabulary. No recall approval threshold was predefined. The precision result does not yet authorize task-level M9. This validation involves human sampling and does not introduce p-values into census analyses.
 
-### Limitações obrigatórias para validação acadêmica
+### Required limitations for academic validation
 
-**Revocação condicional, não global:** a amostra negativa inclui apenas specs com pelo menos uma detecção prévia. Specs inteiramente ignoradas pelo vocabulário têm probabilidade zero de entrar na auditoria, mesmo quando contêm requisitos de acessibilidade não cobertos. Portanto, os resultados não estimam a revocação global do corpus.
+**Conditional, not global recall:** the negative sample includes only specs with at least one prior detection. Specs entirely ignored by the vocabulary have zero probability of entering the audit, even when they contain uncovered accessibility requirements. Results therefore do not estimate global corpus recall.
 
-**Ponte com `never`:** a validação não estima diretamente falsos negativos de exposição por repositório nem a direção/magnitude do viés na associação. Não é permitido concluir que a diferença observada seja conservadora apenas com essa auditoria. É necessária uma validação adicional de specs sem detecção e da agregação por repositório. A unidade desta entrega é linha de spec, não tarefa; a validação de tarefas ainda será necessária.
+**Bridge with `never`:** validation does not directly estimate repository-exposure false negatives or the direction/magnitude of association bias. This audit alone does not permit concluding that the observed difference is conservative. Additional validation of specs without detection and repository aggregation is necessary. The unit in this delivery is a spec line, not a task; task validation is still required.
 
-Nenhuma associação do 9.4 é executada por esses scripts. O registro completo `docs/m9_analysis_plan.md` deverá ser fixado e commitado antes daquela análise. A renumeração M8/M10 e a migração da ponte continuam pendentes em uma entrega separada. As seções históricas dos marcos anteriores foram preservadas, sem reinterpretar resultados antigos como validação do vocabulário.
+No 9.4 association is executed by these scripts. The complete `docs/m9_analysis_plan.md` record must be fixed and committed before that analysis. M8/M10 renumbering and bridge migration remain pending in a separate delivery. Earlier milestone historical sections were preserved without reinterpreting old results as vocabulary validation.
 
-### Registro da execução de preparação em 14/11/2026
+### Preparation execution record, 14/11/2026
 
-- Testes: 11 passaram em `python -B -m unittest test_m9_validation -v`, usando somente dados sintéticos.
-- Precisão: 100 linhas sorteadas de 31.792 linhas OpenSpec detectadas, em 43 estratos disjuntos. Cobertura de categorias na amostra (sobrepostas, portanto não somáveis): assistive_technology 51, compliance 35, general 39, interaction 33, media 1, motor_cognitive 11, semantic 28, visual 17. O universo de `media` contém somente uma linha nesse recorte, toda incluída.
-- Revocação: 200 linhas sorteadas de 933.522 linhas negativas elegíveis, nas 9.173 specs OpenSpec com pelo menos uma detecção; uma ferramenta, portanto um estrato negativo.
-- Integridade na preparação: campos humanos então vazios, chaves sem sobreposição entre amostras, correspondência com o detector e digests dos dois manifestos conferidos. `extract_accessibility.py` sem alterações.
-- Reprodução: os dois sorteadores foram repetidos com `--output` em diretório temporário; os CSVs foram idênticos aos originais por SHA-256.
-- Bloqueio esperado na preparação, antes da aplicação dos rótulos: `python -B m9_analysis.py` terminou com código 2, informando 100/100 rótulos de precisão pendentes. Nenhuma precisão, revocação ou decisão de aprovação foi calculada para os dados reais.
-- `git diff --check` passou. Nenhum commit foi criado automaticamente.
+- Tests: 11 passed in `python -B -m unittest test_m9_validation -v`, using synthetic data only.
+- Precision: 100 lines sampled from 31.792 detected OpenSpec lines, in 43 disjoint strata. Sample category coverage (overlapping, hence not additive): assistive_technology 51, compliance 35, general 39, interaction 33, media 1, motor_cognitive 11, semantic 28, visual 17. The `media` universe contains only one line in this subset, fully included.
+- Recall: 200 lines sampled from 933.522 eligible negative lines, in the 9.173 OpenSpec specs with at least one detection; one tool, hence one negative stratum.
+- Preparation integrity: human fields then empty, no overlapping keys between samples, detector correspondence and both manifest digests checked. `extract_accessibility.py` unchanged.
+- Reproduction: both samplers repeated with `--output` in a temporary directory; CSVs identical to originals by SHA-256.
+- Expected preparation block before label application: `python -B m9_analysis.py` exited with code 2, reporting 100/100 pending precision labels. No precision, recall or approval decision was calculated for real data.
+- `git diff --check` passed. No commit was created automatically.
 
-### Rodada 1 rotulada: reprodução, resultado e decisão de revisão
+### Labeled round 1: reproduction, result and review decision
 
-Os rótulos foram fornecidos pelo pesquisador e aplicados preservando os campos de máquina. A precisão teve 100 chaves explicitamente julgadas; na amostra negativa, quatro positivos foram informados e as outras 196 linhas receberam `0` por instrução expressa. Não houve segundo codificador. `data/m9_user_labels_provenance.json` registra a origem e os hashes; `data/m9_labels_before_user` contém os CSVs anteriores à rotulagem. O script auxiliar de aplicação foi removido a pedido do pesquisador; o hash histórico não implica disponibilidade atual desse script.
+Labels were supplied by the researcher and applied while preserving machine fields. Precision had 100 explicitly judged keys; in the negative sample, four positives were supplied and the other 196 lines received `0` by explicit instruction. There was no second coder. `data/m9_user_labels_provenance.json` records origin and hashes; `data/m9_labels_before_user` contains prelabeling CSVs. The application helper script was removed at the researcher's request; its historical hash does not imply that the script is currently available.
 
-Para reproduzir o resultado fechado, executar `python -B m9_analysis.py` com os CSVs originais rotulados. A saída integral foi salva em `data/m9_round1_analysis.txt`. O comando `python -B -m unittest test_m9_validation -v` verifica o código com dados sintéticos, sem modificar julgamentos humanos.
+To reproduce the closed result, run `python -B m9_analysis.py` with the original labeled CSVs. Full output was saved in `data/m9_round1_analysis.txt`. The command `python -B -m unittest test_m9_validation -v` checks code with synthetic data without modifying human judgments.
 
-Resultado: precisão ponderada **54,00%** (17.168,30 TP estimados / 31.792 linhas detectadas; limites aproximados propagados 14,22% a 88,31%). Revocação condicional **47,90%** (TP / [TP + FN], com FN estimados de 18.670,44; limites 5,47% a 86,89%). As proporções amostrais são 78/100 e 4/200, respectivamente, mas não substituem os estimadores definidos. O veredito fixado é **repensar**, sem mudar a regra após observar os resultados.
+Result: weighted precision **54,00%** (17.168,30 estimated TP / 31.792 detected lines; approximate propagated bounds 14,22% to 88,31%). Conditional recall **47,90%** (TP / [TP + FN], with estimated FN of 18.670,44; bounds 5,47% to 86,89%). Sample proportions are 78/100 and 4/200, respectively, but do not replace the defined estimators. The fixed verdict is **rethink**, without changing the rule after observing results.
 
-**Relato do avaliador:** após os resultados, o pesquisador explicou que aplicou conservadoramente a regra 6 (dúvida não resolvida recebe `0`), apesar de a regra 2 admitir testes e prosa substantiva sem `shall`/`must`. Na sua leitura, seis negativos são erros claros e 16 são limítrofes, vários provavelmente positivos; ele considera provável que esse conservadorismo tenha reduzido a estimativa abaixo da precisão real. Seu diagnóstico separa seis homônimos/incidentais/erros de sentido (A), seis testes/precondições (B), cinco headings que evidenciam a questão linha versus bloco (C) e cinco casos contextuais (D). Também sugere avaliar contexto para `role=` e NVDA, sem implementar mudanças antes da revisão. A justificativa em primeira pessoa e os detalhes das 22 linhas estão em `docs/m9_round1_review.md`, referenciado pela análise M9 e pelo log de decisões de `reasoning.md`.
+**Reviewer's account:** after the results, the researcher explained that he conservatively applied rule 6 (unresolved doubt receives `0`), although rule 2 allows tests and substantive prose without `shall`/`must`. In his reading, six negatives are clear errors and 16 are borderline, several likely positive; he considers it likely that this conservatism lowered the estimate below true precision. His diagnosis separates six homonym/incidental/sense errors (A), six tests/preconditions (B), five headings exposing the line-versus-block issue (C) and five contextual cases (D). He also suggests evaluating context for `role=` and NVDA without implementing changes before review. The first-person justification and details of the 22 lines are in `docs/m9_round1_review.md`, referenced by the M9 analysis and decision log in `reasoning.md`.
 
-**Status metodológico:** o relato é atribuído ao avaliador, não apresentado como adjudicação já realizada ou nova precisão calculada. Manter os seis erros como sua avaliação declarada, sem transformar os outros 16 em positivos automaticamente. Contagens sem pesos não determinam a variação da precisão ponderada; headings podem permanecer negativos sob a unidade linha. Preservar ambos os níveis de registro na revisão futura.
+**Methodological status:** the account is attributed to the reviewer, not presented as completed adjudication or newly calculated precision. Retain the six errors as his declared assessment without automatically turning the other 16 positive. Unweighted counts do not determine variation in weighted precision; headings may remain negative under the line unit. Preserve both levels of record in future review.
 
-Próxima etapa: recuperar contexto do mesmo JSONL e conferir texto/chave; criar artefato separado com julgamento original, contexto consultado, proposta revisada, categorias, justificativa, avaliador, data e decisão humana. Não sobrescrever originais nem transformar automaticamente testes/headings em positivos. Rever coerentemente a política de codificação, não só corrigir negativos selecionados. Linha e bloco devem ter avaliações distintas; mudança de unidade exige novas fronteiras e denominadores. As 300 linhas atuais serão diagnóstico/desenvolvimento, e uma versão revisada terá nova amostra de validação após congelamento das definições.
+Next step: recover context from the same JSONL and check text/key; create a separate artifact with original judgment, consulted context, revised proposal, categories, justification, reviewer, date and human decision. Do not overwrite originals or automatically turn tests/headings positive. Review coding policy consistently, not just correct selected negatives. Line and block must have distinct assessments; changing units requires new boundaries and denominators. The current 300 lines will be diagnostic/development material, and a revised version will have a new validation sample after definitions are frozen.
 
-O commit preparado é posterior à rotulagem: documenta a rodada e a decisão de revisão, não constitui pré-registro retroativo. A análise do 9.4 continua bloqueada, a revocação não é global, e não há conclusão de que a ponte seja conservadora. Nenhum rótulo foi adjudicado nesta atualização documental.
+The prepared commit postdates labeling: it documents the round and review decision, not retrospective preregistration. Analysis 9.4 remains blocked, recall is not global and there is no conclusion that the bridge is conservative. No label was adjudicated in this documentation update.
 
-### Pacote bilateral de revisão contextual: execução e reprodução
+### Bilateral contextual review package: execution and reproduction
 
-Esta seção é a receita da preparação bilateral descrita na análise M9 de `reasoning.md`. Não repete a tabela dos 22 casos, mantida em `docs/m9_round1_review.md`.
+This section is the preparation recipe for the bilateral review described in the M9 analysis in `reasoning.md`. It does not repeat the 22-case table retained in `docs/m9_round1_review.md`.
 
-**Entradas:** `data/m9_vocab_sample.csv` e seu manifesto; a tabela A–D em `docs/m9_round1_review.md`; o JSONL configurado por `extract_accessibility.SPECS_JSONL`, respeitando `SPECMINE_SPECS_JSONL`. O padrão local termina em `specs.jsonl\specs.jsonl`. Os CSVs da rodada 1 não são modificados.
+**Inputs:** `data/m9_vocab_sample.csv` and its manifest; the A–D table in `docs/m9_round1_review.md`; JSONL configured by `extract_accessibility.SPECS_JSONL`, respecting `SPECMINE_SPECS_JSONL`. The local default ends in `specs.jsonl\specs.jsonl`. Round-1 CSVs are not modified.
 
 ```powershell
 Set-Location -LiteralPath 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge'
@@ -320,39 +314,39 @@ python -B -m unittest test_m9_validation test_m9_review_context -v
 python -B m9_review_context.py
 ```
 
-**Procedimento:** validar os julgamentos e campos congelados usando `read_labeled()`; exigir igualdade entre chaves negativas e grupos A–D; ordenar positivos por chave; selecionar aleatoriamente para cobertura das categorias disponíveis na ordem fixada e completar até 20, com semente 42. Uma linha multicategoria pode cobrir várias categorias. Os negativos entram todos. Não há seleção subjetiva de limítrofes nem estimador de duas fases. Para positivos, a probabilidade individual fica vazia; `review_selection_fraction` registra apenas a fração 20/78. Para negativos, a inclusão é um dentro dos negativos da rodada 1, não na população do corpus.
+**Procedure:** validate judgments and frozen fields using `read_labeled()`; require equality between negative keys and A–D groups; sort positives by key; randomly select for available-category coverage in the fixed order and fill up to 20, with seed 42. A multicategory line may cover several categories. All negatives are included. There is no subjective borderline selection or two-phase estimator. Positive individual probability remains empty; `review_selection_fraction` records only the 20/78 fraction. For negatives, inclusion is one within round-1 negatives, not in the corpus population.
 
-**Contexto:** ler o JSONL completo em streaming para calcular SHA-256 e rejeitar specs selecionadas duplicadas ou ausentes. Conferir repositório, caminho, ferramenta, número da linha e texto. Extrair ±3 linhas, incluindo linhas vazias e respeitando limites do documento. O parser de headings usa uma pilha de ancestrais ATX/Setext, ignora blocos cercados de código e separa heading amostrado do pai. Não é parser CommonMark completo: headings em listas, blockquotes e código indentado não são interpretados como seções. A extração não delimita automaticamente um bloco de requisito; registrar eventual ampliação manual em `review_justification`.
+**Context:** stream the complete JSONL to calculate SHA-256 and reject duplicate or missing selected specs. Check repository, path, tool, line number and text. Extract ±3 lines, including blank lines and respecting document boundaries. The heading parser uses an ATX/Setext ancestor stack, ignores fenced code blocks and separates the sampled heading from its parent. It is not a complete CommonMark parser: headings in lists, blockquotes and indented code are not interpreted as sections. Extraction does not automatically delimit a requirement block; record any manual expansion in `review_justification`.
 
-**Saídas:** `data/m9_review_context.csv`, `.md` e `.json`. O CSV contém chaves/localização, texto, categorias detectadas, contexto numerado e limites, heading pai/caminho, heading da linha, julgamento/categorias/comentário originais, grupo, motivo de seleção, fração e status da probabilidade. Permanecem vazios `revised_label`, `revised_categories`, `review_justification`, `reviewer`, `line_vs_block_decision`, `review_date` e `review_codebook_version`. O Markdown em português é cópia de leitura; registrar a revisão no CSV. O manifesto guarda seleção, semente, hashes dos insumos, conteúdo consultado por item no CSV e hashes das saídas CSV/Markdown. Seus hashes de saída descrevem o pacote inicial; edições humanas posteriores devem ser arquivadas separadamente. Arquivos existentes são protegidos contra sobrescrita. Usar `--output-prefix` diferente para reproduzir; `--positive-size`, `--window`, `--source`, `--jsonl` e `--groups` permitem entradas explícitas.
+**Outputs:** `data/m9_review_context.csv`, `.md` and `.json`. The CSV contains keys/location, text, detected categories, numbered context and bounds, parent heading/path, line heading, original judgment/categories/comment, group, selection reason, fraction and probability status. `revised_label`, `revised_categories`, `review_justification`, `reviewer`, `line_vs_block_decision`, `review_date` and `review_codebook_version` remain empty. The Portuguese Markdown is a reading copy; record review in the CSV. The manifest retains selection, seed, input hashes, content consulted per CSV item and CSV/Markdown output hashes. Its output hashes describe the initial package; later human edits must be archived separately. Existing files are protected against overwriting. Use a different `--output-prefix` to reproduce; `--positive-size`, `--window`, `--source`, `--jsonl` and `--groups` allow explicit inputs.
 
-**Execução verificada:** 22 negativos e 20 positivos, em 41 specs. Cobertura detectada nos positivos (categorias sobrepostas, não somáveis): compliance 9/20, visual 4/20, assistive_technology 11/20, general 8/20, interaction 7/20, semantic 6/20, motor_cognitive 2/20 e media 1/20. Os 19 testes sintéticos passaram. A consistência das linhas e a proteção de sobrescrita foram testadas; a repetição em diretório temporário produziu CSV e Markdown idênticos por SHA-256. Os hashes dos dois CSVs rotulados originais permanecem iguais aos da proveniência; os campos de revisão estão vazios. O manifesto foi atualizado com o hash final do documento de grupos, após conferir a reprodução idêntica das saídas, sem alterar campos humanos. Esses números descrevem seleção, não precisão ou mudança de julgamento. Nenhum gráfico foi necessário.
+**Verified execution:** 22 negatives and 20 positives across 41 specs. Detected positive coverage (overlapping, not additive): compliance 9/20, visual 4/20, assistive_technology 11/20, general 8/20, interaction 7/20, semantic 6/20, motor_cognitive 2/20 and media 1/20. All 19 synthetic tests passed. Line consistency and overwrite protection tested; temporary-directory repetition produced SHA-256-identical CSV and Markdown. Both original labeled CSV hashes remain equal to provenance; review fields are empty. Manifest updated with final groups-document hash after checking identical reproduction, without human-field changes. These counts describe selection, not precision or judgment changes. No chart required.
 
-**Uso humano:** revisar linha sob o codebook v1 separadamente da interpretação do contexto/bloco. Grupos e rótulos originais são visíveis, portanto não se trata de julgamento cego. Não recalcular precisão substituindo apenas os 42 itens; revisar os 100 ou especificar probabilidades e estimador adequados. A avaliação da revocação continua separada e condicional. Não há novos rótulos ou autorização para o 9.4.
+**Human use:** review the line under codebook v1 separately from context/block interpretation. Original groups/labels are visible, so judgment is not blinded. Do not recalculate precision by replacing only 42 items; review all 100 or specify appropriate probabilities and estimator. Recall evaluation remains separate and conditional. No new labels or 9.4 authorization.
 
-### Aplicação do rascunho de revisão e auditoria de proveniência
+### Review-draft application and provenance audit
 
-Foi executado Python inline, sem criar script auxiliar persistente. A leitura usou strings e células vazias preservadas. As 42 chaves foram conferidas antes da gravação; apenas as sete colunas de revisão foram preenchidas, inicialmente com `reviewer=ai-draft`. O pesquisador depois trocou a identificação para `Andrew`. `review_codebook_version=1.0` e `review_date=2026-11-14` registra a data local de aplicação, sem afirmar que essa foi a data original de avaliação. Há um único revisor identificado, não independente; não há segunda avaliação pelo agente nem kappa intercodificador aplicável.
+Inline Python was executed without a persistent helper script. Reading preserved strings and empty cells. All 42 keys were checked before writing; only seven review columns were filled, initially `reviewer=ai-draft`. The researcher later changed identification to `Andrew`. `review_codebook_version=1.0` and `review_date=2026-11-14` record local application date, not a claimed original evaluation date. There is one identified, nonindependent reviewer; no second agent evaluation or applicable intercoder kappa.
 
-Antes da gravação, o pacote inicial CSV/Markdown/JSON foi copiado para `data/m9_review_before_draft`. O manifesto inicial permanece congelado: seu hash CSV deve ser comparado ao CSV arquivado, não ao CSV agora preenchido. `data/m9_review_draft_provenance.json` registra hashes antes/depois, origem e resumo. O Markdown continua cópia inicial de leitura, sem rótulos revisados; o CSV é o artefato preenchido. Não houve exclusão de indicação de IA nem alteração dos CSVs rotulados da rodada 1.
+Before writing, initial CSV/Markdown/JSON package copied to `data/m9_review_before_draft`. Initial manifest remains frozen: compare its CSV hash with the archived CSV, not the now-filled one. `data/m9_review_draft_provenance.json` records before/after hashes, origin and summary. Markdown remains the initial reading copy without revised labels; CSV is the completed artifact. No AI indication was removed or round-1 labeled CSV changed.
 
-A contagem dos campos fornecidos é: um flip `0→1`, zero `1→0`, 11 itens `block` no total; destes, dez são negativos originais e um positivo original. Nove é exclusivamente o número de negativos mantidos em `0` com `block`. Os totais foram conferidos, não ajustados para coincidir com o resumo solicitado. A interpretação e os limites estão na análise M9 de `reasoning.md`.
+Supplied-field counts: one `0→1` flip, zero `1→0`, 11 `block` items total; ten original negatives and one original positive. Nine is exclusively the count of negatives retained as `0` with `block`. Totals were checked, not adjusted to match the requested summary. Interpretation and limits are in the M9 analysis of `reasoning.md`.
 
-A inspeção de autoria encontrou campos de revisão inicialmente vazios e nenhuma marca explícita de IA nos comentários de `m9_vocab_sample.csv` e `m9_recall_sample.csv`. Essa inspeção textual não é detector de autoria e não prova ausência de assistência por IA. A proveniência original declara julgamentos fornecidos pelo pesquisador, sem segunda avaliação. A identificação `Andrew` da revisão contextual é explícita, e a origem inicial `ai-draft` permanece no histórico. A reconciliação posterior atualizou `after_csv_sha256` para o CSV atual, preservou o hash anterior no campo `history` e registrou `review_design=single reviewer, not independent`, um revisor e kappa não aplicável. Nenhum julgamento ou CSV da rodada 1 foi alterado por essa reconciliação.
+Authorship inspection found initially empty review fields and no explicit AI mark in `m9_vocab_sample.csv` or `m9_recall_sample.csv` comments. Textual inspection is not an authorship detector and does not prove absence of AI assistance. Original provenance declares researcher-supplied judgments without second evaluation. `Andrew` identification is explicit, and initial `ai-draft` origin remains in history. Later reconciliation updated `after_csv_sha256` to current CSV, preserved the previous hash in `history`, and recorded `review_design=single reviewer, not independent`, one reviewer and kappa not applicable. No round-1 judgment or CSV was changed by reconciliation.
 
-### Definição v2: estado draft e gates de congelamento
+### V2 definition: draft status and freezing gates
 
-Foi criado `docs/m9_v2_definition.md`, em inglês, versão **2.0-draft, não congelada**. Ele é a fonte das regras propostas de fronteira de blocos e desambiguação; a motivação e as ressalvas analíticas ficam na análise M9 de `reasoning.md`. Não há nova amostra, segmentador implementado, alteração de regexes ou medição de desempenho v2 nesta etapa.
+Created English `docs/m9_v2_definition.md`, version **2.0-draft, not frozen**. It is the source for proposed block-boundary and disambiguation rules; motivation and analytical caveats are in the M9 analysis of `reasoning.md`. At this stage there is no new sample, implemented segmenter, regex change or v2 performance measurement.
 
-O documento separa bloco de codificação/amostragem e referência atribuída a tarefa, e exige resolver a gramática estrutural e a atribuição às tarefas antes de aprovar a definição. Depois será necessário implementar/testar no material de desenvolvimento, congelar parser/detector e registrar um plano amostral separado antes de sortear/rotular novos blocos. As 300 linhas e contextos usados no desenvolvimento não serão reutilizados como validação independente. O registro é posterior aos resultados v1, sem pré-registro retroativo.
+The document separates coding/sampling block from task-attributed reference and requires structural grammar and task attribution to be resolved before definition approval. Implementation/testing on development material, parser/detector freezing and a separate sampling plan must then precede new block selection/labeling. The 300 development lines and contexts will not be reused as independent validation. This record follows v1 results, without retrospective preregistration.
 
-Validação desta entrega: conferir o hash atual do CSV contextual contra a proveniência corrigida e a presença do hash anterior no histórico; conferir os hashes dos dois CSVs rotulados originais; verificar a identidade dos campos de máquina entre o pacote inicial e o preenchido; executar `python -B -m unittest test_m9_validation test_m9_review_context -v` e `git diff --check`. Não há comando de sorteio v2 nesta etapa porque o desenho amostral ainda não existe. Não foi necessário gráfico. Nenhum commit ou push é criado automaticamente por essa documentação.
+Validation of this delivery: check current contextual CSV hash against corrected provenance and previous hash in history; check both original labeled CSV hashes; verify machine-field identity between initial and completed packages; run `python -B -m unittest test_m9_validation test_m9_review_context -v` and `git diff --check`. No v2 sampling command at this stage because sampling design does not yet exist. No chart required. No commit/push is created automatically by this documentation.
 
-### Segmentação v2 implementada em desenvolvimento (2.0-draft.1)
+### V2 segmentation implemented in development (2.0-draft.1)
 
-Esta etapa sucede o registro acima, que descrevia o estado anterior à implementação. Foram criados `m9_block_segmentation.py` e `test_m9_block_segmentation.py`; a gramática executável e suas limitações estão em `docs/m9_v2_definition.md`. Não foi alterado o extrator v1 nem implementado um classificador de acessibilidade em blocos.
+This stage follows the record above, which described preimplementation status. Created `m9_block_segmentation.py` and `test_m9_block_segmentation.py`; executable grammar and limitations are in `docs/m9_v2_definition.md`. Extractor v1 was not changed and no block accessibility classifier implemented.
 
-No PowerShell, a partir da raiz absoluta do repositório:
+In PowerShell, from the repository's absolute root:
 
 ```powershell
 Set-Location -LiteralPath 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge'
@@ -361,11 +355,11 @@ python -B 'C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge\m9_blo
 git diff --check
 ```
 
-O comando usa o `SPECS_JSONL` configurado no extrator existente e `data/m9_review_context.csv` apenas para selecionar as 41 specs de desenvolvimento e verificar metadados, conteúdo e linhas. A fonte é percorrida integralmente para hash e detecção de specs selecionadas duplicadas; não há sorteio. `--source`, `--selection` e `--output-prefix` aceitam caminhos explícitos. A escrita recusa sobrescrever qualquer componente: para repetir, indicar outro prefixo absoluto, sem apagar o pacote anterior. Falhas de integridade retornam código não zero; diagnósticos de estruturas não suportadas são preservados no JSONL, sem serem tratados como cobertura semântica aprovada.
+The command uses `SPECS_JSONL` configured in the existing extractor and `data/m9_review_context.csv` only to select 41 development specs and check metadata, content and lines. The entire source is scanned for hashing and duplicate selected-spec detection; no random selection. `--source`, `--selection` and `--output-prefix` accept explicit paths. Writing refuses overwriting any component: repeat with another absolute prefix, without deleting the prior package. Integrity failures return nonzero; unsupported-structure diagnostics are preserved in JSONL, not treated as approved semantic coverage.
 
-Artefatos efetivamente gerados: `data/m9_blocks_development.jsonl` (partições, corpos exatos, contexto e diagnósticos) e `data/m9_blocks_development.json` (hashes, versão do parser/script, contagens e mapeamento dos 42 itens). A execução final verificou 8.657 linhas/41 specs, 2.766 registros primários e 88 diagnósticos; os 37 testes passaram. A primeira tentativa não gravou artefatos e identificou a tabela de obsidian com cabeçalho separado por linha vazia; a extensão genérica foi adicionada com teste e diagnóstico antes da execução final. Esse histórico é desenvolvimento, não validação independente.
+Artifacts actually generated: `data/m9_blocks_development.jsonl` (partitions, exact bodies, context, diagnostics) and `data/m9_blocks_development.json` (hashes, parser/script version, counts, 42-item mapping). Final execution checked 8.657 lines/41 specs, 2.766 primary records, 88 diagnostics; 37 tests passed. First attempt wrote no artifacts and identified the obsidian table with a blank line after its header; generic extension added with test and diagnostic before final execution. This history is development, not independent validation.
 
-Foi adicionada a tabela de inspeção `docs/m9_blocks_development.md`: L449 é `[449,449]`, com cabeçalho como contexto, sem L451/L452. Não há gráfico de precisão/recall; uma tabela de fronteiras é suficiente para o revisor nesta fase. V2 permanece **draft, não congelada**, sem nova amostra, reestimativa ou autorização do 9.4. Restam revisão da gramática/limitações, atribuição às tarefas, classificador contextual e plano amostral prospectivo. Não houve commit/push.
+Added inspection table `docs/m9_blocks_development.md`: L449 is `[449,449]`, with header as context, excluding L451/L452. No precision/recall chart; a boundary table suffices for review at this stage. V2 remains **draft, not frozen**, without new sample, re-estimation or 9.4 authorization. Grammar/limitation review, task attribution, contextual classifier and prospective sampling plan remain. No commit/push.
 
 ## Key findings
 
@@ -381,17 +375,17 @@ It is still unclear whether accessibility requirements are concentrated in UI fr
 - Audit history classification, Git failures, date-versus-ancestry rules and nonresponse; extend resolution to bare filenames.
 - Reconstruct star-band/language inclusion probabilities before population estimation. Study lifecycle and popularity jointly without assuming causality.
 
-## Short paper e protocolo M9 — execução registrada em 2026-11-15
+## Short paper and M9 protocol — execution recorded on 2026-11-15
 
-### Seleção atualizada: duas figuras
+### Updated selection: two figures
 
-A verificação desta atualização passou 39 testes unitários, 189 checagens de gráficos e o teste headless do dashboard (10 abas, 14 tabelas, 15 alt texts), com apenas o aviso esperado do Streamlit. A inspeção visual identificou e corrigiu a legenda herdada “never committed” para “no addition detected” nesta figura e encurtou o eixo vertical. Sem alteração de dados/classificações ou commit/push.
+Verification of this update passed 39 unit tests, 189 chart checks and the headless dashboard test (10 tabs, 14 tables, 15 alt texts), with only the expected Streamlit warning. Visual inspection identified and corrected the inherited “never committed” legend to “no addition detected” in this figure and shortened the vertical axis. No data/classification change or commit/push.
 
-O short usa `data/chart_paper_gap.png` (Figura 1, censo) e `data/chart_by_bucket.png` (Figura 2, amostra descritiva/preliminar). A segunda foi reutilizada, sem nova figura, classificação ou amostragem. Regenerar somente essa imagem com `python -B chart_by_bucket.py`; conferir com `python -B check_charts.py`, `python -B test_app.py` e `git diff --check`. O insumo permanece `data/classification_results.csv`. Título, subtítulo, nota, docstring e alt text foram ajustados para categorias do procedimento e popularidade; o limiar correto de rótulos é ≥8%. A nota anterior de “censo” em 100+ foi retirada: seleção integral do frame não elimina não resposta. Os trechos históricos de maturidade/não implementação não representam a interpretação vigente.
+The short paper uses `data/chart_paper_gap.png` (Figure 1, census) and `data/chart_by_bucket.png` (Figure 2, descriptive/preliminary sample). The second was reused without a new figure, classification or sample. Regenerate only that image with `python -B chart_by_bucket.py`; check with `python -B check_charts.py`, `python -B test_app.py` and `git diff --check`. Input remains `data/classification_results.csv`. Title, subtitle, note, docstring and alt text adjusted to procedure categories and popularity; correct label threshold is ≥8%. The previous 100+ “census” note was removed: complete frame selection does not eliminate nonresponse. Historical maturity/non-implementation passages do not represent current interpretation.
 
-Os documentos `docs/m9_analysis_plan.md` e `docs/short_paper_results.md` separam as decisões task-level futuras dos resultados históricos por referência. A figura compacta usa somente `openspec_code_refs.parquet`, no diretório resolvido por `db.SPECMINE_DATA`; não requer clonagem nem nova extração lexical.
+`docs/m9_analysis_plan.md` and `docs/short_paper_results.md` separate future task-level decisions from historical reference-level results. The compact figure uses only `openspec_code_refs.parquet`, in the directory resolved by `db.SPECMINE_DATA`; no cloning or new lexical extraction required.
 
-Executar na raiz do projeto (`C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`):
+Run at the project root (`C:\Users\andre\source\repos\msr-2027\msr-2027-mining-challenge`):
 
 ```powershell
 python -B chart_paper_gap.py
@@ -401,14 +395,14 @@ python -B test_app.py
 git diff --check
 ```
 
-Saídas: `data/chart_paper_gap.png` e `data/chart_paper_gap.csv` (auditoria por papel, total, ausentes, ambíguas e taxa). Os números são calculados do Parquet; o denominador inclui estados ambíguos, o total inclui o residual e a figura exclui refs sem âncora. Texto alternativo em `data/chart_alttext.json`, dependência em `chart_utils.py`, geração em `Makefile`; a galeria Discovery exibe a figura sem adicionar nova tabela às 14 existentes. O CSV separado é o suporte numérico da figura do paper.
+Outputs: `data/chart_paper_gap.png` and `data/chart_paper_gap.csv` (audit by role, total, absent, ambiguous and rate). Numbers calculated from Parquet; denominator includes ambiguous states, total includes residual and figure excludes refs without anchors. Alt text in `data/chart_alttext.json`, dependency in `chart_utils.py`, generation in `Makefile`; Discovery gallery displays the figure without adding a table to the existing 14. Separate CSV supports the paper figure numerically.
 
-A auditoria local reproduziu 34.227/332.168; 9.062/51.174; 25.159/280.869; residual 6/125; 119 ambíguas e 8.746 sem âncora. Reproduziu também os resultados M8 e a comparação histórica p=0,169212, sem executar a associação M9. Não executar `make charts` apenas para esta entrega: esse alvo também inclui extração e clonagem. Nenhum artefato original da validação foi substituído.
+Local audit reproduced 34.227/332.168; 9.062/51.174; 25.159/280.869; residual 6/125; 119 ambiguous and 8.746 without anchors. Also reproduced M8 results and historical comparison p=0,169212, without executing M9 association. Do not run `make charts` just for this delivery: that target also includes extraction and cloning. No original validation artifact replaced.
 
-Verificação em 2026-11-15: figura e CSV gerados; 39 testes unitários passaram; `check_charts.py` passou 189 verificações, com 15 PNGs/scripts/entradas de alt text; `test_app.py` passou (10 abas, 14 figuras com tabelas e a figura adicional na galeria, 15 textos alternativos). Houve apenas o aviso esperado de contexto Streamlit em execução headless. `git diff --check` passou. A inspeção visual confirmou rótulos/contagens legíveis e a nota com ambiguidades, residual e exclusões. Os dois documentos foram relidos; sem associação M9, alteração de rótulos ou commit/push.
+Verification on 2026-11-15: figure and CSV generated; 39 unit tests passed; `check_charts.py` passed 189 checks with 15 PNGs/scripts/alt-text entries; `test_app.py` passed (10 tabs, 14 figures with tables plus the additional gallery figure, 15 alt texts). Only expected headless Streamlit-context warning. `git diff --check` passed. Visual inspection confirmed readable labels/counts and the note on ambiguities, residual and exclusions. Both documents reread; no M9 association, label changes or commit/push.
 
-## Auditoria transversal: regeneração somente das imagens
+## Cross-cutting audit: image-only regeneration
 
-Verificação final em 15/11/2026: nove imagens regeneradas diretamente (M0, M1, taxonomia, acessibilidade, M7, composição global, composição por faixa e as duas pontes), sem extração ou clonagem. 39 testes unitários, 189 checagens de gráficos e dashboard headless passaram; AST dos scripts e os 15 textos alternativos incorporados conferidos. Resumo M9 executado com 15 figuras presentes. Imagens afetadas inspecionadas visualmente; `git diff --check` passou. Nenhuma diferença em extrator v1, classificação M8, frame/amostra ou CSVs de rótulos originais. Registros históricos preservados e marcados, não usados como conclusões vigentes. Sem commit/push ou associação M9.
+Final verification on 15/11/2026: nine images regenerated directly (M0, M1, taxonomy, accessibility, M7, global composition, band composition and both bridges), without extraction/cloning. Passed 39 unit tests, 189 chart checks and headless dashboard; script AST and all 15 embedded alt texts checked. M9 summary executed with 15 figures present. Affected images visually inspected; `git diff --check` passed. No difference in extractor v1, M8 classification, frame/sample or original label CSVs. Historical records preserved and marked, not used as current conclusions. No commit/push or M9 association.
 
-As correções editoriais não exigem extração ou clonagem. Executar os scripts chart diretamente com os CSVs/Parquet fixados; não usar make charts para essa finalidade. Foram revisados todos os scripts de geração e documentos em docs; os gráficos de taxonomia, indicador lexical, calibração de caminhos, categorias históricas e pontes exploratórias tiveram interpretações corrigidas. Rótulos never também mudaram no estilo compartilhado. O histórico de julgamentos permanece intacto, e registros antigos explicitamente marcados não são conclusões vigentes.
+Editorial corrections require no extraction or cloning. Run chart scripts directly with fixed CSVs/Parquet; do not use make charts for this purpose. All generation scripts and docs documents were reviewed; interpretations corrected for taxonomy, lexical indicator, path calibration, historical categories and exploratory bridges. Shared-style never labels also changed. Judgment history remains intact, and explicitly marked old records are not current conclusions.
