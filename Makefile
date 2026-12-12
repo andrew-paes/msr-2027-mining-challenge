@@ -35,9 +35,11 @@ check:
 clone:
 	$(PYTHON) clone_classify.py --clone-only
 
-# Full clone-classify run: clone-if-needed + classify -> data/classification_results.csv.
+# Checked run: never overwrite the historical CSV or an existing run directory.
+# Override CLASSIFICATION_RUN with a fresh output directory for each new recovery.
+CLASSIFICATION_RUN ?= data/classification_checked_new
 classify:
-	$(PYTHON) clone_classify.py
+	$(PYTHON) rerun_classification.py --output-dir $(CLASSIFICATION_RUN)
 
 # Regenerate all derived CSVs + chart PNGs from the SpecMine dataset.
 # Run after updating the data (parquet / specs.jsonl). Order matters:
@@ -47,7 +49,7 @@ classify:
 charts:
 	$(PYTHON) taxonomy.py
 	$(PYTHON) extract_accessibility.py
-	$(PYTHON) clone_classify.py
+# Classification is explicit (make classify); chart rebuilds preserve historical inputs.
 	$(PYTHON) chart_m0.py
 	$(PYTHON) chart_m0_tools.py
 	$(PYTHON) chart_m1.py

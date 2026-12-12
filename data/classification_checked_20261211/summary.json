@@ -1,0 +1,131 @@
+{
+  "started_utc": "2026-12-11T21:27:25.527705+00:00",
+  "finished_utc": "2026-12-11T21:36:13.740853+00:00",
+  "input_sha256": {
+    "classification_frame.csv": "605c456b3064ff1e4f21a43924400fcbf5ec4df966e6b521bbaa794bd41e6cee",
+    "classification_sample.csv": "ef9d69c6808478c50f608225d8b5a0cf7cde62a1654aae9bb69663a5141502af",
+    "taxonomy_e0.csv": "4a1583218e895b709560c001941f32327634139355a833edce5f930167061c79",
+    "classification_results.csv": "dd00ba7d0723cbe9a82a658fb8f90f1c8ec2a48d36d7262b78578252d3c5ae8c"
+  },
+  "script_sha256": {
+    "rerun_classification.py": "47775a1b1e25e5c3b9d5ef8a434ec8137a8b6e7692eca7339ca8c9ec4a55f9ba",
+    "clone_classify.py": "2f90798806a3d6edab8651b08e76b204509bb1b923179221c7e68b2a446014c1"
+  },
+  "git_version": "git version 2.45.1.windows.1",
+  "selected_repositories": 152,
+  "attempted_references": 1465,
+  "successful_repositories": 142,
+  "successful_references": 1346,
+  "error_references": 119,
+  "categories": {
+    "never": 726,
+    "deleted_before_anchor": 428,
+    "created_later": 123,
+    "renamed": 59,
+    "other": 10
+  },
+  "coverage_by_stratum": {
+    "0-9": {
+      "attempted": 265,
+      "ok": 253,
+      "repositories_ok": 44
+    },
+    "10-99": {
+      "attempted": 508,
+      "ok": 484,
+      "repositories_ok": 42
+    },
+    "100+": {
+      "attempted": 692,
+      "ok": 609,
+      "repositories_ok": 56
+    }
+  },
+  "comparison": [
+    {
+      "_merge": "right_only",
+      "classification_historical": null,
+      "classification_checked": "",
+      "references": 14
+    },
+    {
+      "_merge": "right_only",
+      "classification_historical": null,
+      "classification_checked": "created_later",
+      "references": 3
+    },
+    {
+      "_merge": "right_only",
+      "classification_historical": null,
+      "classification_checked": "deleted_before_anchor",
+      "references": 49
+    },
+    {
+      "_merge": "right_only",
+      "classification_historical": null,
+      "classification_checked": "never",
+      "references": 91
+    },
+    {
+      "_merge": "right_only",
+      "classification_historical": null,
+      "classification_checked": "other",
+      "references": 4
+    },
+    {
+      "_merge": "right_only",
+      "classification_historical": null,
+      "classification_checked": "renamed",
+      "references": 6
+    },
+    {
+      "_merge": "both",
+      "classification_historical": "created_later",
+      "classification_checked": "created_later",
+      "references": 120
+    },
+    {
+      "_merge": "both",
+      "classification_historical": "deleted_before_anchor",
+      "classification_checked": "",
+      "references": 4
+    },
+    {
+      "_merge": "both",
+      "classification_historical": "deleted_before_anchor",
+      "classification_checked": "deleted_before_anchor",
+      "references": 379
+    },
+    {
+      "_merge": "both",
+      "classification_historical": "never",
+      "classification_checked": "",
+      "references": 72
+    },
+    {
+      "_merge": "both",
+      "classification_historical": "never",
+      "classification_checked": "never",
+      "references": 635
+    },
+    {
+      "_merge": "both",
+      "classification_historical": "other",
+      "classification_checked": "",
+      "references": 29
+    },
+    {
+      "_merge": "both",
+      "classification_historical": "other",
+      "classification_checked": "other",
+      "references": 6
+    },
+    {
+      "_merge": "both",
+      "classification_historical": "renamed",
+      "classification_checked": "renamed",
+      "references": 53
+    }
+  ],
+  "caution": "Recovered histories are mutable. Changes cannot be attributed solely to exit-status handling. No independent human validation."
+}

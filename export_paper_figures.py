@@ -16,10 +16,10 @@ import numpy as np
 import pandas as pd
 
 from chart_by_bucket import BUCKETS, MIN_LABEL_SHARE
-from chart_outcomes import RESULTS
 from chart_paper_gap import REF, summarize
 
 HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "data" / "classification_checked_20261211" / "classification_results.csv"
 OUTPUT = HERE / "data" / "paper"
 COLUMN_WIDTH = 3.5  # inches; verify against the manuscript's final column width
 IDEAL_HEIGHT_RATIO = 1 / 2
@@ -37,7 +37,7 @@ HATCHES = {
     "other": "***",
 }
 LABELS = dict(cs.CLASS_LABEL)
-LABELS["never"] = "never"
+LABELS["never"] = "no addition detected"
 
 
 def apply_paper_style():
@@ -121,7 +121,7 @@ def bucket_figure(cross):
     totals = cross.sum(axis=1)
     shares = cross.div(totals, axis=0) * 100
     fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, COLUMN_WIDTH * STRATA_HEIGHT_RATIO * HEIGHT_SCALE))
-    fig.subplots_adjust(left=0.18, right=0.98, bottom=0.43, top=0.96)
+    fig.subplots_adjust(left=0.18, right=0.98, bottom=0.49, top=0.96)
     x = np.arange(len(BUCKETS))
     bottom = np.zeros(len(BUCKETS))
     for key in cross.columns:
@@ -143,6 +143,7 @@ def bucket_figure(cross):
     ax.set_ylabel("References (%)")
     ax.grid(False, axis="x")
     legend_labels = dict(LABELS)
+    legend_labels["never"] = "no addition\ndetected"
     legend_labels["deleted_before_anchor"] = "deleted before\nanchor"
     legend_labels["alternative_path"] = "alternative\npath"
     cs.legend(ax, [(legend_labels[key], cs.CLASS_COLOR[key], HATCHES[key])
@@ -190,6 +191,8 @@ def export(fig, stem, description, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT)
+    parser.add_argument("--results", type=Path, default=RESULTS,
+                        help="Successful reference assignments; error statuses must be separate")
     args = parser.parse_args()
     with duckdb.connect() as conn:
         rows = conn.execute(
@@ -198,15 +201,24 @@ def main():
         without = conn.execute(
             "SELECT count(*) FROM read_parquet(?) "
             "WHERE task_done=1 AND anchor_sha IS NULL", [str(REF)]).fetchone()[0]
+        repositories = conn.execute(
+            "SELECT repo_name, count(*) AS eligible, "
+            "count(*) FILTER (WHERE exists_at_anchor=0) AS absent "
+            "FROM read_parquet(?) WHERE task_done=1 AND anchor_sha IS NOT NULL "
+            "GROUP BY repo_name ORDER BY absent DESC, repo_name", [str(REF)]).df()
+        task_lists = conn.execute(
+            "SELECT count(DISTINCT (repo_name,artifact_path)) FROM read_parquet(?) "
+            "WHERE task_done=1 AND anchor_sha IS NOT NULL", [str(REF)]).fetchone()[0]
+    repositories["absence_rate_pct"] = 100 * repositories.absent / repositories.eligible
     census = summarize(rows)
-    frame = pd.read_csv(RESULTS)
+    frame = pd.read_csv(args.results)
     outcomes, cross = history_tables(frame)
     repos = frame.repo_name.nunique()
     history_note = (
         f"Unweighted procedure assignments among {len(frame):,} missing relative paths "
         f"with directories and extensions from {repos} repositories. "
-        "Assignments were not independently validated. Never means no addition "
-        "detected in recovered history, not proof of non-implementation. "
+        "Assignments were not independently validated. No addition detected concerns "
+        "recovered history, not proof of non-implementation. "
         "Rename records do not establish presence at the anchor; temporal rules "
         "compare committer timestamps, not ancestry. "
     )
@@ -222,26 +234,34 @@ def main():
               f"{without:,} completed references without anchors are excluded. "
               "Total includes residual lifecycle groups. Counts are references, not tasks.",
         "chart_outcomes": "Horizontal bars. " + history_note + " ".join(
-            f"{cs.CLASS_LABEL[key]}: {int(row.references):,} ({row.share_pct:.1f}%)."
+            f"{LABELS[key]}: {int(row.references):,} ({row.share_pct:.1f}%)."
             for key, row in outcomes.iterrows()),
         "chart_by_bucket": "Stacked bars by recorded repository stars. " + history_note
             + " ".join(
                 f"{bucket} stars, {int(cross.loc[bucket].sum()):,} references: "
-                + "; ".join(f"{cs.CLASS_LABEL[key]} {int(cross.loc[bucket, key]):,} "
+                + "; ".join(f"{LABELS[key]} {int(cross.loc[bucket, key]):,} "
                             f"({100 * cross.loc[bucket, key] / cross.loc[bucket].sum():.1f}%)"
                             for key in cross.columns) + "." for bucket in BUCKETS),
     }
     captions = {
-        "chart_paper_gap": "Rate of references recorded absent at the anchor, overall and by "
-            "lifecycle stage. Labels show percentages and absent/eligible reference counts; "
+        "chart_paper_gap": "Active changes had nearly twice the recorded absence rate of archived "
+            f"changes ({census.loc['change_proposal', 'rate']:.1f}% vs. {census.loc['archived', 'rate']:.1f}%). "
+            "Labels show absent/eligible reference counts; "
             "denominators retain ambiguous statuses.",
-        "chart_outcomes": "Unweighted distribution of procedure-assigned history categories "
-            f"among {len(frame):,} missing references from {repos} repositories. "
-            "Labels show percentages and reference counts. Assignments were not independently validated.",
-        "chart_by_bucket": "Unweighted composition of procedure-assigned history categories by "
-            "repository popularity stratum. Counts above bars indicate classified references; "
-            f"segments of at least {MIN_LABEL_SHARE:g}% are labeled. Assignments were not independently validated.",
+        "chart_outcomes": f"No addition detected accounted for {outcomes.loc['never', 'share_pct']:.1f}% "
+            f"of {len(frame):,} procedure assignments from {repos} repositories. "
+            "Percentages are unweighted; assignments were not independently validated.",
+        "chart_by_bucket": "The most frequent assignments by increasing popularity stratum were "
+            + ", ".join(LABELS[cross.loc[bucket].idxmax()] for bucket in BUCKETS) + ". "
+            "Percentages are unweighted within-stratum reference shares; counts above bars indicate "
+            f"references. Segments of at least {MIN_LABEL_SHARE:g}% are labeled.",
     }
+    if list(cross.idxmax(axis=1)) == ["deleted_before_anchor", "never", "never"]:
+        captions["chart_by_bucket"] = (
+            "No addition detected was the most frequent assignment in the two higher-popularity "
+            "strata, but not in the 0–9-star stratum. Percentages are unweighted within-stratum "
+            "reference shares; counts above bars indicate references. "
+            f"Segments of at least {MIN_LABEL_SHARE:g}% are labeled.")
     with plt.rc_context():
         apply_paper_style()
         for stem, fig in [("chart_paper_gap", gap_figure(census)),
@@ -249,9 +269,16 @@ def main():
                           ("chart_by_bucket", bucket_figure(cross))]:
             export(fig, stem, descriptions[stem], args.output_dir)
     census.to_csv(args.output_dir / "chart_paper_gap.csv")
+    repositories.to_csv(args.output_dir / "rq1_repository_summary.csv", index=False)
     outcomes.to_csv(args.output_dir / "chart_outcomes.csv")
     cross.to_csv(args.output_dir / "chart_by_bucket.csv")
     manifest = {"width_inches": COLUMN_WIDTH, "png_dpi": DPI,
+                "rq1_repository_context": {"repositories": len(repositories), "task_list_paths": task_lists,
+                    "median_repository_absence_pct": float(repositories.absence_rate_pct.median()),
+                    "top_ten_by_absent_count": int(repositories.head(10).absent.sum()),
+                    "top_ten_absent_share_pct": float(100 * repositories.head(10).absent.sum() / repositories.absent.sum())},
+                "classification_source": args.results.resolve().relative_to(HERE).as_posix()
+                    if args.results.resolve().is_relative_to(HERE) else args.results.name,
                 "ideal_height_to_width": IDEAL_HEIGHT_RATIO,
                 "maximum_height_to_width": MAX_HEIGHT_RATIO,
                 "height_scale_from_previous_layout": HEIGHT_SCALE,

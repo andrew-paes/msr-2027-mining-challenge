@@ -1,6 +1,14 @@
 {
   "width_inches": 3.5,
   "png_dpi": 600,
+  "rq1_repository_context": {
+    "repositories": 6363,
+    "task_list_paths": 53154,
+    "median_repository_absence_pct": 4.0,
+    "top_ten_by_absent_count": 4441,
+    "top_ten_absent_share_pct": 12.975136588073743
+  },
+  "classification_source": "data/classification_checked_20261211/classification_results.csv",
   "ideal_height_to_width": 0.5,
   "maximum_height_to_width": 0.75,
   "height_scale_from_previous_layout": 0.84,
@@ -8,16 +16,16 @@
   "pdf_accessibility": "Not tagged; metadata does not replace document alternative text.",
   "figures": {
     "chart_paper_gap": {
-      "caption": "Rate of references recorded absent at the anchor, overall and by lifecycle stage. Labels show percentages and absent/eligible reference counts; denominators retain ambiguous statuses.",
+      "caption": "Active changes had nearly twice the recorded absence rate of archived changes (17.7% vs. 9.0%). Labels show absent/eligible reference counts; denominators retain ambiguous statuses.",
       "description": "Horizontal bars show references recorded absent at the anchor. Total: 34,227 of 332,168 (10.3%). Active: 9,062 of 51,174 (17.7%). Archived: 25,159 of 280,869 (9.0%). Denominators retain 119 ambiguous statuses; 8,746 completed references without anchors are excluded. Total includes residual lifecycle groups. Counts are references, not tasks."
     },
     "chart_outcomes": {
-      "caption": "Unweighted distribution of procedure-assigned history categories among 1,298 missing references from 137 repositories. Labels show percentages and reference counts. Assignments were not independently validated.",
-      "description": "Horizontal bars. Unweighted procedure assignments among 1,298 missing relative paths with directories and extensions from 137 repositories. Assignments were not independently validated. Never means no addition detected in recovered history, not proof of non-implementation. Rename records do not establish presence at the anchor; temporal rules compare committer timestamps, not ancestry. never (no addition detected): 707 (54.5%). deleted before anchor: 383 (29.5%). created later: 120 (9.2%). renamed: 53 (4.1%). other: 35 (2.7%)."
+      "caption": "No addition detected accounted for 53.9% of 1,346 procedure assignments from 142 repositories. Percentages are unweighted; assignments were not independently validated.",
+      "description": "Horizontal bars. Unweighted procedure assignments among 1,346 missing relative paths with directories and extensions from 142 repositories. Assignments were not independently validated. No addition detected concerns recovered history, not proof of non-implementation. Rename records do not establish presence at the anchor; temporal rules compare committer timestamps, not ancestry. no addition detected: 726 (53.9%). deleted before anchor: 428 (31.8%). created later: 123 (9.1%). renamed: 59 (4.4%). other: 10 (0.7%)."
     },
     "chart_by_bucket": {
-      "caption": "Unweighted composition of procedure-assigned history categories by repository popularity stratum. Counts above bars indicate classified references; segments of at least 8% are labeled. Assignments were not independently validated.",
-      "description": "Stacked bars by recorded repository stars. Unweighted procedure assignments among 1,298 missing relative paths with directories and extensions from 137 repositories. Assignments were not independently validated. Never means no addition detected in recovered history, not proof of non-implementation. Rename records do not establish presence at the anchor; temporal rules compare committer timestamps, not ancestry. 0-9 stars, 247 references: never (no addition detected) 101 (40.9%); deleted before anchor 114 (46.2%); created later 20 (8.1%); renamed 12 (4.9%); other 0 (0.0%). 10-99 stars, 486 references: never (no addition detected) 274 (56.4%); deleted before anchor 145 (29.8%); created later 57 (11.7%); renamed 5 (1.0%); other 5 (1.0%). 100+ stars, 565 references: never (no addition detected) 332 (58.8%); deleted before anchor 124 (21.9%); created later 43 (7.6%); renamed 36 (6.4%); other 30 (5.3%)."
+      "caption": "No addition detected was the most frequent assignment in the two higher-popularity strata, but not in the 0–9-star stratum. Percentages are unweighted within-stratum reference shares; counts above bars indicate references. Segments of at least 8% are labeled.",
+      "description": "Stacked bars by recorded repository stars. Unweighted procedure assignments among 1,346 missing relative paths with directories and extensions from 142 repositories. Assignments were not independently validated. No addition detected concerns recovered history, not proof of non-implementation. Rename records do not establish presence at the anchor; temporal rules compare committer timestamps, not ancestry. 0-9 stars, 253 references: no addition detected 105 (41.5%); deleted before anchor 112 (44.3%); created later 23 (9.1%); renamed 13 (5.1%); other 0 (0.0%). 10-99 stars, 484 references: no addition detected 263 (54.3%); deleted before anchor 157 (32.4%); created later 57 (11.8%); renamed 6 (1.2%); other 1 (0.2%). 100+ stars, 609 references: no addition detected 358 (58.8%); deleted before anchor 159 (26.1%); created later 43 (7.1%); renamed 40 (6.6%); other 9 (1.5%)."
     }
   }
 }

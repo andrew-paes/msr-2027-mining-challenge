@@ -4,22 +4,23 @@ Single script: materialize frame -> stratified sample -> clone -> classify.
 
 Classification buckets:
     renamed                 path renamed (git --follow detects R)
-    created_later           first commit after the anchor
-    never                   never committed on any branch (ALL_BRANCHES=True)
-    deleted_before_anchor   committed then removed before the anchor
+    created_later           last returned addition dated after the anchor
+    never                   no addition detected in recovered refs
+    deleted_before_anchor   detected addition and removal dated at/before anchor
     alternative_path        same basename at a different path in the anchor tree
-    other                   unresolvable (anchor missing / ambiguous)
+    other                   no preceding rule matched
 
-Decision (documented): ALL_BRANCHES=True — "never" means never committed on
-ANY branch; unmerged feature branches count as "implemented" (conservative).
+ALL_BRANCHES=True searches recovered refs, not every historical branch.
+Assignments describe procedure outputs, not implementation or validated causes.
+Git failures raise GitCommandError; they are never empty-search evidence.
 
 Note: the taxonomy column is ``shape``, accessed as ``df["shape"]`` (bracket
 notation), because ``df.shape`` is the DataFrame's (rows, cols) attribute.
 
 Usage:
     python clone_classify.py --draw-only          # materialize frame + draw sample
-    python clone_classify.py --repos a,b,c        # pilot: classify only these repos
-    python clone_classify.py                      # full run over the sample
+    python clone_classify.py --repos a,b,c --output data/pilot_new.csv
+    python rerun_classification.py --output-dir data/checked_new  # audited full run
 """
 import argparse
 import posixpath
@@ -133,10 +134,33 @@ def clone_repo(repo_name, timeout=600, retries=2):
     return None
 
 
-def git(repo_dir, *args):
-    r = subprocess.run(["git", "-C", repo_dir, *args],
-                       capture_output=True, text=True)
-    return r.stdout.strip()
+class GitCommandError(RuntimeError):
+    """A failed command, with an auditable record rather than an empty result."""
+
+    def __init__(self, record):
+        self.record = record
+        super().__init__(f"Git {record['status']}: {record['args']}")
+
+
+def git(repo_dir, *args, audit=None, timeout=300):
+    record = {"args": list(args), "returncode": None, "stdout": "", "stderr": ""}
+    try:
+        r = subprocess.run(["git", "-C", str(repo_dir), *args],
+                           capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=timeout)
+        record.update(returncode=r.returncode, stdout=r.stdout, stderr=r.stderr,
+                      status="ok" if r.returncode == 0 else "nonzero_exit")
+    except subprocess.TimeoutExpired as exc:
+        def text(value):
+            return value.decode("utf-8", errors="replace") if isinstance(value, bytes) else value or ""
+        record.update(status="timeout", stdout=text(exc.stdout), stderr=text(exc.stderr))
+    except OSError as exc:
+        record.update(status="os_error", stderr=str(exc))
+    if audit is not None:
+        audit.append(record)
+    if record["status"] != "ok":
+        raise GitCommandError(record)
+    return record["stdout"].strip()
 
 
 def resolve_code_path(code_path, artifact_path):
@@ -151,11 +175,15 @@ class Classifier:
     def __init__(self, repo_dir):
         self.repo_dir = repo_dir
         self._tree = {}
+        self.commands = []
+
+    def _git(self, *args):
+        return git(self.repo_dir, *args, audit=self.commands)
 
     def tree_at(self, anchor_sha):
         if anchor_sha not in self._tree:
-            self._tree[anchor_sha] = git(
-                self.repo_dir, "ls-tree", "-r", "--name-only", anchor_sha)
+            self._tree[anchor_sha] = self._git(
+                "ls-tree", "-r", "--name-only", anchor_sha)
         return self._tree[anchor_sha]
 
     def basename_match(self, code_path, anchor_sha):
@@ -171,12 +199,12 @@ class Classifier:
         cp = resolve_code_path(code_path, artifact_path)
         refs = ["--all"] if ALL_BRANCHES else []
 
-        anchor_ts = git(self.repo_dir, "show", "-s", "--format=%cI", anchor_sha)
+        anchor_ts = self._git("show", "-s", "--format=%cI", anchor_sha)
         anchor_t = datetime.fromisoformat(anchor_ts) if anchor_ts else None
 
-        adds = git(self.repo_dir, "log", *refs, "--diff-filter=A",
+        adds = self._git("log", *refs, "--diff-filter=A",
                    "--format=%H %cI", "--", cp)
-        follow = git(self.repo_dir, "log", *refs, "--follow", "--name-status",
+        follow = self._git("log", *refs, "--follow", "--name-status",
                      "--format=%H %cI", "--", cp)
 
         if re.search(r"^R\d+\s+", follow, re.M):
@@ -190,7 +218,7 @@ class Classifier:
         if anchor_t and first_ts and datetime.fromisoformat(first_ts) > anchor_t:
             return "created_later"
 
-        dels = git(self.repo_dir, "log", *refs, "--diff-filter=D",
+        dels = self._git("log", *refs, "--diff-filter=D",
                    "--format=%H %cI", "--", cp)
         if dels and anchor_t:
             for line in dels.splitlines():
@@ -198,7 +226,7 @@ class Classifier:
                 if len(parts) >= 2 and datetime.fromisoformat(parts[1]) <= anchor_t:
                     return "deleted_before_anchor"
 
-        return "other"  # anchor missing, or added-before-anchor without deletion/rename
+        return "other"  # no preceding rule matched; failed queries raise instead
 
 
 def main():
@@ -208,7 +236,15 @@ def main():
                     help="materialize frame + draw sample, then stop")
     ap.add_argument("--clone-only", action="store_true",
                     help="materialize frame + draw sample + clone all sample repos, then stop")
+    ap.add_argument("--output", type=Path,
+                    help="New output CSV (required for classification; existing files are refused). "
+                         "Use rerun_classification.py for complete evidence logging.")
     args = ap.parse_args()
+    if not args.draw_only and not args.clone_only:
+        if args.output is None:
+            ap.error("classification requires --output; historical results must not be overwritten")
+        if args.output.exists():
+            ap.error(f"output already exists: {args.output}")
 
     if not FRAME_CSV.exists():
         frame = materialize_frame()
@@ -258,12 +294,17 @@ def main():
             continue
         clf = Classifier(repo_dir)
         for _, r in e0[e0.repo_name == repo].iterrows():
-            cls = clf.classify(r.code_path, r.artifact_path, r.anchor_sha)
             alt = None
-            if cls in ("never", "deleted_before_anchor", "other"):
-                alt = clf.basename_match(r.code_path, r.anchor_sha)
-                if alt:
-                    cls = "alternative_path"
+            error = ""
+            try:
+                cls = clf.classify(r.code_path, r.artifact_path, r.anchor_sha)
+                if cls in ("never", "deleted_before_anchor", "other"):
+                    alt = clf.basename_match(r.code_path, r.anchor_sha)
+                    if alt:
+                        cls = "alternative_path"
+            except (GitCommandError, ValueError, IndexError) as exc:
+                cls = ""
+                error = str(exc)
             rows.append({
                 "repo_name": repo,
                 "code_path": r.code_path,
@@ -271,18 +312,21 @@ def main():
                 "anchor_sha": r.anchor_sha,
                 "classification": cls,
                 "alt_path": alt or "",
+                "status": "error" if error else "ok",
+                "error": error,
             })
         if i % 10 == 0 or i == len(sample):
             print(f"processed {i}/{len(sample)} repos; {len(rows)} refs; {len(failed)} failures", flush=True)
 
     out = pd.DataFrame(rows, columns=["repo_name", "code_path", "artifact_path",
-                                      "anchor_sha", "classification", "alt_path"])
+                                      "anchor_sha", "classification", "alt_path", "status", "error"])
     meta = frame[["repo_name", "star_bucket"]].drop_duplicates("repo_name")
     out = out.merge(meta, on="repo_name", how="left")
     out["star_bucket"] = out["star_bucket"].fillna("unknown")
-    out.to_csv(OUT_CSV, index=False)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(args.output, index=False)
 
-    print(f"\nresults: {len(out)} refs -> {OUT_CSV}")
+    print(f"\nresults: {len(out)} refs -> {args.output}")
     print(f"clone failures: {len(failed)}")
     for f in failed:
         print(f"  - {f}")
